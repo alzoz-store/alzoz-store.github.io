@@ -1772,7 +1772,7 @@ var ALZOZ = (() => {
         var dots = [].slice.call(el.querySelectorAll(".cycle__dots i"));
         if (imgs.length < 2) return;
         var i = 0, timer = 0, swap = 0, vis = false;
-        var HOLD = 1700;
+        var HOLD = 2e3;
         function paint(n) {
           if (imgs[i]) imgs[i].classList.remove("on");
           if (dots[i]) dots[i].classList.remove("on");
