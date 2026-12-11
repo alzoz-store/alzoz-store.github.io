@@ -32,7 +32,6 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{
   background:var(--paper); color:var(--ink); font-family:var(--sans);
   -webkit-font-smoothing:antialiased; overflow-x:hidden;
@@ -678,14 +677,16 @@ body.nowork{overflow:hidden}
 }
 
 /* ---- garment 360 spin (tees / hoodies) ---- */
-.gspin{position:relative;margin-bottom:6px}
+.gspin{position:relative;margin-bottom:6px;overflow-anchor:none}
 .gspin .spin360{border-radius:2px}
 .gspin .spin360__box{aspect-ratio:1/1}
 .gspin__txt{position:absolute;left:50%;top:47%;z-index:2;transform:translate(-50%,-50%);font-weight:800;letter-spacing:.14em;font-size:clamp(16px,5.4vw,30px);line-height:1;color:#0b0b0b;mix-blend-mode:multiply;pointer-events:none;white-space:nowrap;opacity:1;transition:opacity .12s linear}
 .gspin--hood .gspin__txt{top:50%}
+#c-hoodies h3,#c-hoodies>p{text-align:center}
+#c-hoodies .gspin__cols{justify-content:center}
 .gspin--dark .gspin__txt{color:#FFD84D;mix-blend-mode:screen}
 .gspin__cols{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
-.gspin__sw{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.32);background:var(--sw);padding:0;cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.gspin__sw{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.32);background:var(--sw);padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
 .gspin__sw.on{border-color:#FFD84D;box-shadow:0 0 0 2px rgba(255,216,77,.32);transform:scale(1.06)}
 @media (max-width:899px){
   .gspin .spin360{margin-inline:-18px;width:calc(100% + 36px);border-radius:0}
@@ -774,8 +775,8 @@ body.nowork{overflow:hidden}
         <div class="cycle__box">
           <img decoding="async" class="on" src="p-mug_type_01.webp" alt="ترمس ستانلس ستيل" loading="lazy" decoding="async">
           <img decoding="async" class="" src="p-mug_type_03.webp" alt="مج ديجيتال بشاشة حرارة" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_01.webp" alt="مج سيراميك أبيض مطبوع برسمة قطة مصرية بأجنحة" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_02.webp" alt="مج سيراميك مطبوع برسمة سلم من الكتب وشمس" loading="lazy" decoding="async">
+          <img decoding="async" class="" src="p-mug_pick_01.webp" alt="مج مطبوع برسمة قطة مصرية بأجنحة" loading="lazy" decoding="async">
+          <img decoding="async" class="" src="p-mug_pick_02.webp" alt="مج مطبوع برسمة سلم من الكتب وشمس" loading="lazy" decoding="async">
           <img decoding="async" class="" src="p-mug_pick_03.webp" alt="مج حراري أسود بمقبض وقشة عليه حفر قطة" loading="lazy" decoding="async">
           <img decoding="async" class="" src="p-mug_pick_04.webp" alt="مج حراري أسود بمقبض عليه حفر ALZOZ" loading="lazy" decoding="async">
           <img decoding="async" class="" src="p-mug_pick_05.webp" alt="ترمس ستانلس أسود رفيع عليه حفر قطة" loading="lazy" decoding="async">
@@ -795,11 +796,9 @@ body.nowork{overflow:hidden}
       <h3>مجات</h3>
       <p>مج بتصميمك: اسم، صورة، أو شعار شركة.</p>
       <div class="items">
-        <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%85%D8%AC%20%D8%B3%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D9%83%20%D8%A3%D8%A8%D9%8A%D8%B6%20%D8%A8%D8%A7%D9%84%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9"><img decoding="async" class="item__img" src="p-mug-c-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج سيراميك أبيض بالطباعة</span><span class="item__d">اسم أو صورة أو شعار، طباعة على وش المج</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
-        <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%85%D8%AC%20%D8%A8%D8%AD%D9%81%D8%B1%20%D9%84%D9%8A%D8%B2%D8%B1"><img decoding="async" class="item__img" src="p-mug-b-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج بحفر ليزر</span><span class="item__d">اسم أو شعار محفور، مش بيتمسح مع الغسيل</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
-        <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%B7%D9%82%D9%85%20%D9%85%D8%AC%D8%A7%D8%AA%20%D9%87%D8%AF%D9%8A%D8%A9"><img decoding="async" class="item__img" src="p-mug-a-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">طقم مجات هدية</span><span class="item__d">اتنين مج أو أكتر بنفس التصميم، للخطوبة والجواز</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
-        <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%85%D8%AC%20%D8%AF%D9%8A%D8%AC%D9%8A%D8%AA%D8%A7%D9%84"><img decoding="async" class="item__img" src="p-mug_type_03_tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج ديجيتال بشاشة حرارة</span><span class="item__d">شاشة على الغطا بتعرض حرارة المشروب، والطباعة على جسم المج</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
-        <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%85%D8%AC%20%D8%B3%D8%AA%D8%A7%D9%86%D9%84%D8%B3%20%D8%B3%D8%AA%D9%8A%D9%84%20%D8%A3%D8%A8%D9%8A%D8%B6%20%D8%A8%D8%BA%D8%B7%D8%A7%20%D9%85%D8%AD%D9%83%D9%85"><img decoding="async" class="item__img" src="p-travel-mug-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج ستانلس ستيل أبيض بغطا محكم</span><span class="item__d">ستانلس ستيل بغطا محكم، للشرب في الشغل أو السفر</span></span><span class="item__side"><span class="item__p">550 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
+        <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%85%D8%AC%20%D8%A8%D8%AD%D9%81%D8%B1%20%D9%84%D9%8A%D8%B2%D8%B1"><img decoding="async" class="item__img" src="p-mug_thumb_engrave.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج بحفر ليزر</span><span class="item__d">اسم أو شعار محفور، مش بيتمسح مع الغسيل</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
+        <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%85%D8%AC%20%D8%A8%D8%A7%D9%84%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9"><img decoding="async" class="item__img" src="p-mug_thumb_print.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج بالطباعة</span><span class="item__d">اسم أو صورة أو شعار، طباعة على وش المج</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
+        <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%85%D8%AC%20%D8%B3%D8%AA%D8%A7%D9%86%D9%84%D8%B3%20%D8%B3%D8%AA%D9%8A%D9%84%20%D8%A8%D8%BA%D8%B7%D8%A7%20%D9%85%D8%AD%D9%83%D9%85"><img decoding="async" class="item__img" src="p-mug_thumb_steel.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج ستانلس ستيل بغطا محكم</span><span class="item__d">ستانلس ستيل بغطا محكم، للشرب في الشغل أو السفر</span></span><span class="item__side"><span class="item__p">550 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
       </div>
 
     </div>
@@ -1531,10 +1530,14 @@ var ALZOZ = (() => {
         } catch (_) {
           set = {};
         }
+        el.__set = set;
+        el.__cur = "white";
         cols.forEach(function(btn2) {
           btn2.addEventListener("click", function() {
             var key = btn2.getAttribute("data-col");
             if (!set[key] || !set[key].length) return;
+            if (el.__cur === key) return;
+            el.__cur = key;
             cols.forEach(function(b) {
               b.classList.toggle("on", b === btn2);
             });
@@ -1551,6 +1554,37 @@ var ALZOZ = (() => {
           });
         });
       });
+      var warmSpin = function(g) {
+        if (g.__warm) return;
+        g.__warm = 1;
+        g.__pre = g.__pre || [];
+        var s = g.__set || {};
+        Object.keys(s).forEach(function(k) {
+          if (k === g.__cur) return;
+          (s[k] || []).forEach(function(u) {
+            var pre = new Image();
+            pre.decoding = "async";
+            pre.src = u;
+            g.__pre.push(pre);
+          });
+        });
+      };
+      var spins = [].slice.call(document.querySelectorAll(".gspin"));
+      if ("IntersectionObserver" in window) {
+        var pio = new IntersectionObserver(function(es) {
+          es.forEach(function(e) {
+            if (e.isIntersecting) {
+              warmSpin(e.target);
+              pio.unobserve(e.target);
+            }
+          });
+        }, { rootMargin: "1200px 0px" });
+        spins.forEach(function(g) {
+          pio.observe(g);
+        });
+      } else {
+        spins.forEach(warmSpin);
+      }
     } catch (err) {
       console.error("alzoz gspin", err);
     }
