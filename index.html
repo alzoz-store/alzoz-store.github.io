@@ -525,7 +525,7 @@ footer, .footer{padding:26px 0;color:#FFFFFF;font-size:11px}
 }
 
 /* ===== round 13: drag-to-spin 360 viewer ===== */
-.spin360{position:relative;width:100%;background:#000000;border-radius:2px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.spin360{position:relative;width:100%;background:#000000;border-radius:2px;overflow:hidden;touch-action:none;overscroll-behavior:contain;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .spin360.grabbing{cursor:grabbing}
 .spin360__box{position:relative;width:100%;aspect-ratio:4/5}
 .spin360--sq .spin360__box{aspect-ratio:1/1}
@@ -1201,8 +1201,8 @@ var ALZOZ = (() => {
           }
         });
       }, { threshold: 0.12 });
-      [].slice.call(document.querySelectorAll(".reveal")).forEach(function(el) {
-        io.observe(el);
+      [].slice.call(document.querySelectorAll(".reveal")).forEach(function(el2) {
+        io.observe(el2);
       });
     } catch (err) {
       console.error("alzoz section", err);
@@ -1373,6 +1373,9 @@ var ALZOZ = (() => {
           ang += (e.clientX - px3) * 0.02;
           px3 = e.clientX;
         });
+        el.addEventListener("touchmove", function(e) {
+          if (dragging) e.preventDefault();
+        }, { passive: false });
         ["pointerup", "pointercancel", "lostpointercapture"].forEach(function(ev) {
           s.addEventListener(ev, function() {
             drag2 = false;
@@ -1427,11 +1430,11 @@ var ALZOZ = (() => {
       console.error("alzoz orderform", err);
     }
     try {
-      [].slice.call(document.querySelectorAll(".spin360")).forEach(function(el) {
-        var frames = [].slice.call(el.querySelectorAll("img"));
+      [].slice.call(document.querySelectorAll(".spin360")).forEach(function(el2) {
+        var frames = [].slice.call(el2.querySelectorAll("img"));
         if (frames.length < 2) return;
-        var dots = [].slice.call(el.querySelectorAll(".spin360__dots i"));
-        var i = 0, dragging = false, startX = 0, startI = 0, touched = false;
+        var dots = [].slice.call(el2.querySelectorAll(".spin360__dots i"));
+        var i = 0, dragging2 = false, startX = 0, startI = 0, touched = false;
         var lastX = 0, lastT = 0, vel = 0, glideRaf = 0, fpos = 0;
         function show(n) {
           n = Math.round(n);
@@ -1443,7 +1446,7 @@ var ALZOZ = (() => {
             d.classList.toggle("on", k === i);
           });
           try {
-            el.dispatchEvent(new CustomEvent("spinchange", { detail: { i, n: frames.length } }));
+            el2.dispatchEvent(new CustomEvent("spinchange", { detail: { i, n: frames.length } }));
           } catch (_) {
           }
         }
@@ -1456,16 +1459,17 @@ var ALZOZ = (() => {
         }
         function glide() {
           glideRaf = 0;
-          if (dragging) return;
+          if (dragging2) return;
           vel *= 0.93;
           if (Math.abs(vel) < 0.02) return;
           fpos += -vel * 1.05;
           show(fpos);
           glideRaf = requestAnimationFrame(glide);
         }
-        el.addEventListener("pointerdown", function(e) {
+        el2.addEventListener("pointerdown", function(e) {
           stopGlide();
-          dragging = true;
+          if (e.cancelable) e.preventDefault();
+          dragging2 = true;
           touched = true;
           startX = e.clientX;
           startI = i;
@@ -1473,14 +1477,14 @@ var ALZOZ = (() => {
           lastT = window.performance && performance.now() || Date.now();
           vel = 0;
           fpos = i;
-          el.classList.add("grabbing");
+          el2.classList.add("grabbing");
           try {
-            el.setPointerCapture(e.pointerId);
+            el2.setPointerCapture(e.pointerId);
           } catch (_) {
           }
         });
-        el.addEventListener("pointermove", function(e) {
-          if (!dragging) return;
+        el2.addEventListener("pointermove", function(e) {
+          if (!dragging2) return;
           var now = window.performance && performance.now() || Date.now();
           var dt = Math.max(8, now - lastT);
           vel = (e.clientX - lastX) / dt;
@@ -1489,19 +1493,22 @@ var ALZOZ = (() => {
           fpos = startI - (e.clientX - startX) / 22;
           show(fpos);
         });
+        el2.addEventListener("touchmove", function(e) {
+          if (dragging2) e.preventDefault();
+        }, { passive: false });
         ["pointerup", "pointercancel", "lostpointercapture"].forEach(function(ev) {
-          el.addEventListener(ev, function() {
-            if (!dragging) return;
-            dragging = false;
-            el.classList.remove("grabbing");
+          el2.addEventListener(ev, function() {
+            if (!dragging2) return;
+            dragging2 = false;
+            el2.classList.remove("grabbing");
             fpos = i;
             if (Math.abs(vel) > 0.06) glideRaf = requestAnimationFrame(glide);
           });
         });
-        var speed = el.getAttribute("data-spin");
-        var step = parseInt(el.getAttribute("data-speed") || "480", 10) || 480;
+        var speed = el2.getAttribute("data-spin");
+        var step = parseInt(el2.getAttribute("data-speed") || "480", 10) || 480;
         if (speed !== "off") setInterval(function() {
-          if (!dragging && !touched) show(i + 1);
+          if (!dragging2 && !touched && el2.getAttribute("data-hold") !== "1") show(i + 1);
         }, step);
       });
     } catch (err) {
@@ -1509,60 +1516,79 @@ var ALZOZ = (() => {
     }
     try {
       var GDARK = { black: 1, blue: 1, dred: 1, olive: 1 };
-      [].slice.call(document.querySelectorAll(".gspin")).forEach(function(el) {
-        var box = el.querySelector(".spin360__box");
-        var viewer = el.querySelector(".spin360");
-        var imgs = [].slice.call(el.querySelectorAll(".spin360__box img"));
-        var txt = el.querySelector(".gspin__txt");
+      [].slice.call(document.querySelectorAll(".gspin")).forEach(function(el2) {
+        var box = el2.querySelector(".spin360__box");
+        var viewer = el2.querySelector(".spin360");
+        var imgs = [].slice.call(el2.querySelectorAll(".spin360__box img"));
+        var txt = el2.querySelector(".gspin__txt");
         if (viewer && txt) {
           viewer.addEventListener("spinchange", function(e) {
             var i = e.detail.i;
             txt.style.opacity = i === 0 || i === 1 || i === 7 ? "1" : "0";
           });
         }
-        var cols = [].slice.call(el.querySelectorAll(".gspin__sw"));
+        var cols = [].slice.call(el2.querySelectorAll(".gspin__sw"));
         var set = {};
         try {
-          set = JSON.parse(el.getAttribute("data-set") || "{}");
+          set = JSON.parse(el2.getAttribute("data-set") || "{}");
         } catch (_) {
           set = {};
         }
-        el.__set = set;
-        el.__cur = "white";
-        cols.forEach(function(btn2) {
-          btn2.addEventListener("click", function() {
-            var key = btn2.getAttribute("data-col");
-            if (!set[key] || !set[key].length) return;
-            if (el.__cur === key) return;
-            el.__cur = key;
-            cols.forEach(function(b) {
-              b.classList.toggle("on", b === btn2);
-            });
-            el.classList.toggle("gspin--dark", !!GDARK[key]);
+        el2.__set = set;
+        el2.__cur = "white";
+        var cache = {};
+        var frameImg = function(u) {
+          if (cache[u]) return cache[u];
+          var im = new Image();
+          im.decoding = "async";
+          im.src = u;
+          cache[u] = im;
+          return im;
+        };
+        el2.__pre = frameImg;
+        var ready = function(u) {
+          var im = frameImg(u);
+          if (im.decode) return im.decode().catch(function() {
+          });
+          return Promise.resolve();
+        };
+        var apply = function(key) {
+          var urls = set[key] || [];
+          el2.classList.toggle("gspin--dark", !!GDARK[key]);
+          return Promise.all(urls.map(ready)).then(function() {
+            if (el2.__cur !== key) return;
             imgs.forEach(function(im, k) {
-              var u = set[key][k];
+              var u = urls[k];
               if (!u) return;
               im.onerror = function() {
                 im.onerror = null;
                 if (location.search && u.indexOf("?") < 0) im.src = u + location.search;
               };
-              im.src = u;
+              if (im.getAttribute("src") !== u) im.src = u;
             });
+          });
+        };
+        cols.forEach(function(btn2) {
+          btn2.addEventListener("click", function() {
+            var key = btn2.getAttribute("data-col");
+            if (!set[key] || !set[key].length) return;
+            if (el2.__cur === key) return;
+            el2.__cur = key;
+            if (viewer) viewer.setAttribute("data-hold", "1");
+            cols.forEach(function(b) {
+              b.classList.toggle("on", b === btn2);
+            });
+            apply(key);
           });
         });
       });
       var warmSpin = function(g) {
         if (g.__warm) return;
         g.__warm = 1;
-        g.__pre = g.__pre || [];
         var s = g.__set || {};
         Object.keys(s).forEach(function(k) {
-          if (k === g.__cur) return;
           (s[k] || []).forEach(function(u) {
-            var pre = new Image();
-            pre.decoding = "async";
-            pre.src = u;
-            g.__pre.push(pre);
+            if (g.__pre) g.__pre(u);
           });
         });
       };
@@ -1575,13 +1601,18 @@ var ALZOZ = (() => {
               pio.unobserve(e.target);
             }
           });
-        }, { rootMargin: "1200px 0px" });
+        }, { rootMargin: "2500px 0px" });
         spins.forEach(function(g) {
           pio.observe(g);
         });
-      } else {
-        spins.forEach(warmSpin);
       }
+      var warmNow = function() {
+        spins.forEach(warmSpin);
+      };
+      if (document.readyState === "complete") setTimeout(warmNow, 80);
+      else window.addEventListener("load", function() {
+        setTimeout(warmNow, 80);
+      });
     } catch (err) {
       console.error("alzoz gspin", err);
     }
@@ -1812,13 +1843,13 @@ var ALZOZ = (() => {
     }
     try {
       var cycles = [].slice.call(document.querySelectorAll("[data-cycle]"));
-      cycles.forEach(function(el) {
-        var imgs = [].slice.call(el.querySelectorAll("img"));
-        var dots = [].slice.call(el.querySelectorAll(".cycle__dots i"));
+      cycles.forEach(function(el2) {
+        var imgs = [].slice.call(el2.querySelectorAll("img"));
+        var dots = [].slice.call(el2.querySelectorAll(".cycle__dots i"));
         if (imgs.length < 2) return;
         var i = 0, timer = 0, swap = 0, vis = false;
         var HOLD = 2e3;
-        var isOrder = el.getAttribute("data-order") === "mug";
+        var isOrder = el2.getAttribute("data-order") === "mug";
         var orderBtn = isOrder ? document.getElementById("galOrder") : null;
         var orderName = isOrder ? document.getElementById("galOrderName") : null;
         function setOrder(idx) {
@@ -1865,7 +1896,7 @@ var ALZOZ = (() => {
               else stop();
             });
           }, { threshold: 0.15 });
-          obs.observe(el);
+          obs.observe(el2);
         } else {
           vis = true;
           start();
@@ -1876,11 +1907,11 @@ var ALZOZ = (() => {
         });
         if (isOrder) {
           ["pointerenter", "pointerdown", "focusin"].forEach(function(ev) {
-            el.addEventListener(ev, function() {
+            el2.addEventListener(ev, function() {
               stop();
             }, { passive: true });
           });
-          el.addEventListener("pointerleave", function() {
+          el2.addEventListener("pointerleave", function() {
             start();
           });
           if (orderBtn) {
