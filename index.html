@@ -679,7 +679,7 @@ body.nowork{overflow:hidden}
 /* ---- garment 360 spin (tees / hoodies) ---- */
 .gspin{position:relative;margin-bottom:6px;overflow-anchor:none}
 .gspin .spin360{border-radius:2px}
-.gspin .spin360__box{aspect-ratio:1/1}
+.gspin .spin360__box{aspect-ratio:1/1;position:relative}
 .gspin__txt{position:absolute;left:50%;top:38%;z-index:2;transform:translate(-50%,-50%);font-weight:900;letter-spacing:.03em;font-size:clamp(17px,5.9vw,33px);line-height:1;color:#0b0b0b;-webkit-text-stroke:1px currentColor;mix-blend-mode:multiply;pointer-events:none;white-space:nowrap;opacity:1;transition:opacity .12s linear}
 .gspin--hood .gspin__txt{top:37%}
 #c-hoodies h3,#c-hoodies>p{text-align:center}
@@ -692,6 +692,13 @@ body.nowork{overflow:hidden}
   .gspin .spin360{margin-inline:-18px;width:calc(100% + 36px);border-radius:0}
   .gspin__cols{padding-inline:2px}
 }
+
+/* ---- rotating wordmark on the tees / hoodies blocks ---- */
+.gspin__w{position:absolute;left:50%;top:32.9%;z-index:2;transform:translate(-50%,-50%);transition:opacity .18s linear;width:38%;height:14%;display:flex;align-items:center;justify-content:center;pointer-events:none;perspective:420px;background:var(--wplate,#ececec);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
+.gspin__w--hood{top:44.6%}
+.gspin__w span{display:block;font-weight:900;letter-spacing:.02em;font-size:clamp(15px,6.5vw,31px);line-height:1;color:var(--wink,#0b0b0b);transform-style:preserve-3d;animation:wspin 6s linear infinite;will-change:transform}
+@keyframes wspin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.gspin__w span{animation:none}}
 
 </style>
 </head>
@@ -828,7 +835,7 @@ body.nowork{overflow:hidden}
 
     <div class="cat reveal" id="c-tees">
       <div class="gspin" data-set='{"white":["p-gtee_white_1.webp","p-gtee_white_2.webp","p-gtee_white_3.webp","p-gtee_white_4.webp","p-gtee_white_5.webp","p-gtee_white_4.webp","p-gtee_white_3.webp","p-gtee_white_2.webp"],"blue":["p-gtee_blue_1.webp","p-gtee_blue_2.webp","p-gtee_blue_3.webp","p-gtee_blue_4.webp","p-gtee_blue_5.webp","p-gtee_blue_4.webp","p-gtee_blue_3.webp","p-gtee_blue_2.webp"],"black":["p-gtee_black_1.webp","p-gtee_black_2.webp","p-gtee_black_3.webp","p-gtee_black_4.webp","p-gtee_black_5.webp","p-gtee_black_4.webp","p-gtee_black_3.webp","p-gtee_black_2.webp"],"grey":["p-gtee_grey_1.webp","p-gtee_grey_2.webp","p-gtee_grey_3.webp","p-gtee_grey_4.webp","p-gtee_grey_5.webp","p-gtee_grey_4.webp","p-gtee_grey_3.webp","p-gtee_grey_2.webp"],"dred":["p-gtee_dred_1.webp","p-gtee_dred_2.webp","p-gtee_dred_3.webp","p-gtee_dred_4.webp","p-gtee_dred_5.webp","p-gtee_dred_4.webp","p-gtee_dred_3.webp","p-gtee_dred_2.webp"],"olive":["p-gtee_olive_1.webp","p-gtee_olive_2.webp","p-gtee_olive_3.webp","p-gtee_olive_4.webp","p-gtee_olive_5.webp","p-gtee_olive_4.webp","p-gtee_olive_3.webp","p-gtee_olive_2.webp"]}'>
-        <div class="spin360 spin360--sq" data-speed="430">
+        <div class="spin360 spin360--sq" data-speed="430" data-spin="off">
           <div class="spin360__box">
             <img loading="lazy" decoding="async" class="f on" src="p-gtee_white_1.webp" alt="تيشيرت قطن أبيض" fetchpriority="high">
             <img loading="lazy" decoding="async" class="f" src="p-gtee_white_2.webp" alt="تيشيرت قطن أبيض">
@@ -839,7 +846,8 @@ body.nowork{overflow:hidden}
             <img loading="lazy" decoding="async" class="f" src="p-gtee_white_7.webp" alt="تيشيرت قطن أبيض">
             <img loading="lazy" decoding="async" class="f" src="p-gtee_white_8.webp" alt="تيشيرت قطن أبيض">
             
-          </div>
+                  <div class="gspin__w gspin__w--tee" aria-hidden="true"><span>ALZOZ</span></div>
+</div>
         </div>
         <div class="gspin__cols">
             <button type="button" class="gspin__sw on" data-col="white" style="--sw:#f4f4f4" aria-label="أبيض" title="أبيض"></button>
@@ -860,18 +868,19 @@ body.nowork{overflow:hidden}
 
     <div class="cat reveal" id="c-hoodies">
       <div class="gspin gspin--hood" data-set='{"white":["p-ghood_white_1.webp","p-ghood_white_2.webp","p-ghood_white_3.webp","p-ghood_white_4.webp","p-ghood_white_5.webp","p-ghood_white_4.webp","p-ghood_white_3.webp","p-ghood_white_2.webp"],"blue":["p-ghood_blue_1.webp","p-ghood_blue_2.webp","p-ghood_blue_3.webp","p-ghood_blue_4.webp","p-ghood_blue_5.webp","p-ghood_blue_4.webp","p-ghood_blue_3.webp","p-ghood_blue_2.webp"],"black":["p-ghood_black_1.webp","p-ghood_black_2.webp","p-ghood_black_3.webp","p-ghood_black_4.webp","p-ghood_black_5.webp","p-ghood_black_4.webp","p-ghood_black_3.webp","p-ghood_black_2.webp"],"grey":["p-ghood_grey_1.webp","p-ghood_grey_2.webp","p-ghood_grey_3.webp","p-ghood_grey_4.webp","p-ghood_grey_5.webp","p-ghood_grey_4.webp","p-ghood_grey_3.webp","p-ghood_grey_2.webp"],"dred":["p-ghood_dred_1.webp","p-ghood_dred_2.webp","p-ghood_dred_3.webp","p-ghood_dred_4.webp","p-ghood_dred_5.webp","p-ghood_dred_4.webp","p-ghood_dred_3.webp","p-ghood_dred_2.webp"],"olive":["p-ghood_olive_1.webp","p-ghood_olive_2.webp","p-ghood_olive_3.webp","p-ghood_olive_4.webp","p-ghood_olive_5.webp","p-ghood_olive_4.webp","p-ghood_olive_3.webp","p-ghood_olive_2.webp"]}'>
-        <div class="spin360 spin360--sq" data-speed="430">
+        <div class="spin360 spin360--sq" data-speed="430" data-spin="off">
           <div class="spin360__box">
-            <img loading="lazy" decoding="async" class="f on" src="p-ghood_white_1.webp" alt="هودي قطن أبيض" fetchpriority="high">
-            <img loading="lazy" decoding="async" class="f" src="p-ghood_white_2.webp" alt="هودي قطن أبيض">
+            <img loading="lazy" decoding="async" class="f on" src="p-ghood_white_2.webp" alt="هودي قطن أبيض" fetchpriority="high">
             <img loading="lazy" decoding="async" class="f" src="p-ghood_white_3.webp" alt="هودي قطن أبيض">
             <img loading="lazy" decoding="async" class="f" src="p-ghood_white_4.webp" alt="هودي قطن أبيض">
             <img loading="lazy" decoding="async" class="f" src="p-ghood_white_5.webp" alt="هودي قطن أبيض">
             <img loading="lazy" decoding="async" class="f" src="p-ghood_white_6.webp" alt="هودي قطن أبيض">
             <img loading="lazy" decoding="async" class="f" src="p-ghood_white_7.webp" alt="هودي قطن أبيض">
             <img loading="lazy" decoding="async" class="f" src="p-ghood_white_8.webp" alt="هودي قطن أبيض">
+            <img loading="lazy" decoding="async" class="f" src="p-ghood_white_2.webp" alt="هودي قطن أبيض">
             
-          </div>
+                  <div class="gspin__w gspin__w--hood" aria-hidden="true"><span>ALZOZ</span></div>
+</div>
         </div>
         <div class="gspin__cols">
             <button type="button" class="gspin__sw on" data-col="white" style="--sw:#f4f4f4" aria-label="أبيض" title="أبيض"></button>
@@ -1523,7 +1532,7 @@ var ALZOZ = (() => {
         var viewer = el2.querySelector(".spin360");
         var imgs = [].slice.call(el2.querySelectorAll(".spin360__box img"));
         var txt = el2.querySelector(".gspin__txt");
-        if (viewer && txt) {
+        if (viewer && wEl) {
           viewer.addEventListener("spinchange", function(e) {
             var i = e.detail.i;
             txt.style.opacity = i === 0 || i === 1 || i === 7 ? "1" : "0";
@@ -1548,6 +1557,46 @@ var ALZOZ = (() => {
           return im;
         };
         el2.__pre = frameImg;
+        var wEl = el2.querySelector(".gspin__w");
+        var samplePlate = function(u) {
+          if (!wEl) return;
+          var im = frameImg(u);
+          var run = function() {
+            try {
+              var c = document.createElement("canvas");
+              c.width = 420;
+              c.height = 420;
+              var g2 = c.getContext("2d");
+              if (!g2) return;
+              g2.drawImage(im, 0, 0, 420, 420);
+              var hood = el2.classList.contains("gspin--hood");
+              var d = g2.getImageData(160, hood ? 148 : 100, 100, 24).data, r = 0, gg = 0, b = 0, n = 0;
+              for (var i = 0; i < d.length; i += 4) {
+                r += d[i];
+                gg += d[i + 1];
+                b += d[i + 2];
+                n++;
+              }
+              if (!n) return;
+              r = Math.round(r / n);
+              gg = Math.round(gg / n);
+              b = Math.round(b / n);
+              wEl.style.setProperty("--wplate", "rgb(" + r + "," + gg + "," + b + ")");
+              wEl.style.setProperty("--wink", 0.299 * r + 0.587 * gg + 0.114 * b > 120 ? "#0b0b0b" : "#f4f4f4");
+            } catch (e) {
+            }
+          };
+          if (im.complete) run();
+          else im.addEventListener("load", run, { once: true });
+        };
+        samplePlate(imgs[0].getAttribute("src") || "");
+        if (viewer) {
+          viewer.addEventListener("spinchange", function(e) {
+            if (!wEl) return;
+            var i = e.detail && typeof e.detail.i === "number" ? e.detail.i : 0;
+            wEl.style.opacity = i === 0 ? "1" : "0";
+          });
+        }
         var ready = function(u) {
           var im = frameImg(u);
           if (im.decode) return im.decode().catch(function() {
@@ -1559,6 +1608,7 @@ var ALZOZ = (() => {
           el2.classList.toggle("gspin--dark", !!GDARK[key]);
           return Promise.all(urls.map(ready)).then(function() {
             if (el2.__cur !== key) return;
+            samplePlate(urls[0]);
             imgs.forEach(function(im, k) {
               var u = urls[k];
               if (!u) return;
