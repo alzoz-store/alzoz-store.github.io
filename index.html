@@ -692,6 +692,43 @@ body.nowork{overflow:hidden}
 /* ---- rotating wordmark on the tees / hoodies blocks ---- */
 
 
+/* ===== round 14: every display image fills the width it can, never cropped =====
+   Photos take the full screen width with only a small gutter, and are contained
+   (never cropped). Text keeps a readable column. Where an image's own
+   proportions would make it taller than the screen, it stops at the height cap
+   and is centred, so nothing is ever cut off. */
+:root{--gut:10px; --imgmax:min(88vh,860px)}
+.wrap{max-width:none;padding-inline:var(--gut)}
+#products>.wrap{display:block}
+.hero>.wrap{display:block}
+.heroshot{max-width:none;margin-inline:auto}
+.heroshot img{width:100%;height:auto;max-height:var(--imgmax);object-fit:contain}
+
+/* readable text column inside the full-width shell */
+.hero .eyebrow,.hero h1,.hero p.lead,.hero .hero__cta,.hero .promise,
+.sec-head,.occ,.search,.ask,.intro,.gal-cta,
+.cat h3,.cat p,.items,.steps,.facts,.order,footer .wrap>*{max-width:640px;margin-inline:auto}
+
+/* carousels and garment turntables: square, as wide as the screen allows */
+.cycle,.gspin .spin360{max-width:min(100%,var(--imgmax));margin-inline:auto}
+
+/* customiser: full-width card, full-width preview, centred text */
+.custom{max-width:none;padding-inline:0}
+.custom>*:not(.preview){max-width:640px;margin-inline:auto;padding-inline:18px}
+.custom .preview{max-width:min(100%,calc(var(--imgmax)*0.8));margin-inline:auto}
+.preview img{object-fit:contain}
+
+/* work gallery: one photo per row, full width, nothing cut */
+.gal{grid-template-columns:1fr}
+.gal__i,.gal__i--wide,.gal__i:last-child{grid-column:1/-1;max-width:min(100%,calc(var(--imgmax)*1.34));margin-inline:auto;width:100%}
+.gal__i img,.gal__i--wide img,.gal__i:last-child img{width:100%;height:auto;max-height:var(--imgmax);object-fit:contain}
+
+/* keep the controls that belong to an image lined up with it, and let the
+   customiser preview use the same width */
+.gspin__cols{max-width:min(100%,var(--imgmax));margin-inline:auto;justify-content:center}
+.hero .heroshot{max-width:min(100%,calc(var(--imgmax)*0.8));margin-inline:auto}
+.custom #coPreview{max-width:min(100%,calc(var(--imgmax)*0.8))}
+
 </style>
 </head>
 <body>
