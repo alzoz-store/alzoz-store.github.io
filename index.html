@@ -1344,7 +1344,13 @@ var ALZOZ = (() => {
           var on = location.hash === "#work";
           wv.hidden = !on;
           document.body.classList.toggle("nowork", on);
-          if (on) wv.scrollTop = 0;
+          if (on) {
+            wv.scrollTop = 0;
+            var gi = wv.querySelectorAll(".gal img");
+            for (var k = 0; k < gi.length; k++) {
+              if (!gi[k].complete) gi[k].loading = "eager";
+            }
+          }
         };
         var closeWork = function() {
           if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
