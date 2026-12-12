@@ -330,7 +330,7 @@ html,body{margin:0;padding:0;background:#F4EEDD}
 
 /* ===== round 5: work gallery, payment pills, extra product photo ===== */
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gal__i{position:relative;border:2px solid var(--ink);background:#fff;overflow:hidden;margin:0}
+.gal__i{position:relative;border:2px solid var(--ink);background:#111;overflow:hidden;margin:0}
 .gal__i--wide{grid-column:1 / -1}
 .gal__i:last-child{grid-column:1 / -1}
 .gal__i:last-child img{height:150px}
@@ -1380,6 +1380,28 @@ var ALZOZ = (() => {
       }
     } catch (err) {
       console.error("alzoz fab", err);
+    }
+    try {
+      var galImgs = [].slice.call(document.querySelectorAll(".workview .gal img"));
+      var warmGal = function() {
+        galImgs.forEach(function(im) {
+          var s = im.getAttribute("src");
+          if (!s) return;
+          var pre = new Image();
+          pre.decoding = "async";
+          if (im.getAttribute("srcset")) pre.srcset = im.getAttribute("srcset");
+          if (im.getAttribute("sizes")) pre.sizes = im.getAttribute("sizes");
+          pre.src = s;
+        });
+      };
+      if (galImgs.length) {
+        if (document.readyState === "complete") setTimeout(warmGal, 1500);
+        else window.addEventListener("load", function() {
+          setTimeout(warmGal, 1500);
+        });
+      }
+    } catch (err) {
+      console.error("alzoz gallery warm", err);
     }
     try {
       var stages = [].slice.call(document.querySelectorAll(".stage3d"));
