@@ -698,6 +698,9 @@ body.nowork{overflow:hidden}
 .gspin__w--hood{top:44.6%}
 .gspin__w span{display:block;font-weight:900;letter-spacing:.02em;font-size:clamp(15px,6.5vw,31px);line-height:1;color:var(--wink,#0b0b0b);transform-style:preserve-3d;animation:wspin 6s linear infinite;will-change:transform}
 @keyframes wspin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+.gspin__w span.w3d{position:relative;transform-style:preserve-3d}
+.gspin__w i{display:block;font-style:normal;font-weight:900;letter-spacing:.02em;font-size:clamp(15px,6.5vw,31px);line-height:1;color:var(--wink,#0b0b0b);white-space:nowrap;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gspin__w i+i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateY(180deg)}
 @media (prefers-reduced-motion:reduce){.gspin__w span{animation:none}}
 
 </style>
@@ -846,7 +849,7 @@ body.nowork{overflow:hidden}
             <img loading="lazy" decoding="async" class="f" src="p-gtee_white_7.webp" alt="تيشيرت قطن أبيض">
             <img loading="lazy" decoding="async" class="f" src="p-gtee_white_8.webp" alt="تيشيرت قطن أبيض">
             
-                  <div class="gspin__w gspin__w--tee" aria-hidden="true"><span>ALZOZ</span></div>
+                  <div class="gspin__w gspin__w--tee" aria-hidden="true"><span class="w3d"><i>ALZOZ</i><i>ALZOZ</i></span></div>
 </div>
         </div>
         <div class="gspin__cols">
@@ -879,7 +882,7 @@ body.nowork{overflow:hidden}
             <img loading="lazy" decoding="async" class="f" src="p-ghood_white_8.webp" alt="هودي قطن أبيض">
             <img loading="lazy" decoding="async" class="f" src="p-ghood_white_2.webp" alt="هودي قطن أبيض">
             
-                  <div class="gspin__w gspin__w--hood" aria-hidden="true"><span>ALZOZ</span></div>
+                  <div class="gspin__w gspin__w--hood" aria-hidden="true"><span class="w3d"><i>ALZOZ</i><i>ALZOZ</i></span></div>
 </div>
         </div>
         <div class="gspin__cols">
