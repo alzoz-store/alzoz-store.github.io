@@ -52,11 +52,6 @@ button{font-family:inherit}
 .nav__links::-webkit-scrollbar{display:none}
 .nav__links a{font-size:12.5px;color:var(--ink-2);white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
 .nav__links a.on{color:var(--ink);border-color:var(--yellow)}
-.nav__wa{
-  display:grid;place-items:center;width:34px;height:34px;background:var(--ink);color:#fff;
-  border:2px solid var(--ink);flex:none
-}
-.nav__wa svg{width:17px;height:17px}
 .progress{position:absolute;right:0;bottom:-2px;height:3px;background:var(--yellow);width:0}
 
 /* ---------- hero ---------- */
@@ -220,14 +215,16 @@ footer .brand{font-family:var(--mono);letter-spacing:.18em;font-size:13px;direct
 footer p{font-size:12.5px;color:#3d3a32;line-height:1.8;margin:10px 0 0}
 footer .row{display:flex;justify-content:space-between;gap:10px;margin-top:16px;font-size:12px;color:var(--ink-2)}
 
-/* floating whatsapp */
-.fab{
-  position:fixed;inset-inline-start:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:8px;
-  background:var(--ink);color:#fff;border:2px solid var(--ink);padding:12px 16px;font-size:13px;font-weight:700;
-  box-shadow:0 8px 24px rgba(0,0,0,.24);transition:transform .2s,opacity .2s
+/* floating whatsapp: fixed bottom-right, clear of the phone's bottom edge */
+.fab-wa{
+  position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:85;
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:#25D366;color:#fff;border:2px solid rgba(255,255,255,.22);
+  box-shadow:0 10px 26px rgba(0,0,0,.5);transition:transform .2s,opacity .2s
 }
-.fab svg{width:18px;height:18px}
-.fab.hide{transform:translateY(80px);opacity:0}
+.fab-wa svg{width:30px;height:30px;display:block}
+.fab-wa:active{transform:scale(.94)}
+body.nowork .fab-wa,.fab-wa.is-away{opacity:0;pointer-events:none;transform:translateY(90px)}
 
 @media (prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
@@ -373,7 +370,6 @@ body{background:var(--paper);color:var(--ink)}
 .nav{background:rgba(0,0,0,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
 .nav__links a{font-size:12px;color:#FFFFFF;border-bottom:1px solid transparent;letter-spacing:.01em}
 .nav__links a.on{color:var(--gold);border-color:var(--gold)}
-.nav__wa{background:var(--gold);color:var(--navy);border:0;border-radius:999px;width:36px;height:36px}
 .nav__logo{height:30px;width:auto}
 
 .hero{padding:46px 0 6px}
@@ -587,7 +583,7 @@ footer bdi{color:var(--gold,#FFD84D);font-weight:700}
 html,body,#alzoz-site{background:#000}
 .nav{background:rgba(0,0,0,.9)}
 .fab{display:none!important}
-footer{padding-bottom:28px!important}
+footer{padding-bottom:84px!important} /* room so the floating whatsapp button never sits on the last footer line */
 .hero p.lead,.intro,.hint,.step p,.fact,.note,footer p,footer .row,.order__f>span,.occ__t,.spin__hint,.hoodie-colors__t,.item__d,.cat p,.search__empty{color:#fff!important}
 .nav__links a,.nav__more>summary,.nav__menu a{color:#fff!important}
 .nav__more[open]>summary{color:var(--gold,#FFD84D)!important}
@@ -733,9 +729,6 @@ body.nowork{overflow:hidden}
         </div>
       </details>
     </nav>
-    <a class="nav__wa" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" aria-label="واتساب">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 2.9.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
-    </a>
   </div>
   <div class="progress" id="progress"></div>
 </header>
@@ -1145,6 +1138,10 @@ body.nowork{overflow:hidden}
   </div>
 </div>
 
+<a class="fab-wa" id="fabWa" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" aria-label="كلمنا على واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 2.9.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+</a>
+
 </div>
 <script>
 var ALZOZ = (() => {
@@ -1347,6 +1344,42 @@ var ALZOZ = (() => {
       setTimeout(playCollage, 1200);
     } catch (err) {
       console.error("alzoz collage", err);
+    }
+    try {
+      var fab = document.getElementById("fabWa");
+      if (fab) {
+        var fabBusy = false;
+        var fabCheck = function() {
+          fabBusy = false;
+          var cs = getComputedStyle(fab);
+          var offR = parseFloat(cs.right) || 16, offB = parseFloat(cs.bottom) || 16;
+          var bw = fab.offsetWidth || 56, bh = fab.offsetHeight || 56;
+          var f2 = { right: window.innerWidth - offR, bottom: window.innerHeight - offB };
+          f2.left = f2.right - bw;
+          f2.top = f2.bottom - bh;
+          var els = document.querySelectorAll(".gspin__sw, .item__p, .item__c");
+          var hit = false;
+          for (var i = 0; i < els.length; i++) {
+            var r = els[i].getBoundingClientRect();
+            if (r.right > f2.left && r.left < f2.right && r.bottom > f2.top && r.top < f2.bottom) {
+              hit = true;
+              break;
+            }
+          }
+          fab.classList.toggle("is-away", hit);
+        };
+        var fabQueue = function() {
+          if (!fabBusy) {
+            fabBusy = true;
+            requestAnimationFrame(fabCheck);
+          }
+        };
+        window.addEventListener("scroll", fabQueue, { passive: true });
+        window.addEventListener("resize", fabQueue);
+        setTimeout(fabCheck, 400);
+      }
+    } catch (err) {
+      console.error("alzoz fab", err);
     }
     try {
       var stages = [].slice.call(document.querySelectorAll(".stage3d"));
