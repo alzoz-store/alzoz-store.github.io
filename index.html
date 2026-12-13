@@ -798,6 +798,15 @@ body.nowork{overflow:hidden}
 .co-f input::placeholder{color:#6d6657;opacity:1}
 .co-f input:focus{box-shadow:0 0 0 2px rgba(255,216,77,.5)}
 #coPreview,#coPreview *{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.order-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:10px}
+.order-options label{min-width:0;color:var(--gold);font-size:11px}
+.order-options input,.order-options select{display:block;width:100%;min-width:0;height:44px;border:1px solid rgba(255,216,77,.4);border-radius:2px;background:#111;color:#fff;font:inherit;font-size:13px;padding:7px 9px}
+.order-options input::placeholder{color:#ccc}
+#orderPick{width:min(calc(100% - 24px),480px);max-height:calc(100% - 32px);padding:18px;border:1px solid var(--gold);background:#161616;color:#fff;direction:rtl}
+#orderPick::backdrop{background:rgba(0,0,0,.75)}
+#orderPick h3{color:var(--gold);margin:0 0 6px}
+.order-preview-help{margin-block:10px;color:#fff;font-size:11px;line-height:1.85}
+#coSave{font-size:12px;margin-top:6px;min-height:44px}
 </style>
 </head>
 <body>
@@ -1169,10 +1178,10 @@ body.nowork{overflow:hidden}
           <label class="order__f"><span>اسمك</span><input id="oName" type="text" placeholder="اكتب اسمك" aria-label="اسمك"></label>
           <label class="order__f"><span>رقم الموبايل</span><input id="oPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" aria-label="رقم الموبايل"></label>
           <label class="order__f"><span>المنتج اللي عايزه</span><input id="oItem" type="text" placeholder="مثال: مج مطبوع" aria-label="المنتج"></label>
-          <label class="order__f"><span>الكمية</span><input id="oQty" type="number" min="1" value="1" inputmode="numeric" placeholder="1" aria-label="الكمية"></label>
         </div>
+        <div class="order-options" id="quickOptions"></div>
         <a class="btn order__send" id="oSend" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
-        <p class="order__hint">اكتب بياناتك، والزرار هيفتح واتساب برسالة فيها الطلب جاهزة — ابعت الرسالة وخلاص.</p>
+        <p class="order__hint">راجع تفاصيلك في واتساب. الطلب بيتأكد بعد موافقتك على التصميم النهائي والإجمالي شامل الشحن.</p>
       </form>
     </section>
 
@@ -1253,8 +1262,15 @@ body.nowork{overflow:hidden}
         <div class="palette__grid" id="coPalGrid"></div>
       </div>
 
+      <div class="order-options" id="customOptions"></div>
+      <div class="order-preview-help">
+        <p>احفظ صورة المعاينة أو خد لقطة شاشة، وارفقها بنفسك في شات واتساب.</p>
+        <button class="btn btn--ghost" id="coSave" type="button">احفظ صورة المعاينة</button>
+        <p id="coSaveStatus" role="status" aria-live="polite"></p>
+        <p>الطلب بيتأكد بعد موافقتك على التصميم النهائي والإجمالي شامل الشحن.</p>
+      </div>
       <div class="custom__actions">
-        <a class="btn" id="coWa" href="https://wa.me/201559110289">اطلب زي ما هو على واتساب</a>
+        <a class="btn" id="coWa" href="https://wa.me/201559110289">ابعت تفاصيل الطلب على واتساب</a>
         <button class="btn btn--ghost" id="coReset" type="button">رجّع مكانه</button>
       </div>
       </div>
@@ -1266,7 +1282,7 @@ body.nowork{overflow:hidden}
   <div class="wrap">
     <div class="sec-head reveal"><span class="num">03</span><h2>إزاي تطلب</h2></div>
     <div class="steps reveal">
-      <div class="step"><span class="step__n">01</span><p>اختار المنتج واضغط عليه: هيفتح واتساب برسالة فيها اسم المنتج.</p></div>
+      <div class="step"><span class="step__n">01</span><p>اختار المنتج وحدد تفاصيله، وبعدين افتح واتساب وابعت رسالة الطلب.</p></div>
       <div class="step"><span class="step__n">02</span><p>ابعت التصميم أو الاسم اللي عايزه، والمقاس، والكمية.</p></div>
       <div class="step"><span class="step__n">03</span><p>السعر النهائي ومدة التنفيذ بيوصلك على واتساب قبل ما الشغل يبدأ.</p></div>
       <div class="step"><span class="step__n">04</span><p>ادفع أونلاين أو كاش عند الاستلام، زي ما يريحك.</p></div>
@@ -1326,6 +1342,18 @@ body.nowork{overflow:hidden}
 </a>
 
 </div>
+<dialog id="orderPick" aria-labelledby="pickProduct">
+  <form method="dialog">
+    <h3 id="pickProduct"></h3>
+    <p class="order-preview-help">اختار تفاصيل الطلب قبل ما تفتح واتساب. التوفر بيتأكد في الشات.</p>
+    <div class="order-options" id="pickOptions"></div>
+    <div class="custom__actions">
+      <a class="btn" id="pickWa" href="https://wa.me/201559110289">افتح واتساب</a>
+      <button class="btn btn--ghost" type="button" id="pickClose">رجوع</button>
+    </div>
+  </form>
+</dialog>
+<script src="order-whatsapp.js"></script>
 <script>
 var ALZOZ = (() => {
   var __defProp = Object.defineProperty;
@@ -1654,29 +1682,6 @@ var ALZOZ = (() => {
       console.error("alzoz catcycle", err);
     }
     try {
-      var of = document.getElementById("orderForm");
-      if (of) {
-        let upd = function() {
-          var parts = [];
-          if (f.name.value.trim()) parts.push("\u0627\u0644\u0627\u0633\u0645: " + f.name.value.trim());
-          if (f.phone.value.trim()) parts.push("\u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644: " + f.phone.value.trim());
-          if (f.item.value.trim()) parts.push("\u0627\u0644\u0645\u0646\u062A\u062C: " + f.item.value.trim());
-          if (f.qty.value.trim()) parts.push("\u0627\u0644\u0643\u0645\u064A\u0629: " + f.qty.value.trim());
-          var msg = parts.length ? "\u0645\u0631\u062D\u0628\u0627\u060C \u0639\u0627\u064A\u0632 \u0623\u0637\u0644\u0628:\n" + parts.join("\n") : "\u0645\u0631\u062D\u0628\u0627\u060C \u0639\u0627\u064A\u0632 \u0623\u0637\u0644\u0628";
-          send.setAttribute("href", base + encodeURIComponent(msg));
-        };
-        var f = { name: document.getElementById("oName"), phone: document.getElementById("oPhone"), item: document.getElementById("oItem"), qty: document.getElementById("oQty") };
-        var send = document.getElementById("oSend");
-        var base = "https://wa.me/201559110289?text=";
-        ["name", "phone", "item", "qty"].forEach(function(k) {
-          if (f[k]) f[k].addEventListener("input", upd);
-        });
-        upd();
-      }
-    } catch (err) {
-      console.error("alzoz orderform", err);
-    }
-    try {
       [].slice.call(document.querySelectorAll(".spin360")).forEach(function(el2) {
         var frames = [].slice.call(el2.querySelectorAll("img"));
         if (frames.length < 2) return;
@@ -1908,7 +1913,6 @@ var ALZOZ = (() => {
     try {
       var coPrev = document.getElementById("coPreview");
       if (coPrev) {
-        var CO_WA = "201559110289";
         var CO_PRODUCTS = {
           digital: { wa: "مج حراري أسود (ديجيتال)", src: "p-prev-digital.webp", ratio: 0.4619, ink: "#f2eee2",
             quad: [[26.67, 23.08], [73.33, 23.08], [73.33, 71], [26.67, 71]] },
@@ -2071,29 +2075,24 @@ var ALZOZ = (() => {
             co.oy.toFixed(2) + "px)) rotate(" + co.rot + "deg)";
         };
 
-        var coLink = function() {
-          var P = CO_PRODUCTS[co.p];
-          var msg;
-          if (co.mode === "img" && co.upW) {
-            msg = "مرحبا، عايز أطلب: " + P.wa + "\n" +
-              "عندي تصميم جاهز" + (co.upName ? " (ملف: " + co.upName + ")" : "") +
-              " وعملت معاينة عليه على الموقع.\n" +
-              "هبعت ملف التصميم هنا بعد الرسالة.\n" +
-              "عايزها زي ما شفتها في المعاينة.";
-          } else if (co.mode === "img") {
-            msg = "مرحبا، عايز أطلب: " + P.wa + "\n" +
-              "عايز أرفع تصميمي وأشوفه على المنتج قبل الطلب.";
-          } else if (coTextValue()) {
-            msg = "مرحبا، عايز أطلب: " + P.wa + "\n" +
-              "الاسم/النص: «" + coTextValue() + "»\n" +
-              "الستايل: " + CO_STYLES[co.st].n + " — اللون: " + co.inkName + "\n" +
-              "عملت المعاينة على الموقع وعجبتني، عايزها زي ما هي.";
+        var coDetails = function() {
+          var lines=[];
+          if(co.mode === "img" && co.upW) {
+            lines.push("ملف التصميم: " + co.upName, "هارفق صورة المعاينة وملف التصميم في الشات.");
+          } else if(co.mode === "text" && coTextValue()) {
+            lines.push("الاسم/النص: «" + coTextValue() + "»", "ستايل النص: " + CO_STYLES[co.st].n + " | لون النص: " + co.inkName, "هارفق صورة المعاينة في الشات.");
           } else {
-            msg = "مرحبا، عايز أطلب: " + P.wa + "\n" +
-              "شفت المعاينة على الموقع، وهبعت الاسم/التصميم هنا بعد الرسالة.";
+            lines.push("هارفق التصميم أو أكتب النص في الشات.");
           }
-          return "https://wa.me/" + CO_WA + "?text=" + encodeURIComponent(msg);
+          if(coGeo && ((co.mode === "img" && co.upW) || (co.mode === "text" && coTextValue()))) {
+            var dx=Math.round(100*co.ox/coGeo.w), dy=Math.round(100*co.oy/coGeo.h);
+            lines.push("حجم " + (co.mode === "img" ? "التصميم: " + coScale.value : "النص: " + coSize.value) + "% | الدوران: " + co.rot + "°");
+            if(dx || dy) lines.push("إزاحة المعاينة عن المنتصف: أفقي " + dx + "%، رأسي " + dy + "%");
+          }
+          return lines;
         };
+        var customOrder = ALZOZOrder.custom(coWaBtn, function(){return {name:CO_PRODUCTS[co.p].wa, extra:coDetails()};});
+        ALZOZOrder.preview(function(){return {preview:coPrev, image:coImg, layer:co.mode === "text"?coLayer:coUp, geo:coGeo, ox:co.ox, oy:co.oy, rot:co.rot};});
 
         var coRender = function() {
           var P = CO_PRODUCTS[co.p];
@@ -2117,7 +2116,7 @@ var ALZOZ = (() => {
             if (co.upW) coFitImg(g);
           }
           coPlace(g);
-          coWaBtn.setAttribute("href", coLink());
+          customOrder.update();
         };
 
         var coSetInk = function(hex, name, picked) {
@@ -2130,6 +2129,7 @@ var ALZOZ = (() => {
 
         var coProduct = function(k, keepInk) {
           if (!CO_PRODUCTS[k]) return;
+          if(co.p !== k) customOrder.product(k);
           co.p = k;
           [].slice.call(document.querySelectorAll("#coChips .chip")).forEach(function(b) {
             b.classList.toggle("on", b.getAttribute("data-p") === k);
@@ -2335,7 +2335,9 @@ var ALZOZ = (() => {
 
         [].slice.call(document.querySelectorAll("[data-tryon]")).forEach(function(b) {
           b.addEventListener("click", function() {
-            coProduct(b.getAttribute("data-tryon"));
+            var k=b.getAttribute("data-tryon");
+            coProduct(k);
+            customOrder.prefill(ALZOZOrder.selectedColour(b.closest(".cat")));
             var t = document.getElementById("custom");
             if (t) {
               try { t.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { t.scrollIntoView(); }
@@ -2355,6 +2357,7 @@ var ALZOZ = (() => {
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(coRender, function() {});
         } catch (e) {}
         coImg.addEventListener("load", function() { coRender(); });
+        customOrder.product(co.p);
         coRender();
       }
     } catch (err) {
