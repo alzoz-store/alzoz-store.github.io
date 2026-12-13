@@ -2121,7 +2121,7 @@ try { ALZOZ.init(document.getElementById('alzoz-site')); } catch (e) { console.e
     const src = source();
     if (video.getAttribute('src') !== src) {
       video.hidden = true;
-      video.poster = slot.querySelector('img').currentSrc;
+      video.poster = wide.matches ? 'p-tote-poster-wide.webp' : 'p-tote-poster-vertical.webp';
       video.src = src;
     }
     video.muted = true;
