@@ -360,6 +360,16 @@ html,body{margin:0;padding:0;background:#F4EEDD}
 .ask p{margin:0 0 12px;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
 
 /* ===== round 10: navy ground + strong gold (ALZOZ logo palette) ===== */
+
+/* ===== round 25: ornamental Arabic faces for the name preview ===== */
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url('f-amiri-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url('f-amiri-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Aref Ruqaa';font-style:normal;font-weight:700;font-display:swap;src:url('f-arefruqaa-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Aref Ruqaa';font-style:normal;font-weight:700;font-display:swap;src:url('f-arefruqaa-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Katibeh';font-style:normal;font-weight:400;font-display:swap;src:url('f-katibeh-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Katibeh';font-style:normal;font-weight:400;font-display:swap;src:url('f-katibeh-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Reem Kufi';font-style:normal;font-weight:600;font-display:swap;src:url('f-reemkufi-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Reem Kufi';font-style:normal;font-weight:600;font-display:swap;src:url('f-reemkufi-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --paper:#000000; --paper-2:#111111; --ink:#F6F1E4; --ink-2:#FFFFFF;
   --yellow:#FFD84D; --blue:#FFD84D; --line:rgba(255,216,77,.22);
@@ -735,6 +745,47 @@ body.nowork{overflow:hidden}
 /* Anchor the scrolling track at its start even on the RTL page. */
 .ticker{direction:ltr}
 
+
+/* ===== round 25: live preview — name styles, upload, perspective plate ===== */
+.co-tabs{display:flex;gap:8px;margin:0 0 12px}
+.co-tab{flex:1;min-height:44px;border:1px solid rgba(255,216,77,.45);background:transparent;color:#F6F1E4;font-family:inherit;font-size:13px;font-weight:700;border-radius:2px;cursor:pointer;padding:8px 6px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.co-tab.on{background:var(--gold,#FFD84D);border-color:var(--gold,#FFD84D);color:#111}
+.co-styles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.co-st{min-height:42px;border:1px solid rgba(255,216,77,.45);background:transparent;color:#F6F1E4;font-family:inherit;font-size:13px;font-weight:700;border-radius:2px;cursor:pointer;padding:6px 12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.co-st.on{background:var(--gold,#FFD84D);border-color:var(--gold,#FFD84D);color:#111}
+.co-up{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-height:92px;border:1px dashed rgba(255,216,77,.5);border-radius:2px;cursor:pointer;padding:14px 12px;text-align:center;margin:0 0 12px;background:rgba(255,216,77,.04)}
+.co-up.over{border-color:var(--gold,#FFD84D);background:rgba(255,216,77,.12)}
+.co-up b{font-size:13.5px;color:#fff;font-weight:700}
+.co-up span{font-size:11px;color:#c9c3b4;line-height:1.6}
+.co-file{display:flex;align-items:center;gap:10px;font-size:11.5px;color:#c9c3b4;margin:-6px 0 12px}
+.co-file[hidden]{display:none}
+.co-file span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start}
+.co-file button{flex:none;background:transparent;border:1px solid rgba(255,216,77,.45);color:var(--gold,#FFD84D);font-family:inherit;font-size:11.5px;padding:6px 10px;border-radius:2px;cursor:pointer}
+.co-sl{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.co-sl[hidden]{display:none}
+.co-sl>span{flex:none;font-size:11.5px;color:#c9c3b4;min-width:62px}
+.co-sl .slider{margin:0}
+.co-plate{position:absolute;left:0;top:0;z-index:3;overflow:hidden;transform-origin:0 0}
+.co-tx{position:absolute;left:50%;top:50%;text-align:center;line-height:1.18;white-space:pre-wrap;direction:ltr;unicode-bidi:plaintext;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;color:#fff;font-weight:700;max-width:100%}
+.co-tx:active{cursor:grabbing}
+.co-tx[hidden]{display:none!important}
+.co-tx--rule::after{content:"";display:block;height:1px;background:currentColor;width:62%;margin:.3em auto 0;opacity:.85}
+.co-up-img{position:absolute;left:50%;top:50%;max-width:none;cursor:grab;user-select:none;-webkit-user-drag:none;touch-action:none}
+.co-up-img:active{cursor:grabbing}
+.co-up-img[hidden]{display:none!important}
+.chips{flex-wrap:wrap}
+.chip{flex:0 0 calc((100% - 16px)/3);min-width:0}
+.tryon{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:0 0 12px;background:transparent;border:1px solid rgba(255,216,77,.5);color:var(--gold,#FFD84D);font-family:inherit;font-size:13px;font-weight:700;border-radius:2px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tryon:active{background:rgba(255,216,77,.12)}
+@media (min-width:900px){.tryon{max-width:420px}}
+@media (min-width:900px){.custom{max-width:560px;margin-inline:auto}}
+/* round 25b: field caption, no selection tint while dragging */
+.co-f{display:block;margin:0 0 12px}
+.co-f>span{display:block;font-size:11px;font-weight:700;color:#FFD84D;margin:0 0 6px}
+.co-f input{display:block;width:100%;background:#F7F3E6;border:1px solid #FFD84D;border-radius:2px;color:#14120e;font-family:inherit;font-size:15px;font-weight:700;padding:12px 14px;outline:none;-webkit-appearance:none;appearance:none}
+.co-f input::placeholder{color:#6d6657;opacity:1}
+.co-f input:focus{box-shadow:0 0 0 2px rgba(255,216,77,.5)}
+#coPreview,#coPreview *{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -833,6 +884,7 @@ body.nowork{overflow:hidden}
       </div>
       <h3>مجات</h3>
       <p>مج بتصميمك: اسم، صورة، أو شعار شركة.</p>
+      <button class="tryon" type="button" data-tryon="digital">جرّب اسمك أو تصميمك عليه</button>
       <div class="items">
         <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%85%D8%AC%20%D8%A8%D8%AD%D9%81%D8%B1%20%D9%84%D9%8A%D8%B2%D8%B1"><img decoding="async" class="item__img" src="p-mug_thumb_engrave.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج بحفر ليزر</span><span class="item__d">اسم أو شعار محفور، مش بيتمسح مع الغسيل</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
         <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%85%D8%AC%20%D8%A8%D8%A7%D9%84%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9"><img decoding="async" class="item__img" src="p-mug_thumb_print.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج بالطباعة</span><span class="item__d">اسم أو صورة أو شعار، طباعة على وش المج</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
@@ -890,6 +942,7 @@ body.nowork{overflow:hidden}
       </div>
       <h3>تيشيرتات</h3>
       <p>تيشيرت قطن بتصميمك، لقطعة واحدة أو لمجموعة.</p>
+      <button class="tryon" type="button" data-tryon="tee">جرّب اسمك أو تصميمك عليه</button>
       <div class="items">
         <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%AA%D9%8A%D8%B4%D9%8A%D8%B1%D8%AA%20%D9%82%D8%B7%D9%86%20%D8%A8%D8%A7%D9%84%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9"><img decoding="async" class="item__img" src="p-tee-blank-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">تيشيرت قطن بالطباعة</span><span class="item__d">طباعة قدام أو ورا، بمقاسات من صغير لكبير</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
         <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%AA%D9%8A%D8%B4%D9%8A%D8%B1%D8%AA%D8%A7%D8%AA%20%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A7%D8%AA"><img decoding="async" class="item__img" src="p-tee-blank-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">تيشيرتات مجموعات</span><span class="item__d">نفس التصميم لعدد أفراد، مع أرقام وأسماء</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
@@ -921,6 +974,7 @@ body.nowork{overflow:hidden}
       </div>
       <h3>هوديز</h3>
       <p>هودي قطن بتصميمك، مع أسماء أو أرقام للمجموعات.</p>
+      <button class="tryon" type="button" data-tryon="hoodie">جرّب اسمك أو تصميمك عليه</button>
       <div class="items">
         <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%87%D9%88%D8%AF%D9%8A%20%D8%A8%D8%A7%D9%84%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9"><img decoding="async" class="item__img" src="p-ghost-blank-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">هودي بالطباعة</span><span class="item__d">قطن تقيل، طباعة على الصدر أو الضهر</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
       </div>
@@ -943,6 +997,7 @@ body.nowork{overflow:hidden}
       </div>
       <h3>شنط</h3>
       <p>شنطة قماش (توت) بتصميمك، للهدايا وللمحلات.</p>
+      <button class="tryon" type="button" data-tryon="tote">جرّب اسمك أو تصميمك عليه</button>
       <div class="items">
         <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%B4%D9%86%D8%B7%D8%A9%20%D9%82%D9%85%D8%A7%D8%B4"><img decoding="async" class="item__img" src="p-tote-blank-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">شنطة قماش (توت)</span><span class="item__d">شنطة قطن طبيعي بالطباعة</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
       </div>
@@ -965,6 +1020,7 @@ body.nowork{overflow:hidden}
       </div>
       <h3>الحفر بالليزر</h3>
       <p>حفر على الخشب والأكريليك والمعادن: هدايا، دروع، وهدايا شركات.</p>
+      <button class="tryon" type="button" data-tryon="box">جرّب اسمك أو تصميمك عليه</button>
       <div class="items">
         <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%AF%D8%B1%D8%B9%20%D9%85%D8%AD%D9%81%D9%88%D8%B1"><img decoding="async" class="item__img" src="p-laser-box-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">درع خشب أو أكريليك محفور</span><span class="item__d">للتكريم والجوائز، باسم الشركة أو الشخص</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
         <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%B5%D9%86%D8%AF%D9%88%D9%82%20%D8%AE%D8%B4%D8%A8%20%D9%85%D8%AD%D9%81%D9%88%D8%B1"><img decoding="async" class="item__img" src="p-wood-engrave-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">صندوق خشب محفور</span><span class="item__d">هدايا أزواج وتخرج وأعياد ميلاد</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
@@ -1038,6 +1094,7 @@ body.nowork{overflow:hidden}
       </div>
       <h3>محافظ وأقلام محفورة</h3>
       <p>هدية شخصية باسم أو عبارة، بتتحفر حسب الطلب.</p>
+      <button class="tryon" type="button" data-tryon="wallet">جرّب اسمك أو تصميمك عليه</button>
       <div class="items">
         <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%85%D8%AD%D9%81%D8%B8%D8%A9%20%D9%85%D8%AD%D9%81%D9%88%D8%B1%D8%A9"><img decoding="async" class="item__img" src="p-desk-set-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">محفظة محفورة بالاسم</span><span class="item__d">اسم أو حروف أولى محفورة على المحفظة</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
         <a class="item" href="https://wa.me/201559110289?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D9%82%D9%84%D9%85%20%D9%85%D8%AD%D9%81%D9%88%D8%B1"><img decoding="async" class="item__img" src="p-work-legal-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">قلم محفور</span><span class="item__d">اسم أو شعار محفور على القلم</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">اطلب على واتساب</span></span></a>
@@ -1075,36 +1132,66 @@ body.nowork{overflow:hidden}
     <div class="sec-head reveal"><span class="num">02</span><h2>اطلب على مزاجك</h2></div>
     <div class="custom reveal">
       <div class="eyebrow">معاينة حية</div>
-      <h3>اكتب اللي إنت عايزه وشوفه على المنتج.</h3>
-      <p class="hint">اكتب اسم أو جملة، حرّكها بإيدك على الصورة، وكبّرها ولونها. اللي يعجبك ابعته على واتساب زي ما هو.</p>
+      <h3>شوف اسمك أو تصميمك على المنتج قبل ما تطلب.</h3>
+      <p class="hint">اختار المنتج، اكتب اسم أو جملة واختار ستايل، أو ارفع تصميمك — وشوفه على المنتج. حرّكه بإيدك، كبّره ولفّه، واللي يعجبك ابعته على واتساب.</p>
 
-      <div class="field">
-        <label>النص المطلوب</label>
-        <input id="coText" type="text" maxlength="40" placeholder="ALZOZ" autocomplete="off">
+      <div class="co-tabs" role="tablist" aria-label="نوع المعاينة">
+        <button class="co-tab on" id="coTabText" type="button" role="tab" aria-selected="true" data-mode="text">اسم أو نص</button>
+        <button class="co-tab" id="coTabImg" type="button" role="tab" aria-selected="false" data-mode="img">تصميم أو صورة</button>
       </div>
 
-      <button class="btn" id="coApply" type="button" style="width:100%;margin-bottom:4px">طبّق النص على المنتج</button>
+      <div id="coPaneText">
+        <label class="co-f" for="coText"><span>النص المطلوب</span>
+          <input id="coText" type="text" maxlength="40" placeholder="اكتب الاسم هنا" autocomplete="off">
+        </label>
+        <div class="co-styles" id="coStyles" role="group" aria-label="ستايل الاسم">
+          <button class="co-st on" type="button" data-s="kufi">كوفي</button>
+          <button class="co-st" type="button" data-s="naskh">نسخ</button>
+          <button class="co-st" type="button" data-s="ruqaa">رقعة</button>
+          <button class="co-st" type="button" data-s="zakh">زخرفي</button>
+          <button class="co-st" type="button" data-s="reem">هندسي</button>
+        </div>
+      </div>
+
+      <div id="coPaneImg" hidden>
+        <label class="co-up" for="coFile">
+          <b>ارفع تصميمك أو صورتك</b>
+          <span>PNG بخلفية شفافة هو الأفضل — أو صورة عادية JPG</span>
+        </label>
+        <input id="coFile" type="file" accept="image/*" hidden>
+        <div class="co-file" id="coFileInfo" hidden>
+          <span id="coFileName"></span>
+          <button type="button" id="coFileClear">امسح</button>
+        </div>
+      </div>
 
       <div class="chips" id="coChips">
         <button class="chip on" data-p="digital" type="button">مج ديجيتال</button>
-        <button class="chip" data-p="wallet" type="button">محفظة</button>
-        <button class="chip" data-p="wood" type="button">خشب</button>
+        <button class="chip" data-p="thermos" type="button">ترمس</button>
         <button class="chip" data-p="tee" type="button">تيشيرت</button>
         <button class="chip" data-p="hoodie" type="button">هودي</button>
+        <button class="chip" data-p="tote" type="button">شنطة</button>
+        <button class="chip" data-p="box" type="button">خشب</button>
+        <button class="chip" data-p="wallet" type="button">محفظة</button>
       </div>
 
       <div class="preview" id="coPreview">
-        <img loading="lazy" decoding="async" id="coImg" src="p-mug_type_02.webp" alt="معاينة المنتج" hidden>
-        <div class="txt" id="coLayer">ALZOZ</div>
+        <img id="coImg" src="p-prev-digital.webp" alt="معاينة المنتج" width="315" height="682" decoding="async">
+        <div class="co-plate" id="coPlate">
+          <div class="co-tx" id="coLayer">ALZOZ</div>
+          <img class="co-up-img" id="coUpImg" alt="تصميمك على المنتج" hidden>
+        </div>
         <span class="preview__cap">معاينة تقريبية — الشكل النهائي بيتظبط معاك على واتساب</span>
       </div>
 
-      <input class="slider" id="coSize" type="range" min="12" max="44" value="20" aria-label="حجم النص">
+      <label class="co-sl" id="coSizeWrap"><span>حجم النص</span><input class="slider" id="coSize" type="range" min="8" max="44" value="24" aria-label="حجم النص"></label>
+      <label class="co-sl" id="coScaleWrap" hidden><span>حجم التصميم</span><input class="slider" id="coScale" type="range" min="30" max="180" value="100" aria-label="حجم التصميم"></label>
+      <label class="co-sl" id="coRotWrap"><span>دوران</span><input class="slider" id="coRot" type="range" min="-25" max="25" value="0" aria-label="لف التصميم"></label>
 
       <div class="inks" id="coInks">
         <button class="inkbtn" id="coInkBtn" type="button" aria-expanded="false" aria-controls="coPalette">
-          <span class="inkbtn__sw" id="coInkSw" style="background:#1b1b1b"></span>
-          <span class="inkbtn__tx"><b>لون النص</b><span id="coInkName">أسود</span></span>
+          <span class="inkbtn__sw" id="coInkSw" style="background:#f2eee2"></span>
+          <span class="inkbtn__tx"><b>لون النص</b><span id="coInkName">أوف وايت</span></span>
           <i class="inkbtn__chev">▾</i>
         </button>
       </div>
@@ -1116,7 +1203,8 @@ body.nowork{overflow:hidden}
 
       <div class="custom__actions">
         <a class="btn" id="coWa" href="https://wa.me/201559110289">اطلب زي ما هو على واتساب</a>
-        <button class="btn btn--ghost" id="coReset" type="button">رجّع مكانها</button>
+        <button class="btn btn--ghost" id="coReset" type="button">رجّع مكانه</button>
+      </div>
       </div>
     </div>
   </div>
@@ -1765,229 +1853,459 @@ var ALZOZ = (() => {
       console.error("alzoz gspin", err);
     }
     try {
-      let coSetSrc = function(target, u) {
-        target.onerror = function() {
-          target.onerror = null;
-          if (location.search && u.indexOf("?") < 0) target.src = u + location.search;
+      var coPrev = document.getElementById("coPreview");
+      if (coPrev) {
+        var CO_WA = "201559110289";
+        var CO_PRODUCTS = {
+          digital: { wa: "مج حراري أسود (ديجيتال)", src: "p-prev-digital.webp", ratio: 0.4619, ink: "#f2eee2",
+            quad: [[26.67, 23.08], [73.33, 23.08], [73.33, 71], [26.67, 71]] },
+          thermos: { wa: "ترمس ستانلس ستيل", src: "p-prev-thermos.webp", ratio: 0.6095, ink: "#1b1b1b",
+            quad: [[18.75, 27.38], [51.56, 27.38], [51.56, 77], [18.75, 77]] },
+          tee: { wa: "تيشيرت قطن بالطباعة", src: "p-prev-tee.webp", ratio: 0.6461, ink: "#1b1b1b",
+            quad: [[31.58, 20.21], [68.42, 20.21], [68.42, 40.43], [31.58, 40.43]] },
+          hoodie: { wa: "هودي قطن بالطباعة", src: "p-prev-hoodie.webp", ratio: 0.6957, ink: "#1b1b1b",
+            quad: [[36, 43], [64, 43], [64, 55], [36, 55]] },
+          tote: { wa: "شنطة توت قماش", src: "p-prev-tote.webp", ratio: 0.7007, ink: "#1b1b1b",
+            quad: [[22, 42], [78, 42], [78, 81], [22, 81]] },
+          box: { wa: "صندوق خشب محفور", src: "p-prev-box.webp", ratio: 1.4, ink: "#3a2a18",
+            quad: [[35.12, 17.5], [82.14, 35], [61.9, 52.5], [15.48, 41.88]] },
+          wallet: { wa: "محفظة جلد محفورة", src: "p-prev-wallet.webp", ratio: 0.7, ink: "#d8a72a",
+            quad: [[17.14, 40], [82.86, 40], [82.86, 78], [17.14, 78]] }
         };
-        target.src = u;
-      }, text = function() {
-        return (input.value || "").trim() || "ALZOZ";
-      }, place = function() {
-        var p = PRODUCTS[cur];
-        prev.style.aspectRatio = p.ratio;
-        layer.style.left = p.x + dx + "%";
-        layer.style.top = p.y + dy + "%";
-        layer.style.maxWidth = p.w + "%";
-        var fs = +size.value, boxW = prev.clientWidth * (p.w / 100), natural, guard = 0;
-        layer.style.fontSize = fs + "px";
-        layer.style.whiteSpace = "nowrap";
-        layer.style.maxWidth = "none";
-        natural = layer.getBoundingClientRect().width;
-        layer.style.maxWidth = p.w + "%";
-        layer.style.whiteSpace = "pre-wrap";
-        while (fs > 9 && natural > boxW * 2 && guard++ < 80) {
-          fs -= 1;
-          layer.style.fontSize = fs + "px";
-          layer.style.whiteSpace = "nowrap";
-          layer.style.maxWidth = "none";
-          natural = layer.getBoundingClientRect().width;
-          layer.style.maxWidth = p.w + "%";
-          layer.style.whiteSpace = "pre-wrap";
+        var CO_STYLES = {
+          kufi: { n: "كوفي", f: "'Noto Kufi Arabic',sans-serif", w: 800, rule: 0 },
+          naskh: { n: "نسخ", f: "'Amiri',serif", w: 700, rule: 1 },
+          ruqaa: { n: "رقعة", f: "'Aref Ruqaa',serif", w: 700, rule: 0 },
+          zakh: { n: "زخرفي", f: "'Katibeh',serif", w: 400, rule: 1 },
+          reem: { n: "هندسي", f: "'Reem Kufi',sans-serif", w: 600, rule: 0 }
+        };
+        var coImg = document.getElementById("coImg");
+        var coPlate = document.getElementById("coPlate");
+        var coLayer = document.getElementById("coLayer");
+        var coUp = document.getElementById("coUpImg");
+        var coTextEl = document.getElementById("coText");
+        var coSize = document.getElementById("coSize");
+        var coScale = document.getElementById("coScale");
+        var coRot = document.getElementById("coRot");
+        var coWaBtn = document.getElementById("coWa");
+        var coFile = document.getElementById("coFile");
+        var coFileInfo = document.getElementById("coFileInfo");
+        var coFileName = document.getElementById("coFileName");
+        var coFileClear = document.getElementById("coFileClear");
+        var coSizeWrap = document.getElementById("coSizeWrap");
+        var coScaleWrap = document.getElementById("coScaleWrap");
+        var coPaneText = document.getElementById("coPaneText");
+        var coPaneImg = document.getElementById("coPaneImg");
+        var coResetBtn = document.getElementById("coReset");
+        var coInkBtn = document.getElementById("coInkBtn");
+        var coInkSw = document.getElementById("coInkSw");
+        var coInkName = document.getElementById("coInkName");
+        var coPalette = document.getElementById("coPalette");
+        var coPalGrid = document.getElementById("coPalGrid");
+        var coPalX = document.getElementById("coPalX");
+        var co = { p: "digital", mode: "text", st: "kufi", ink: CO_PRODUCTS.digital.ink, inkName: "أوف وايت",
+          ox: 0, oy: 0, rot: 0, upW: 0, upH: 0, upName: "", inkPicked: false };
+        var coGeo = null;
+
+        var coHomography = function(q, w, h) {
+          var x0 = q[0][0], y0 = q[0][1], x1 = q[1][0], y1 = q[1][1],
+              x2 = q[2][0], y2 = q[2][1], x3 = q[3][0], y3 = q[3][1];
+          var dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+          var dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+          var a, b, c, d, e, f, g, k;
+          if (Math.abs(dx3) < 1e-7 && Math.abs(dy3) < 1e-7) {
+            a = x1 - x0; b = x3 - x0; c = x0;
+            d = y1 - y0; e = y3 - y0; f = y0; g = 0; k = 0;
+          } else {
+            var den = dx1 * dy2 - dx2 * dy1;
+            if (!den) return null;
+            g = (dx3 * dy2 - dx2 * dy3) / den;
+            k = (dx1 * dy3 - dx3 * dy1) / den;
+            a = x1 - x0 + g * x1; b = x3 - x0 + k * x3; c = x0;
+            d = y1 - y0 + g * y1; e = y3 - y0 + k * y3; f = y0;
+          }
+          return [a / w, b / h, c, d / w, e / h, f, g / w, k / h, 1];
+        };
+        var coInv = function(M) {
+          var a = M[0], b = M[1], c = M[2], d = M[3], e = M[4], f = M[5], g = M[6], h = M[7], i = M[8];
+          var A = e * i - f * h, B = f * g - d * i, C = d * h - e * g;
+          var det = a * A + b * B + c * C;
+          if (!det) return null;
+          var r = 1 / det;
+          return [A * r, (c * h - b * i) * r, (b * f - c * e) * r,
+                  B * r, (a * i - c * g) * r, (c * d - a * f) * r,
+                  C * r, (b * g - a * h) * r, (a * e - b * d) * r];
+        };
+
+        var coMeasure = function() {
+          var P = CO_PRODUCTS[co.p];
+          var host = coPrev.parentNode;
+          var hostW = host ? host.clientWidth : 0;
+          if (!hostW) hostW = Math.min(window.innerWidth - 36, 480);
+          var maxH = Math.max(300, Math.min(window.innerHeight * 0.6, 540));
+          var wpx = Math.min(hostW, maxH * P.ratio);
+          coPrev.style.maxWidth = "none";
+          coPrev.style.width = Math.round(wpx) + "px";
+          coPrev.style.height = Math.round(wpx / P.ratio) + "px";
+          coPrev.style.marginInline = "auto";
+        };
+
+        var coGeom = function() {
+          var P = CO_PRODUCTS[co.p];
+          var r = coPrev.getBoundingClientRect();
+          if (!r.width || !r.height) return null;
+          var q = P.quad.map(function(pt) { return [pt[0] / 100 * r.width, pt[1] / 100 * r.height]; });
+          var w = Math.sqrt(Math.pow(q[1][0] - q[0][0], 2) + Math.pow(q[1][1] - q[0][1], 2));
+          var h = Math.sqrt(Math.pow(q[3][0] - q[0][0], 2) + Math.pow(q[3][1] - q[0][1], 2));
+          if (!w || !h) return null;
+          var M = coHomography(q, w, h);
+          if (!M) return null;
+          coPlate.style.width = w + "px";
+          coPlate.style.height = h + "px";
+          coPlate.style.left = "0px";
+          coPlate.style.top = "0px";
+          coPlate.style.transform = "matrix3d(" + [
+            M[0], M[3], 0, M[6],
+            M[1], M[4], 0, M[7],
+            0, 0, 1, 0,
+            M[2], M[5], 0, 1
+          ].join(",") + ")";
+          return { w: w, h: h, M: M, inv: coInv(M) };
+        };
+
+        var coTextValue = function() {
+          return (coTextEl.value || "").replace(/\s+/g, " ").trim();
+        };
+
+        var coFitText = function(g) {
+          var base = Math.max(6, (+coSize.value) / 100 * g.w);
+          var fs = base, guard = 0;
+          coLayer.style.fontSize = fs + "px";
+          coLayer.style.whiteSpace = "nowrap";
+          coLayer.style.maxWidth = "none";
+          while (coLayer.offsetWidth > g.w * 0.97 && fs > 7 && guard++ < 80) {
+            fs -= 1;
+            coLayer.style.fontSize = fs + "px";
+          }
+          if (coLayer.offsetWidth > g.w * 0.97) {
+            coLayer.style.whiteSpace = "pre-wrap";
+            coLayer.style.maxWidth = "100%";
+            while (coLayer.offsetHeight > g.h * 0.92 && fs > 7 && guard++ < 160) {
+              fs -= 1;
+              coLayer.style.fontSize = fs + "px";
+            }
+          }
+        };
+
+        var coFitImg = function(g) {
+          if (!co.upW || !co.upH) return;
+          var base = Math.min(g.w / co.upW, g.h / co.upH);
+          var k = base * ((+coScale.value) / 100);
+          coUp.style.width = Math.max(6, co.upW * k) + "px";
+          coUp.style.height = "auto";
+        };
+
+        var coPlace = function(g) {
+          var el = (co.mode === "text") ? coLayer : coUp;
+          if (!el || el.hidden) return;
+          var cw = el.offsetWidth, ch = el.offsetHeight;
+          var mx = Math.max(0, (g.w - cw) / 2), my = Math.max(0, (g.h - ch) / 2);
+          co.ox = Math.max(-mx, Math.min(mx, co.ox));
+          co.oy = Math.max(-my, Math.min(my, co.oy));
+          el.style.left = "50%";
+          el.style.top = "50%";
+          el.style.transform = "translate(calc(-50% + " + co.ox.toFixed(2) + "px), calc(-50% + " +
+            co.oy.toFixed(2) + "px)) rotate(" + co.rot + "deg)";
+        };
+
+        var coLink = function() {
+          var P = CO_PRODUCTS[co.p];
+          var msg;
+          if (co.mode === "img" && co.upW) {
+            msg = "مرحبا، عايز أطلب: " + P.wa + "\n" +
+              "عندي تصميم جاهز" + (co.upName ? " (ملف: " + co.upName + ")" : "") +
+              " وعملت معاينة عليه على الموقع.\n" +
+              "هبعت ملف التصميم هنا بعد الرسالة.\n" +
+              "عايزها زي ما شفتها في المعاينة.";
+          } else if (co.mode === "img") {
+            msg = "مرحبا، عايز أطلب: " + P.wa + "\n" +
+              "عايز أرفع تصميمي وأشوفه على المنتج قبل الطلب.";
+          } else if (coTextValue()) {
+            msg = "مرحبا، عايز أطلب: " + P.wa + "\n" +
+              "الاسم/النص: «" + coTextValue() + "»\n" +
+              "الستايل: " + CO_STYLES[co.st].n + " — اللون: " + co.inkName + "\n" +
+              "عملت المعاينة على الموقع وعجبتني، عايزها زي ما هي.";
+          } else {
+            msg = "مرحبا، عايز أطلب: " + P.wa + "\n" +
+              "شفت المعاينة على الموقع، وهبعت الاسم/التصميم هنا بعد الرسالة.";
+          }
+          return "https://wa.me/" + CO_WA + "?text=" + encodeURIComponent(msg);
+        };
+
+        var coRender = function() {
+          var P = CO_PRODUCTS[co.p];
+          coMeasure();
+          var g = coGeom();
+          if (!g) return;
+          coGeo = g;
+          if (co.mode === "text") {
+            var S = CO_STYLES[co.st];
+            coLayer.hidden = false;
+            coUp.hidden = true;
+            coLayer.style.fontFamily = S.f;
+            coLayer.style.fontWeight = S.w;
+            coLayer.style.color = co.ink;
+            coLayer.className = "co-tx" + (S.rule ? " co-tx--rule" : "");
+            coLayer.textContent = coTextValue() || "الزوز";
+            coFitText(g);
+          } else {
+            coLayer.hidden = true;
+            coUp.hidden = !co.upW;
+            if (co.upW) coFitImg(g);
+          }
+          coPlace(g);
+          coWaBtn.setAttribute("href", coLink());
+        };
+
+        var coSetInk = function(hex, name, picked) {
+          co.ink = hex;
+          co.inkName = name;
+          if (picked) co.inkPicked = true;
+          if (coInkSw) coInkSw.style.background = hex;
+          if (coInkName) coInkName.textContent = name;
+        };
+
+        var coProduct = function(k, keepInk) {
+          if (!CO_PRODUCTS[k]) return;
+          co.p = k;
+          [].slice.call(document.querySelectorAll("#coChips .chip")).forEach(function(b) {
+            b.classList.toggle("on", b.getAttribute("data-p") === k);
+          });
+          coImg.src = CO_PRODUCTS[k].src;
+          if (!keepInk) {
+            co.inkPicked = false;
+            coSetInk(CO_PRODUCTS[k].ink, coInkLabel(CO_PRODUCTS[k].ink), false);
+          }
+          co.ox = 0; co.oy = 0; co.rot = 0;
+          if (coRot) coRot.value = 0;
+          coRender();
+        };
+
+        var coInkLabel = function(hex) {
+          var found = "";
+          CO_INKS.forEach(function(p) { if (p[0] === hex) found = p[1]; });
+          return found || "لون مخصص";
+        };
+
+        var coSetMode = function(m) {
+          co.mode = m;
+          [].slice.call(document.querySelectorAll(".co-tab")).forEach(function(t) {
+            var on = t.getAttribute("data-mode") === m;
+            t.classList.toggle("on", on);
+            t.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          if (coPaneText) coPaneText.hidden = m !== "text";
+          if (coPaneImg) coPaneImg.hidden = m !== "img";
+          if (coSizeWrap) coSizeWrap.hidden = m !== "text";
+          if (coScaleWrap) coScaleWrap.hidden = m !== "img";
+          co.ox = 0; co.oy = 0; co.rot = 0;
+          if (coRot) coRot.value = 0;
+          coRender();
+        };
+
+        var CO_INKS = [
+          ["#1b1b1b", "أسود"], ["#3a3a3a", "رمادي غامق"], ["#7a7a7a", "رمادي"], ["#c9c4b6", "بيج فاتح"],
+          ["#f2eee2", "أوف وايت"], ["#ffffff", "أبيض"], ["#f4e3b2", "كريمي"], ["#d8a72a", "ذهبي"],
+          ["#b08d3f", "نحاسي"], ["#8a5a2b", "بني"], ["#c98b52", "عسلي"], ["#7d1f2e", "نبيتي"],
+          ["#c0483a", "أحمر"], ["#e2707a", "وردي"], ["#d2478a", "بمبي"], ["#a83279", "توتي"],
+          ["#6a3fa0", "بنفسجي"], ["#9b7bc4", "موف"], ["#2b3a8f", "نيلي"], ["#17383c", "كحلي"],
+          ["#1f5fbf", "أزرق"], ["#35a7c9", "سماوي"], ["#1aa39a", "تركواز"], ["#2e7d4f", "أخضر"],
+          ["#6b7a3a", "زيتي"], ["#e07a2a", "برتقالي"], ["#f0c419", "أصفر"], ["#6b3f1d", "شوكولاتة"],
+          ["#8c1c13", "طوبي"], ["#b8b0a0", "رملي"], ["#003049", "أزرق غامق"]
+        ];
+
+        if (coPalGrid) {
+          CO_INKS.forEach(function(pair) {
+            var b = document.createElement("button");
+            b.className = "sw";
+            b.type = "button";
+            b.setAttribute("data-c", pair[0]);
+            b.setAttribute("aria-label", pair[1]);
+            b.title = pair[1];
+            b.style.background = pair[0];
+            b.addEventListener("click", function() {
+              coSetInk(pair[0], pair[1], true);
+              coMarkSw();
+              coPalette.hidden = true;
+              coInkBtn.setAttribute("aria-expanded", "false");
+              coRender();
+            });
+            coPalGrid.appendChild(b);
+          });
         }
-        var msg = "\u0645\u0631\u062D\u0628\u0627\u060C \u0639\u0627\u064A\u0632 \u0623\u0637\u0644\u0628: " + p.label + ' \u2014 \u0645\u0643\u062A\u0648\u0628 \u0639\u0644\u064A\u0647: "' + text() + '"';
-        wa.setAttribute("href", "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg));
-      }, apply = function() {
-        layer.textContent = text();
-        place();
-      }, markSw = function() {
-        [].slice.call(grid.children).forEach(function(c) {
-          c.classList.toggle("on", c.getAttribute("data-c") === chosen);
+        var coMarkSw = function() {
+          if (!coPalGrid) return;
+          [].slice.call(coPalGrid.children).forEach(function(c) {
+            c.classList.toggle("on", c.getAttribute("data-c") === co.ink);
+          });
+        };
+        coMarkSw();
+
+        if (coInkBtn) coInkBtn.addEventListener("click", function() {
+          var open = coPalette.hidden;
+          coPalette.hidden = !open;
+          coInkBtn.setAttribute("aria-expanded", open ? "true" : "false");
         });
-      }, inkDefault = function() {
-        var p = PRODUCTS[cur];
-        if (!p || inkPicked) return;
-        chosen = p.ink || "#1b1b1b";
-        layer.style.color = chosen;
-        if (sw) sw.style.background = chosen;
-        var nmx = "";
-        INKS.forEach(function(pp) {
-          if (pp[0] === chosen) nmx = pp[1];
+        if (coPalX) coPalX.addEventListener("click", function() {
+          coPalette.hidden = true;
+          coInkBtn.setAttribute("aria-expanded", "false");
         });
-        if (nm) nm.textContent = nmx;
-        markSw();
-      }, togglePal = function(open) {
-        var next = typeof open === "boolean" ? open : pal.hidden;
-        pal.hidden = !next;
-        btn.setAttribute("aria-expanded", next ? "true" : "false");
-      };
-      var WA = "201559110289";
-      var PRODUCTS = {
-        digital: { label: "\u0645\u062C \u062F\u064A\u062C\u064A\u062A\u0627\u0644", src: IMG_DIGITAL, x: 50, y: 57, w: 24, ratio: "4/5", ink: "#ffffff" },
-        wallet: { label: "\u0645\u062D\u0641\u0638\u0629", src: IMG_WALLET, x: 50, y: 58, w: 34, ratio: "4/5", ink: "#d8a72a" },
-        wood: { label: "\u062E\u0634\u0628", src: IMG_WOOD, x: 50, y: 50, w: 30, ratio: "4/3" },
-        tee: { label: "\u062A\u064A\u0634\u064A\u0631\u062A", src: IMG_TEE, x: 50, y: 47, w: 30, ratio: "1/1" },
-        hoodie: { label: "\u0647\u0648\u062F\u064A", src: IMG_HOOD, x: 50, y: 50, w: 30, ratio: "1/1" }
-      };
-      var cur = "digital", dx = 0, dy = 0, inkPicked = false;
-      var input = document.getElementById("coText");
-      var layer = document.getElementById("coLayer");
-      var img = document.getElementById("coImg");
-      var size = document.getElementById("coSize");
-      var wa = document.getElementById("coWa");
-      var prev = document.getElementById("coPreview");
-      img.removeAttribute("srcset");
-      img.removeAttribute("sizes");
-      coSetSrc(img, PRODUCTS.digital.src);
-      img.hidden = false;
-      ["digital", "wallet", "wood", "hoodie", "tee"].forEach(function(k) {
-        var pre = new Image();
-        coSetSrc(pre, PRODUCTS[k].src);
-      });
-      input.addEventListener("input", apply);
-      input.addEventListener("keydown", function(e) {
-        if (e.key === "Enter") {
+
+        [].slice.call(document.querySelectorAll("#coChips .chip")).forEach(function(b) {
+          b.addEventListener("click", function() { coProduct(b.getAttribute("data-p")); });
+        });
+        [].slice.call(document.querySelectorAll(".co-tab")).forEach(function(t) {
+          t.addEventListener("click", function() { coSetMode(t.getAttribute("data-mode")); });
+        });
+        [].slice.call(document.querySelectorAll("#coStyles .co-st")).forEach(function(b) {
+          b.addEventListener("click", function() {
+            co.st = b.getAttribute("data-s");
+            [].slice.call(document.querySelectorAll("#coStyles .co-st")).forEach(function(x) {
+              x.classList.toggle("on", x === b);
+            });
+            var S = CO_STYLES[co.st];
+            try {
+              if (document.fonts && document.fonts.load) {
+                document.fonts.load(S.w + " 40px " + S.f).then(coRender, coRender);
+              }
+            } catch (e) {}
+            coRender();
+          });
+        });
+
+        if (coTextEl) {
+          coTextEl.addEventListener("input", function() { co.ox = 0; co.oy = 0; coRender(); });
+          coTextEl.addEventListener("keydown", function(e) {
+            if (e.key === "Enter") { e.preventDefault(); coTextEl.blur(); }
+          });
+        }
+        if (coSize) coSize.addEventListener("input", coRender);
+        if (coScale) coScale.addEventListener("input", coRender);
+        if (coRot) coRot.addEventListener("input", function() { co.rot = +coRot.value; coPlace(coGeo || coGeom()); });
+        if (coResetBtn) coResetBtn.addEventListener("click", function() {
+          co.ox = 0; co.oy = 0; co.rot = 0;
+          if (coRot) coRot.value = 0;
+          coPlace(coGeo || coGeom());
+        });
+
+        var coDrag = function(el) {
+          var on = false;
+          el.addEventListener("pointerdown", function(e) {
+            if (e.button && e.button !== 0) return;
+            on = true;
+            try { el.setPointerCapture(e.pointerId); } catch (x) {}
+            e.preventDefault();
+          });
+          el.addEventListener("pointermove", function(e) {
+            if (!on) return;
+            var g = coGeo || coGeom();
+            if (!g || !g.inv) return;
+            var r = coPrev.getBoundingClientRect();
+            var px = e.clientX - r.left, py = e.clientY - r.top;
+            var inv = g.inv;
+            var den = inv[6] * px + inv[7] * py + inv[8];
+            if (!den) return;
+            var lx = (inv[0] * px + inv[1] * py + inv[2]) / den;
+            var ly = (inv[3] * px + inv[4] * py + inv[5]) / den;
+            co.ox = lx - g.w / 2;
+            co.oy = ly - g.h / 2;
+            coPlace(g);
+          });
+          ["pointerup", "pointercancel", "pointerleave"].forEach(function(ev) {
+            el.addEventListener(ev, function() { on = false; });
+          });
+        };
+        coDrag(coPlate);
+
+        var coLoadFile = function(file) {
+          if (!file) return;
+          if (!/^image\//.test(file.type)) return;
+          var fr = new FileReader();
+          fr.onload = function() {
+            var im = new Image();
+            im.onload = function() {
+              co.upW = im.naturalWidth;
+              co.upH = im.naturalHeight;
+              co.upName = file.name || "";
+              coUp.src = im.src;
+              coScale.value = 100;
+              co.ox = 0; co.oy = 0; co.rot = 0;
+              if (coRot) coRot.value = 0;
+              if (coFileInfo) coFileInfo.hidden = false;
+              if (coFileName) coFileName.textContent = co.upName;
+              coSetMode("img");
+            };
+            im.onerror = function() {
+              if (coFileName) coFileName.textContent = "الملف ده مش صورة مقروءة";
+              if (coFileInfo) coFileInfo.hidden = false;
+            };
+            im.src = fr.result;
+          };
+          fr.readAsDataURL(file);
+        };
+
+        if (coFile) coFile.addEventListener("change", function() {
+          if (coFile.files && coFile.files[0]) coLoadFile(coFile.files[0]);
+        });
+        if (coFileClear) coFileClear.addEventListener("click", function() {
+          co.upW = 0; co.upH = 0; co.upName = "";
+          coUp.removeAttribute("src");
+          coUp.hidden = true;
+          if (coFileInfo) coFileInfo.hidden = true;
+          if (coFile) coFile.value = "";
+          coSetMode("text");
+        });
+
+        var coDrop = function(e) {
           e.preventDefault();
-          apply();
-          input.blur();
-        }
-      });
-      var ap = document.getElementById("coApply");
-      if (ap) {
-        ap.addEventListener("click", function() {
-          apply();
-          var t0 = ap.textContent;
-          ap.textContent = "\u0627\u062A\u0637\u0628\u0651\u0642 \u2713";
-          setTimeout(function() {
-            ap.textContent = t0;
-          }, 1200);
+          e.currentTarget.classList.remove("over");
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+            coLoadFile(e.dataTransfer.files[0]);
+          }
+        };
+        [coPrev, document.querySelector("#coPaneImg .co-up")].forEach(function(zone) {
+          if (!zone) return;
+          zone.addEventListener("dragover", function(e) { e.preventDefault(); zone.classList.add("over"); });
+          zone.addEventListener("dragleave", function() { zone.classList.remove("over"); });
+          zone.addEventListener("drop", coDrop);
         });
-      }
-      size.addEventListener("input", place);
-      [].slice.call(document.querySelectorAll("#coChips .chip")).forEach(function(b) {
-        b.addEventListener("click", function() {
-          document.querySelectorAll("#coChips .chip").forEach(function(x) {
-            x.classList.remove("on");
+
+        [].slice.call(document.querySelectorAll("[data-tryon]")).forEach(function(b) {
+          b.addEventListener("click", function() {
+            coProduct(b.getAttribute("data-tryon"));
+            var t = document.getElementById("custom");
+            if (t) {
+              try { t.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { t.scrollIntoView(); }
+            }
+            setTimeout(function() {
+              try { coTextEl.focus({ preventScroll: true }); } catch (e) {}
+            }, 420);
           });
-          b.classList.add("on");
-          cur = b.getAttribute("data-p");
-          var sp = document.getElementById("coSpin");
-          if (sp) sp.hidden = true;
-          img.removeAttribute("srcset");
-          img.removeAttribute("sizes");
-          coSetSrc(img, PRODUCTS[cur].src);
-          img.hidden = false;
-          inkDefault();
-          layer.style.maxWidth = PRODUCTS[cur].w + "%";
-          dx = 0;
-          dy = 0;
-          place();
         });
-      });
-      var INKS = [
-        ["#1b1b1b", "\u0623\u0633\u0648\u062F"],
-        ["#3a3a3a", "\u0631\u0645\u0627\u062F\u064A \u063A\u0627\u0645\u0642"],
-        ["#7a7a7a", "\u0631\u0645\u0627\u062F\u064A"],
-        ["#c9c4b6", "\u0628\u064A\u062C \u0641\u0627\u062A\u062D"],
-        ["#ffffff", "\u0623\u0628\u064A\u0636"],
-        ["#f4e3b2", "\u0643\u0631\u064A\u0645\u064A"],
-        ["#d8a72a", "\u0630\u0647\u0628\u064A"],
-        ["#b08d3f", "\u0646\u062D\u0627\u0633\u064A"],
-        ["#8a5a2b", "\u0628\u0646\u064A"],
-        ["#c98b52", "\u0639\u0633\u0644\u064A"],
-        ["#7d1f2e", "\u0646\u0628\u064A\u062A\u064A"],
-        ["#c0483a", "\u0623\u062D\u0645\u0631"],
-        ["#e2707a", "\u0648\u0631\u062F\u064A"],
-        ["#d2478a", "\u0628\u0645\u0628\u064A"],
-        ["#a83279", "\u062A\u0648\u062A\u064A"],
-        ["#6a3fa0", "\u0628\u0646\u0641\u0633\u062C\u064A"],
-        ["#9b7bc4", "\u0645\u0648\u0641"],
-        ["#2b3a8f", "\u0646\u064A\u0644\u064A"],
-        ["#17383c", "\u0643\u062D\u0644\u064A"],
-        ["#1f5fbf", "\u0623\u0632\u0631\u0642"],
-        ["#35a7c9", "\u0633\u0645\u0627\u0648\u064A"],
-        ["#1aa39a", "\u062A\u0631\u0643\u0648\u0627\u0632"],
-        ["#2e7d4f", "\u0623\u062E\u0636\u0631"],
-        ["#6b7a3a", "\u0632\u064A\u062A\u064A"],
-        ["#e07a2a", "\u0628\u0631\u062A\u0642\u0627\u0644\u064A"],
-        ["#f0c419", "\u0623\u0635\u0641\u0631"],
-        ["#6b3f1d", "\u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629"],
-        ["#8c1c13", "\u0637\u0648\u0628\u064A"],
-        ["#b8b0a0", "\u0631\u0645\u0644\u064A"],
-        ["#003049", "\u0623\u0632\u0631\u0642 \u063A\u0627\u0645\u0642"]
-      ];
-      var pal = document.getElementById("coPalette");
-      var grid = document.getElementById("coPalGrid");
-      var btn = document.getElementById("coInkBtn");
-      var sw = document.getElementById("coInkSw");
-      var nm = document.getElementById("coInkName");
-      var chosen = INKS[0][0];
-      inkDefault();
-      if (grid) {
-        INKS.forEach(function(pair) {
-          var b2 = document.createElement("button");
-          b2.className = "sw";
-          b2.type = "button";
-          b2.setAttribute("data-c", pair[0]);
-          b2.setAttribute("aria-label", pair[1]);
-          b2.title = pair[1];
-          b2.style.background = pair[0];
-          b2.addEventListener("click", function() {
-            inkPicked = true;
-            chosen = pair[0];
-            layer.style.color = pair[0];
-            sw.style.background = pair[0];
-            nm.textContent = pair[1];
-            markSw();
-            pal.hidden = true;
-            btn.setAttribute("aria-expanded", "false");
-          });
-          grid.appendChild(b2);
+
+        var coResizeTimer = 0;
+        window.addEventListener("resize", function() {
+          clearTimeout(coResizeTimer);
+          coResizeTimer = setTimeout(function() { co.ox = 0; co.oy = 0; coRender(); }, 160);
         });
-        markSw();
-      }
-      if (btn) btn.addEventListener("click", function() {
-        togglePal();
-      });
-      var px2 = document.getElementById("coPalX");
-      if (px2) px2.addEventListener("click", function() {
-        togglePal(false);
-      });
-      document.getElementById("coReset").addEventListener("click", function() {
-        dx = 0;
-        dy = 0;
-        place();
-      });
-      var drag = false, px = 0, py = 0;
-      layer.addEventListener("pointerdown", function(e) {
-        drag = true;
-        px = e.clientX;
-        py = e.clientY;
         try {
-          layer.setPointerCapture(e.pointerId);
-        } catch (_) {
-        }
-      });
-      layer.addEventListener("pointermove", function(e) {
-        if (!drag) return;
-        var r = prev.getBoundingClientRect();
-        dx += (e.clientX - px) / r.width * 100;
-        dy += (e.clientY - py) / r.height * 100;
-        dx = Math.max(-40, Math.min(40, dx));
-        dy = Math.max(-40, Math.min(40, dy));
-        px = e.clientX;
-        py = e.clientY;
-        place();
-      });
-      ["pointerup", "pointercancel"].forEach(function(ev) {
-        layer.addEventListener(ev, function() {
-          drag = false;
-        });
-      });
-      layer.textContent = text();
-      place();
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(coRender, function() {});
+        } catch (e) {}
+        coImg.addEventListener("load", function() { coRender(); });
+        coRender();
+      }
     } catch (err) {
-      console.error("alzoz section", err);
+      console.error("alzoz customiser", err);
     }
     try {
       var cycles = [].slice.call(document.querySelectorAll("[data-cycle]"));
