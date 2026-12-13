@@ -757,6 +757,10 @@ body.nowork{overflow:hidden}
 .co-up.over{border-color:var(--gold,#FFD84D);background:rgba(255,216,77,.12)}
 .co-up b{font-size:13.5px;color:#fff;font-weight:700}
 .co-up span{font-size:11px;color:#c9c3b4;line-height:1.6}
+.co-up:has(+.co-formats){margin-bottom:0}
+.co-formats{margin:0;text-align:center;color:#fff;font-size:11px;line-height:12px}
+#coPaneImg:has(#coFileInfo[hidden]){margin-bottom:-12px}
+.co-formats~.co-file:not([hidden]){margin-top:0;margin-bottom:6px}
 .co-file{display:flex;align-items:center;gap:10px;font-size:11.5px;color:#c9c3b4;margin:-6px 0 12px}
 .co-file[hidden]{display:none}
 .co-file span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start}
@@ -1158,7 +1162,8 @@ body.nowork{overflow:hidden}
           <b>ارفع تصميمك أو صورتك</b>
           <span>PNG بخلفية شفافة هو الأفضل — أو صورة عادية JPG</span>
         </label>
-        <input id="coFile" type="file" accept="image/*" hidden>
+        <p class="co-formats" id="coFormats">صور <bdi dir="ltr">PNG</bdi> و<bdi dir="ltr">JPG</bdi> و<bdi dir="ltr">WebP</bdi> وغيرها حسب المتصفح</p>
+        <input id="coFile" type="file" accept="image/*" aria-describedby="coFormats" hidden>
         <div class="co-file" id="coFileInfo" hidden>
           <span id="coFileName"></span>
           <button type="button" id="coFileClear">امسح</button>
