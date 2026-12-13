@@ -741,6 +741,14 @@ body.nowork{overflow:hidden}
 
 /* ===== round 15: breathing room between the two hero lines ===== */
 .hero h1 em{display:block;margin-top:.3em}
+/* Hero poster is the first-paint asset; video fills the same reserved box. */
+.hero .heroshot--process{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:2px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.hero .heroshot--process img,.heroshot--process video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.heroshot--process video{opacity:0;pointer-events:none}
+.heroshot--process.is-playing video{opacity:1}
+@media(min-width:768px){.hero .heroshot--process{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.heroshot--process video{visibility:hidden}}
+
 
 /* Anchor the scrolling track at its start even on the RTL page. */
 .ticker{direction:ltr}
@@ -841,7 +849,46 @@ body.nowork{overflow:hidden}
       <a class="btn btn--ghost" href="#products">شوف المنتجات</a>
     </div>
 
-    <div class="heroshot"><img decoding="async" src="p-hero_pro.webp" alt="منتجات الزوز: مج، فولدر جلد، صندوق خشب محفور وهودي" fetchpriority="high" decoding="async"></div>
+    <div class="heroshot heroshot--process" id="processMotion">
+      <picture>
+        <source media="(min-width:768px)" srcset="alzoz-process-16x9.webp" width="1280" height="720">
+        <img src="alzoz-process-1x1.webp" width="900" height="900" alt="شعار الزوز بالذهبي بعد الحفر والطباعة" fetchpriority="high">
+      </picture>
+      <video autoplay muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+    </div>
+    <script>
+    (function(){
+      var box=document.getElementById('processMotion');
+      var video=box.querySelector('video');
+      var poster=box.querySelector('img');
+      var wide=matchMedia('(min-width:768px)');
+      var reduce=matchMedia('(prefers-reduced-motion:reduce)');
+      var visible=false, ready=false;
+      function sync(){
+        if (!visible || reduce.matches) { video.pause(); return; }
+        if (!ready) return;
+        var kind=wide.matches?'16x9':'1x1';
+        if(video.dataset.kind!==kind){
+          box.classList.remove('is-playing');
+          video.dataset.kind=kind;
+          video.poster='alzoz-process-'+kind+'.webp';
+          video.src='alzoz-process-'+kind+'.mp4';
+        }
+        video.play().catch(function(){box.classList.remove('is-playing');});
+      }
+      video.addEventListener('playing',function(){box.classList.add('is-playing');});
+      video.addEventListener('error',function(){box.classList.remove('is-playing');});
+      if(wide.addEventListener) wide.addEventListener('change',sync);
+      if(reduce.addEventListener) reduce.addEventListener('change',sync);
+      if(window.IntersectionObserver){
+        new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync();},{threshold:.15}).observe(box);
+      }else{visible=true;}
+      function firstPaint(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){ready=true;sync();},250);});});}
+      if(poster.decode) poster.decode().then(firstPaint,firstPaint);
+      else if(poster.complete) firstPaint();
+      else {poster.addEventListener('load',firstPaint,{once:true});poster.addEventListener('error',firstPaint,{once:true});}
+    })();
+    </script>
   </div>
 </section>
 
