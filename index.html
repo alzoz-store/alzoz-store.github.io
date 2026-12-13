@@ -735,6 +735,20 @@ body.nowork{overflow:hidden}
 /* Anchor the scrolling track at its start even on the RTL page. */
 .ticker{direction:ltr}
 
+/* Keep the media slot at the previous photo's size so the ticker stays put. */
+.hero .heroshot--tote{position:relative;width:100%;aspect-ratio:4/5;background:#000;border-radius:2px}
+.heroshot--tote .heroshot__poster,.heroshot--tote .heroshot__video{position:absolute;inset:0;width:100%;height:100%}
+.heroshot--tote .heroshot__poster img,.heroshot--tote .heroshot__video{width:100%;height:100%;max-height:none;object-fit:contain}
+.heroshot--tote .heroshot__poster img{box-shadow:none}
+/* Use a dim extension of the matching poster in the spare space. */
+.hero .heroshot--tote{overflow:hidden;isolation:isolate}
+.heroshot--tote::before{content:'';position:absolute;inset:-30px;background:center / cover no-repeat url('p-tote-poster-vertical.webp');filter:blur(30px);opacity:.24}
+@media(min-width:768px){.heroshot--tote::before{background-image:url('p-tote-poster-wide.webp')}}
+/* On wide screens, fit 16:9 media across the existing vertical footprint. */
+@media(min-width:768px){
+  .hero .heroshot--tote{max-width:min(100%,calc(var(--imgmax)*16/9));height:min(var(--imgmax),calc((100vw - 2 * var(--gut))*1.25));aspect-ratio:auto}
+}
+
 </style>
 </head>
 <body>
@@ -786,7 +800,13 @@ body.nowork{overflow:hidden}
       <a class="btn btn--ghost" href="#products">شوف المنتجات</a>
     </div>
 
-    <div class="heroshot"><img decoding="async" src="p-hero_pro.webp" alt="منتجات الزوز: مج، فولدر جلد، صندوق خشب محفور وهودي" fetchpriority="high" decoding="async"></div>
+    <div class="heroshot heroshot--tote">
+      <picture class="heroshot__poster">
+        <source media="(min-width:768px)" srcset="p-tote-poster-wide.webp">
+        <img decoding="async" src="p-tote-poster-vertical.webp" alt="شنطة قماش من الزوز بطباعة ذهبية" fetchpriority="high">
+      </picture>
+      <video class="heroshot__video" autoplay muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" hidden></video>
+    </div>
   </div>
 </section>
 
@@ -2081,6 +2101,39 @@ var ALZOZ = (() => {
 })();
 
 try { ALZOZ.init(document.getElementById('alzoz-site')); } catch (e) { console.error(e); }
+(() => {
+  const slot = document.querySelector('.heroshot--tote');
+  const video = slot?.querySelector('video');
+  if (!video || !('IntersectionObserver' in window)) return;
+  const wide = matchMedia('(min-width:768px)');
+  const motion = matchMedia('(prefers-reduced-motion:reduce)');
+  const saveData = navigator.connection?.saveData;
+  let visible = false;
+  const source = () => wide.matches ? 'p-tote-hero-wide.mp4' : 'p-tote-hero-vertical.mp4';
+  const sync = () => {
+    if (motion.matches || saveData) {
+      video.hidden = true;
+      video.pause();
+      if (video.hasAttribute('src')) { video.removeAttribute('src'); video.load(); }
+      return;
+    }
+    if (!visible || document.hidden) { video.pause(); return; }
+    const src = source();
+    if (video.getAttribute('src') !== src) {
+      video.hidden = true;
+      video.poster = slot.querySelector('img').currentSrc;
+      video.src = src;
+    }
+    video.muted = true;
+    video.play().catch(() => { video.hidden = true; });
+  };
+  video.addEventListener('playing', () => { video.hidden = motion.matches || !visible; });
+  video.addEventListener('error', () => { video.hidden = true; });
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, {threshold:0.05}).observe(slot);
+  wide.addEventListener('change', sync);
+  motion.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+})();
 </script>
 </body>
 </html>
