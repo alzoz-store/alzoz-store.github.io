@@ -43,3 +43,31 @@ footer p{margin:0;line-height:1.8}
 footer bdi{color:var(--gold);font-weight:700}
 footer .row{display:flex;justify-content:space-between;margin-top:12px;color:#AEB9CE}
 footer .row a{color:var(--gold)}
+
+/* ---------- live preview ---------- */
+.pv{margin:22px 0 0;border:1px solid rgba(255,216,77,.25);background:#0b0b0b;padding:16px}
+.pv h2{margin:0 0 12px;font-size:16px}
+.pv__tabs{display:flex;gap:8px;margin-bottom:12px}
+.pv__tab{flex:1;min-height:40px;border:1px solid rgba(255,216,77,.35);background:#000;color:#fff;font-size:12.5px;font-family:inherit;border-radius:2px}
+.pv__tab.on{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.pv__f{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:#AEB9CE}
+.pv__f input{min-height:44px;border:1px solid rgba(255,216,77,.3);background:#000;color:#fff;padding:8px 10px;font-size:13px;font-family:inherit;border-radius:2px}
+.pv__f input::placeholder{color:#7E8AA3}
+.pv__chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pv__chip{min-height:36px;padding:0 12px;border:1px solid rgba(255,216,77,.35);background:#000;color:#fff;font-size:12px;font-family:inherit;border-radius:2px}
+.pv__chip.on{background:var(--gold);color:#000;font-weight:700;border-color:var(--gold)}
+.pv__row{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:11.5px;color:#AEB9CE}
+.pv__inks{display:flex;gap:8px}
+.pv__ink{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0}
+.pv__ink.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,216,77,.35)}
+.pv__range{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:11.5px;color:#AEB9CE}
+.pv__range input{flex:1;min-width:0;accent-color:#FFD84D}
+.pv__frame{position:relative;margin:14px auto 0;max-width:340px}
+.pv__frame #pvPhoto{width:100%;height:auto;display:block}
+.pv__plate{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;pointer-events:none}
+.pv__layer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:1.15;text-align:center;white-space:nowrap}
+.pv__up{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;height:auto}
+.pv__cap{font-size:10.5px;color:#AEB9CE;text-align:center;margin:10px 0 0;line-height:1.7}
+.pv__note{font-size:10.5px;color:#AEB9CE;margin:6px 0 0;line-height:1.7}
+.pv__none{border:1px solid rgba(255,255,255,.14);background:#0b0b0b;padding:14px 16px;font-size:12px;line-height:1.8;margin:20px 0 0}
+@media(min-width:900px){.pv__frame{max-width:440px}}

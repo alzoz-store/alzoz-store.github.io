@@ -29,6 +29,26 @@ DELIVERY = ("توصيل للقاهرة والجيزة والقليوبية، أ�
 
 GARMENT_COLOURS = ["أبيض", "أزرق", "أسود", "رمادي", "أحمر غامق", "زيتوني"]
 
+PREVIEW = {
+    "mug-engrave": dict(src="p-prev-digital.webp", ink="#f2eee2",
+                        quad=[[26.67, 23.08], [73.33, 23.08], [73.33, 71], [26.67, 71]]),
+    "mug-steel": dict(src="p-prev-thermos.webp", ink="#1b1b1b",
+                      quad=[[18.75, 27.38], [51.56, 27.38], [51.56, 77], [18.75, 77]]),
+    "tee-print": dict(src="p-prev-tee.webp", ink="#1b1b1b",
+                      quad=[[31.58, 20.21], [68.42, 20.21], [68.42, 40.43], [31.58, 40.43]]),
+    "tee-group": dict(src="p-prev-tee.webp", ink="#1b1b1b",
+                      quad=[[31.58, 20.21], [68.42, 20.21], [68.42, 40.43], [31.58, 40.43]]),
+    "hoodie-print": dict(src="p-prev-hoodie.webp", ink="#1b1b1b",
+                         quad=[[36, 36], [64, 36], [64, 48], [36, 48]]),
+    "tote": dict(src="p-prev-tote.webp", ink="#1b1b1b",
+                 quad=[[22, 42], [78, 42], [78, 81], [22, 81]]),
+    "wood-box": dict(src="p-prev-box.webp", ink="#3a2a18",
+                     quad=[[35.12, 17.5], [82.14, 35], [61.9, 52.5], [15.48, 41.88]]),
+    "wallet": dict(src="p-prev-wallet.webp", ink="#d8a72a",
+                   quad=[[17.14, 40], [82.86, 40], [82.86, 78], [17.14, 78]]),
+}
+
+
 PRODUCTS = [
     dict(slug="mug-engrave", cat="c-mugs", cat_name="مجات", name="مج بحفر ليزر",
          desc="اسم أو شعار محفور، مش بيتمسح مع الغسيل",
@@ -140,6 +160,7 @@ def page(p):
         "garment": p.get("garment", ""),
         "place": p.get("place_hint", "لو ينطبق"),
         "confirm": CONFIRM,
+        "preview": PREVIEW.get(p["slug"]),
     }
     caption = ('        <p class="cap">الصورة توضيح للطباعة على المنتج، ولون المنتج ومكان الطباعة اختيارات للطلب.</p>\n'
                if garment else "")
