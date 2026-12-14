@@ -64,16 +64,14 @@ var ALZOZOrder = (function () {
   pick.querySelector('form').addEventListener('submit',e=>{e.preventDefault();$('pickWa').click();});
   $('pickWa').target='_blank'; $('pickWa').rel='noopener';
   document.addEventListener('click',e=>{
-    const target=e.target.closest('a.item,#galOrder');
+    const target=e.target.closest('#galOrder');
     if(!target || !pick.showModal || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const card=target.closest('.cat');
-    cardName=str(target.querySelector('.item__n')?.textContent || $('galOrderName').textContent);
+    cardName=str($('galOrderName').textContent);
     cardExtra=[];
-    if(target.id==='galOrder') {
-      const original = new URL(target.href).searchParams.get('text')||'';
-      const imageId = original.match(/تصميم رقم [0-9]+/);
-      if(imageId) cardExtra.push('مرجع التصميم: '+imageId[0]);
-    }
+    const original = new URL(target.href).searchParams.get('text')||'';
+    const imageId = original.match(/تصميم رقم [0-9]+/);
+    if(imageId) cardExtra.push('مرجع التصميم: '+imageId[0]);
     const remembered=memory.get(target)||{};
     cardFields=options($('pickOptions'),pathKind(card),{...remembered,colour:selectedColour(card)||remembered.colour});
     cardTrigger=target;
