@@ -49,6 +49,13 @@ PREVIEW = {
 }
 
 
+GAL2 = {
+    "tee-print": ("p-tee-white-mock.webp", "نفس التيشيرت بالطباعة من قدام"),
+    "tee-group": ("p-tee-md.webp", "التيشيرت القطن من غير طباعة"),
+    "hoodie-print": ("p-hoodie-grey-mock.webp", "الهودي بلون رمادي"),
+}
+
+
 PRODUCTS = [
     dict(slug="mug-engrave", cat="c-mugs", cat_name="مجات", name="مج بحفر ليزر",
          desc="اسم أو شعار محفور، مش بيتمسح مع الغسيل",
@@ -162,8 +169,19 @@ def page(p):
         "confirm": CONFIRM,
         "preview": PREVIEW.get(p["slug"]),
     }
-    caption = ('        <p class="cap">الصورة توضيح للطباعة على المنتج، ولون المنتج ومكان الطباعة اختيارات للطلب.</p>\n'
-               if garment else "")
+    second = GAL2.get(p["slug"])
+    if second:
+        gal_html = (
+            f'        <img class="gal__a" src="../{p["img"]}" alt="{html.escape(p["alt"])}" fetchpriority="high" decoding="async">\n'
+            f'        <img class="gal__b" src="../{second[0]}" alt="{html.escape(second[1])}" loading="lazy" decoding="async">')
+        gal_cls = "gal gal--two"
+    else:
+        gal_html = f'        <img class="gal__a" src="../{p["img"]}" alt="{html.escape(p["alt"])}" fetchpriority="high" decoding="async">'
+        gal_cls = "gal gal--one"
+    cap = ('الصورة توضيح للطباعة على المنتج، ولون المنتج ومكان الطباعة اختيارات للطلب. '
+           'مفيش موديل في الصور، والمقاس اللي بتحبه بيتأكد على واتساب قبل التنفيذ.'
+           if garment else
+           'الصورة للمنتج نفسه. المقاس أو السعة بيتأكد على واتساب قبل التنفيذ.')
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -181,7 +199,7 @@ def page(p):
 <link rel="canonical" href="{SITE}/p/{p['slug']}.html">
 <link rel="stylesheet" href="p.css">
 </head>
-<body data-product='{json.dumps(data, ensure_ascii=False)}'>
+<body class="pdp-page" data-product='{json.dumps(data, ensure_ascii=False)}'>
 <header class="nav">
   <div class="wrap nav__in">
     <a class="brand" href="../index.html">ALZOZ</a>
@@ -189,20 +207,29 @@ def page(p):
   </div>
 </header>
 <main class="wrap">
-  <div class="photo">
-    <img src="../{p['img']}" alt="{html.escape(p['alt'])}" fetchpriority="high" decoding="async">
+  <div class="pdp">
+    <section class="media">
+      <div class="{gal_cls}">
+{gal_html}
+      </div>
+      <p class="cap">{cap}</p>
+    </section>
+    <section class="head">
+      <p class="eyebrow">{html.escape(p['cat_name'])}</p>
+      <h1>{html.escape(p['name'])}</h1>
+      <p class="lead">{html.escape(p['desc'])}</p>
+    </section>
+    <div class="pvslot" id="pvSlot"></div>
+    <section class="buy">
+      <section class="order">
+        <div class="fields" id="fields"></div>
+        <a class="btn" id="wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">اطلب على واتساب</a>
+        <p class="hint">الرسالة بتوصل على واتساب فيها اختياراتك، والسعر النهائي شامل الشحن بيتأكد معاك قبل ما الشغل يبدأ.</p>
+      </section>
+    </section>
   </div>
-{caption}  <p class="eyebrow">{html.escape(p['cat_name'])}</p>
-  <h1>{html.escape(p['name'])}</h1>
-  <p class="lead">{html.escape(p['desc'])}</p>
   <section class="facts">
 {facts_html}
-  </section>
-  <section class="order">
-    <h2>اطلب المنتج ده</h2>
-    <div class="fields" id="fields"></div>
-    <a class="btn" id="wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
-    <p class="hint">الرسالة بتوصل على واتساب فيها اختياراتك، والسعر النهائي شامل الشحن بيتأكد معاك قبل ما الشغل يبدأ.</p>
   </section>
   <div class="note"><b>السعر النهائي</b>الأسعار النهائية بتوصلك على واتساب قبل ما الشغل يبدأ، وبتختلف حسب المقاس والكمية.</div>
 </main>

@@ -13,35 +13,222 @@
   var colours = ['أبيض', 'أزرق', 'أسود', 'رمادي', 'أحمر غامق', 'زيتوني'];
   var places = data.garment === 'hoodie' ? ['الصدر', 'الضهر'] : ['قدام', 'الضهر'];
   var fields = {};
+  var COLOUR_HEX = {
+    'أبيض': '#f4f1ea', 'أزرق': '#2b5fa8', 'أسود': '#141414',
+    'رمادي': '#9aa0a6', 'أحمر غامق': '#8a1f24', 'زيتوني': '#5c6b3a'
+  };
 
-  function add(key, label, values, opts) {
-    opts = opts || {};
-    var wrap = document.createElement('label');
-    if (opts.wide) wrap.className = 'wide';
-    wrap.appendChild(document.createTextNode(label));
-    var el = document.createElement(values ? 'select' : 'input');
-    el.id = 'f-' + key;
-    if (values) {
-      values.forEach(function (v) { el.add(new Option(v || 'اختار', v)); });
-    } else if (key === 'qty') {
-      el.type = 'number'; el.min = '1'; el.step = '1'; el.inputMode = 'numeric'; el.required = true;
-      el.value = '1';
-    } else {
-      el.maxLength = 60;
-      el.placeholder = opts.placeholder || '';
-    }
-    fields[key] = el;
-    wrap.appendChild(el);
-    box.appendChild(wrap);
+  function fire(el) {
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
-  add('size', 'المقاس', null, { placeholder: garment ? 'مثال: L' : 'لو ينطبق' });
-  if (garment) add('colour', 'لون المنتج', [''].concat(colours));
-  else add('colour', 'لون المنتج', null, { placeholder: 'لو ينطبق' });
-  if (garment) add('place', 'مكان الطباعة أو الحفر', [''].concat(places, ['مكان تاني نتفق عليه']));
-  else add('place', 'مكان الطباعة أو الحفر', null, { placeholder: data.place || 'لو ينطبق' });
-  add('qty', 'الكمية');
-  add('method', 'طريقة الاستلام', ['', 'توصيل', 'استلام من الورشة'], { wide: true });
+  function opt(cls) {
+    var d = document.createElement('div');
+    d.className = 'opt' + (cls ? ' ' + cls : '');
+    box.appendChild(d);
+    return d;
+  }
+
+  function label(wrap, text) {
+    var d = document.createElement('div');
+    d.className = 'opt__lab';
+    var s = document.createElement('span');
+    s.textContent = text;
+    d.appendChild(s);
+    wrap.appendChild(d);
+    return d;
+  }
+
+  function hiddenSelect(id, values) {
+    var s = document.createElement('select');
+    s.id = id;
+    s.className = 'sr-only';
+    values.forEach(function (v) { s.add(new Option(v || 'اختار', v)); });
+    return s;
+  }
+
+  function chipRow(host, values, onPick) {
+    var row = document.createElement('div');
+    row.className = 'chips';
+    values.forEach(function (v) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = v;
+      b.addEventListener('click', function () {
+        row.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); });
+        onPick(v, b);
+      });
+      row.appendChild(b);
+    });
+    host.appendChild(row);
+    return row;
+  }
+
+  function textInput(id, placeholder) {
+    var el = document.createElement('input');
+    el.id = id;
+    el.type = 'text';
+    el.maxLength = 40;
+    el.autocomplete = 'off';
+    el.placeholder = placeholder;
+    el.className = 'opt__input';
+    return el;
+  }
+
+  /* المقاس + جدول المقاسات */
+  var sizeWrap = opt('opt--wide');
+  var sizeLab = label(sizeWrap, 'المقاس');
+  var chartLink = document.createElement('a');
+  chartLink.href = '#';
+  chartLink.className = 'opt__link';
+  chartLink.id = 'sizeChart';
+  chartLink.textContent = 'جدول المقاسات';
+  sizeLab.appendChild(chartLink);
+
+  var sizeEl = textInput('f-size', garment ? 'مثال: L' : 'لو ينطبق');
+  fields.size = sizeEl;
+  if (garment) {
+    var sizeChips = chipRow(sizeWrap, ['صغير', 'وسط', 'كبير', 'مقاس معين'], function (v) {
+      if (v === 'مقاس معين') {
+        sizeEl.value = '';
+        sizeEl.classList.remove('hide');
+        sizeEl.focus();
+      } else {
+        sizeEl.value = v;
+        sizeEl.classList.add('hide');
+      }
+      fire(sizeEl);
+    });
+    sizeEl.className = 'opt__input hide';
+    sizeEl.addEventListener('input', function () {
+      sizeChips.querySelectorAll('.chip').forEach(function (c) {
+        c.classList.toggle('on', c.textContent === sizeEl.value);
+      });
+    });
+  }
+  sizeWrap.appendChild(sizeEl);
+
+  /* لون المنتج */
+  if (garment) {
+    var cWrap = opt('');
+    var cLab = label(cWrap, 'لون المنتج');
+    var cVal = document.createElement('span');
+    cVal.className = 'opt__val';
+    cVal.id = 'colourVal';
+    cLab.appendChild(cVal);
+    var cSel = hiddenSelect('f-colour', [''].concat(colours));
+    fields.colour = cSel;
+    cWrap.appendChild(cSel);
+    var sw = document.createElement('div');
+    sw.className = 'swatches';
+    colours.forEach(function (name) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'swatch';
+      b.style.background = COLOUR_HEX[name] || '#333';
+      b.title = name;
+      b.setAttribute('aria-label', name);
+      b.addEventListener('click', function () {
+        cSel.value = name;
+        cVal.textContent = name;
+        sw.querySelectorAll('.swatch').forEach(function (x) { x.classList.toggle('on', x === b); });
+        fire(cSel);
+      });
+      sw.appendChild(b);
+    });
+    cWrap.appendChild(sw);
+  } else {
+    var cWrap2 = opt('');
+    label(cWrap2, 'لون المنتج');
+    var cIn = textInput('f-colour', 'لو ينطبق');
+    fields.colour = cIn;
+    cWrap2.appendChild(cIn);
+  }
+
+  /* مكان الطباعة أو الحفر */
+  var pWrap = opt('opt--wide');
+  label(pWrap, 'مكان الطباعة أو الحفر');
+  if (garment) {
+    var pSel = hiddenSelect('f-place', [''].concat(places, ['مكان تاني نتفق عليه']));
+    fields.place = pSel;
+    pWrap.appendChild(pSel);
+    chipRow(pWrap, places.concat(['مكان تاني نتفق عليه']), function (v) {
+      pSel.value = v;
+      fire(pSel);
+    });
+  } else {
+    var pIn = textInput('f-place', data.place || 'لو ينطبق');
+    fields.place = pIn;
+    pWrap.appendChild(pIn);
+  }
+
+  /* الكمية */
+  var qWrap = opt('');
+  label(qWrap, 'الكمية');
+  var step = document.createElement('div');
+  step.className = 'stepper';
+  var minus = document.createElement('button');
+  minus.type = 'button';
+  minus.className = 'stepper__b';
+  minus.textContent = '−';
+  minus.setAttribute('aria-label', 'أقل');
+  var qEl = document.createElement('input');
+  qEl.id = 'f-qty';
+  qEl.type = 'number';
+  qEl.min = '1';
+  qEl.step = '1';
+  qEl.inputMode = 'numeric';
+  qEl.value = '1';
+  fields.qty = qEl;
+  var plus = document.createElement('button');
+  plus.type = 'button';
+  plus.className = 'stepper__b';
+  plus.textContent = '+';
+  plus.setAttribute('aria-label', 'أكتر');
+  minus.addEventListener('click', function () {
+    qEl.value = Math.max(1, (+qEl.value || 1) - 1);
+    fire(qEl);
+  });
+  plus.addEventListener('click', function () {
+    qEl.value = (+qEl.value || 1) + 1;
+    fire(qEl);
+  });
+  step.appendChild(minus);
+  step.appendChild(qEl);
+  step.appendChild(plus);
+  qWrap.appendChild(step);
+
+  /* طريقة الاستلام */
+  var mWrap = opt('opt--wide');
+  label(mWrap, 'طريقة الاستلام');
+  var mSel = hiddenSelect('f-method', ['', 'توصيل', 'استلام من الورشة']);
+  fields.method = mSel;
+  mWrap.appendChild(mSel);
+  chipRow(mWrap, ['توصيل', 'استلام من الورشة'], function (v) {
+    mSel.value = v;
+    fire(mSel);
+  });
+
+  /* جدول المقاسات */
+  var sheet = document.createElement('dialog');
+  sheet.className = 'sheet';
+  sheet.innerHTML = '<h3>المقاسات</h3><p>' +
+    (garment
+      ? 'المقاسات من صغير لكبير. مفيش جدول مقاسات بالسنتيمتر منشور هنا لأن المقاس بيختلف حسب الموديل والقصّة. قولنا مقاسك المعتاد أو طولك ووزنك، وإحنا بنأكد المقاس المناسب قبل التنفيذ على واتساب.'
+      : 'المقاس أو السعة بيتأكد على واتساب حسب المنتج.') +
+    '</p><button type="button" class="btn btn--sm" id="sizeClose">تمام</button>';
+  document.body.appendChild(sheet);
+  chartLink.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (sheet.showModal) sheet.showModal();
+    else sheet.setAttribute('open', '');
+  });
+  sheet.querySelector('#sizeClose').addEventListener('click', function () {
+    if (sheet.close) sheet.close();
+    else sheet.removeAttribute('open');
+  });
 
   function value(key) {
     var el = fields[key];
@@ -106,8 +293,12 @@
       (garment
         ? '<p class="pv__note">لون المنتج ومكان الطباعة اختيارات للطلب. الصورة للمعاينة على نموذج ثابت.</p>'
         : '<p class="pv__note">الصورة للمعاينة على نموذج ثابت، والشكل النهائي بيتظبط معاك على واتساب.</p>');
-    var order = document.querySelector('.order');
-    order.parentNode.insertBefore(host, order);
+    var slot = document.getElementById('pvSlot');
+    if (slot) slot.appendChild(host);
+    else {
+      var order = document.querySelector('.order');
+      order.parentNode.insertBefore(host, order);
+    }
 
     var st = {
       kufi: { n: 'كوفي', f: "'Noto Kufi Arabic',sans-serif", w: 700 },
@@ -328,8 +519,12 @@
     var note = document.createElement('p');
     note.className = 'pv__none';
     note.textContent = 'المعاينة المباشرة لسه مش متاحة على المنتج ده، بنجهزلك المعاينة على واتساب قبل التنفيذ.';
-    var order = document.querySelector('.order');
-    order.parentNode.insertBefore(note, order);
+    var slot = document.getElementById('pvSlot');
+    if (slot) slot.appendChild(note);
+    else {
+      var order = document.querySelector('.order');
+      order.parentNode.insertBefore(note, order);
+    }
   }
   update();
 })();
