@@ -513,6 +513,33 @@
     update();
   });
 
+  /* صور المنتج: على الشاشات الكبيرة صورة كبيرة + مصغرات */
+  (function gallery() {
+    var gal = document.querySelector('.gal--two');
+    if (!gal) return;
+    var a = gal.querySelector('.gal__a'), b = gal.querySelector('.gal__b');
+    if (!a || !b) return;
+    var strip = document.createElement('div');
+    strip.className = 'gal__thumbs';
+    [a, b].forEach(function (img, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gal__thumb' + (i === 0 ? ' on' : '');
+      btn.setAttribute('aria-label', 'صورة ' + (i + 1));
+      var t = document.createElement('img');
+      t.src = img.getAttribute('src');
+      t.alt = '';
+      btn.appendChild(t);
+      btn.addEventListener('click', function () {
+        a.src = img.getAttribute('src');
+        a.alt = img.getAttribute('alt') || '';
+        strip.querySelectorAll('.gal__thumb').forEach(function (x) { x.classList.toggle('on', x === btn); });
+      });
+      strip.appendChild(btn);
+    });
+    gal.parentNode.insertBefore(strip, gal.nextSibling);
+  })();
+
   if (pv) {
     try { buildPreview(); } catch (err) { preview = null; }
   } else {
