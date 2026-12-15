@@ -84,7 +84,7 @@
   chartLink.href = '#';
   chartLink.className = 'opt__link';
   chartLink.id = 'sizeChart';
-  chartLink.textContent = 'جدول المقاسات';
+  chartLink.textContent = data.slug === 'tee-print' ? 'دليل المقاسات' : 'جدول المقاسات';
   sizeLab.appendChild(chartLink);
 
   var sizeEl = textInput('f-size', garment ? 'مثال: L' : 'لو ينطبق');
@@ -211,14 +211,40 @@
     fire(mSel);
   });
 
-  /* جدول المقاسات */
+  /* جدول المقاسات: دليل القياس على صفحة التيشيرت، ونص مختصر على باقي المنتجات */
   var sheet = document.createElement('dialog');
   sheet.className = 'sheet';
-  sheet.innerHTML = '<h3>المقاسات</h3><p>' +
-    (garment
-      ? 'المقاسات من صغير لكبير. مفيش جدول مقاسات بالسنتيمتر منشور هنا لأن المقاس بيختلف حسب الموديل والقصّة. قولنا مقاسك المعتاد أو طولك ووزنك، وإحنا بنأكد المقاس المناسب قبل التنفيذ على واتساب.'
-      : 'المقاس أو السعة بيتأكد على واتساب حسب المنتج.') +
-    '</p><button type="button" class="btn btn--sm" id="sizeClose">تمام</button>';
+  var guide = data.slug === 'tee-print';
+  var guideHtml =
+    '<h3>دليل المقاسات</h3>' +
+    '<p>أسهل طريقة: هات تيشيرت عندك مريح عليه، افرده على السرير من غير ما تشدّه، وقيس ٣ حاجات.</p>' +
+    '<div class="sizeguide">' +
+    '<svg viewBox="0 0 240 272" role="img" aria-label="رسم تيشيرت مفرود بثلاث خطوط قياس">' +
+    '<path d="M100 30 Q120 52 140 30 L170 30 L215 80 L196 104 L172 86 L172 235 L68 235 L68 86 L44 104 L25 80 L70 30 Z" ' +
+    'fill="#141414" stroke="#d7d2c6" stroke-width="1.6" stroke-linejoin="round"/>' +
+    '<line x1="70" y1="24" x2="170" y2="24" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
+    '<line x1="68" y1="120" x2="172" y2="120" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
+    '<line x1="120" y1="36" x2="120" y2="232" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
+    '<circle cx="120" cy="14" r="9" fill="#FFD84D"/><text x="120" y="18" text-anchor="middle" font-size="11" fill="#000">١</text>' +
+    '<circle cx="52" cy="120" r="9" fill="#FFD84D"/><text x="52" y="124" text-anchor="middle" font-size="11" fill="#000">٢</text>' +
+    '<circle cx="120" cy="250" r="9" fill="#FFD84D"/><text x="120" y="254" text-anchor="middle" font-size="11" fill="#000">٣</text>' +
+    '</svg>' +
+    '<ol>' +
+    '<li><b>عرض الكتف:</b> من كتف لكتف على طول الخط اللي فوق.</li>' +
+    '<li><b>العرض:</b> من تحت الإبط لتحت الإبط على طول خط أفقي مستقيم.</li>' +
+    '<li><b>الطول:</b> من أعلى الكتف عند الرقبة لحد آخر التيشيرت.</li>' +
+    '</ol>' +
+    '<p class="sg-note">ابعتلنا الأرقام دي على واتساب مع المقاس اللي بتلبسه عادة، وإحنا بنطابقها بالمقاس المناسب ونأكدها معاك قبل التنفيذ.</p>' +
+    '<p class="sg-note">مفيش جدول مقاسات بالسنتيمتر منشور على الموقع لحد ما مقاسات كل مقاس تتأكد من الورشة، عشان مانبعتلكش رقم مش دقيق.</p>' +
+    '</div>';
+  sheet.innerHTML = (guide
+    ? guideHtml
+    : '<h3>المقاسات</h3><p>' +
+      (garment
+        ? 'المقاسات من صغير لكبير. مفيش جدول مقاسات بالسنتيمتر منشور هنا لأن المقاس بيختلف حسب الموديل والقصّة. قولنا مقاسك المعتاد أو طولك ووزنك، وإحنا بنأكد المقاس المناسب قبل التنفيذ على واتساب.'
+        : 'المقاس أو السعة بيتأكد على واتساب حسب المنتج.') +
+      '</p>') +
+    '<button type="button" class="btn btn--sm" id="sizeClose">تمام</button>';
   document.body.appendChild(sheet);
   chartLink.addEventListener('click', function (e) {
     e.preventDefault();

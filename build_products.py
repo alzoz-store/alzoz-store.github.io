@@ -162,6 +162,7 @@ def page(p):
         f'        <div class="fact"><b>{k}</b><span>{v}</span></div>' for k, v in facts(p))
     garment = p["kind"] == "garment"
     data = {
+        "slug": p["slug"],
         "name": p["name"],
         "kind": p["kind"],
         "garment": p.get("garment", ""),
