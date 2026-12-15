@@ -82,6 +82,9 @@ footer .row a{color:var(--gold)}
 .gal__thumbs{display:none}
 .gal--one{grid-template-columns:1fr}
 .gal--two{grid-template-columns:1fr 1fr}
+.gal--hero{grid-template-columns:1fr 1fr}
+.gal--hero img{height:100%;aspect-ratio:3/4;object-fit:cover}
+.gal--hero .gal__a{grid-column:1/-1}
 .gal img{display:block;width:100%;height:auto}
 .gal--two img{height:100%;aspect-ratio:3/4;object-fit:cover}
 .pdp .cap{font-size:10.5px;color:#AEB9CE;margin:8px 0 0;line-height:1.7}
