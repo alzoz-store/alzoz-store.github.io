@@ -230,22 +230,23 @@
     '<line x1="70" y1="18" x2="70" y2="27" stroke="#FFD84D" stroke-width="1.4"/>' +
     '<line x1="170" y1="18" x2="170" y2="27" stroke="#FFD84D" stroke-width="1.4"/>' +
     /* العرض: على مستوى الإبط بالظبط، من تحت الإبط لتحت الإبط */
-    '<line x1="68" y1="86" x2="106" y2="86" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
-    '<line x1="134" y1="86" x2="172" y2="86" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
-    '<line x1="64" y1="86" x2="73" y2="86" stroke="#FFD84D" stroke-width="1.4"/>' +
-    '<line x1="167" y1="86" x2="176" y2="86" stroke="#FFD84D" stroke-width="1.4"/>' +
+    '<line x1="68" y1="91" x2="106" y2="91" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
+    '<line x1="134" y1="91" x2="172" y2="91" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
+    '<line x1="64" y1="91" x2="73" y2="91" stroke="#FFD84D" stroke-width="1.4"/>' +
+    '<line x1="167" y1="91" x2="176" y2="91" stroke="#FFD84D" stroke-width="1.4"/>' +
     /* الطول: من نقطة الكتف جنب الرقبة لحد آخر التيشيرت */
     '<line x1="100" y1="30" x2="100" y2="235" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
     '<line x1="93" y1="235" x2="107" y2="235" stroke="#FFD84D" stroke-width="1.4"/>' +
     '<circle cx="120" cy="10" r="9" fill="#FFD84D"/><text x="120" y="14" text-anchor="middle" font-size="11" fill="#000">١</text>' +
-    '<circle cx="120" cy="86" r="9" fill="#FFD84D"/><text x="120" y="90" text-anchor="middle" font-size="11" fill="#000">٢</text>' +
+    '<circle cx="120" cy="91" r="9" fill="#FFD84D"/><text x="120" y="95" text-anchor="middle" font-size="11" fill="#000">٢</text>' +
     '<circle cx="100" cy="251" r="9" fill="#FFD84D"/><text x="100" y="255" text-anchor="middle" font-size="11" fill="#000">٣</text>' +
     '</svg>' +
     '<ol>' +
     '<li><b>عرض الكتف:</b> من كتف لكتف على طول الخط اللي فوق.</li>' +
-    '<li><b>العرض:</b> من تحت الإبط لتحت الإبط على طول خط أفقي مستقيم.</li>' +
+    '<li><b>العرض:</b> من تحت الإبط لتحت الإبط على طول خط أفقي مستقيم، على بعد سنتيمترين ونص تحت فتحة الإبط والتيشيرت مفرود.</li>' +
     '<li><b>الطول:</b> من أعلى الكتف عند الرقبة لحد آخر التيشيرت.</li>' +
     '</ol>' +
+    '<p class="sg-note sg-note--warn">الأرقام اللي تحت دي مش جدول مقاسات الزوز. دي أرقام مرجعية تقريبية من جداول تيشيرتات قطن عادية بقَصّة عادية، عشان تبقى عندك فكرة عن المقاس.</p>' +
     '<h4 class="sg-h">مقاسات تقريبية بالسنتيمتر</h4>' +
     '<table class="sg-table"><thead><tr><th>المقاس</th><th>العرض</th><th>الطول</th></tr></thead><tbody>' +
     '<tr><td>M</td><td>٥١ سم</td><td>٧٤ سم</td></tr>' +
@@ -253,11 +254,11 @@
     '<tr><td>XL</td><td>٦١ سم</td><td>٧٩ سم</td></tr>' +
     '<tr><td>XXL</td><td>٦٦ سم</td><td>٨١ سم</td></tr>' +
     '</tbody></table>' +
-    '<p class="sg-note">دي أرقام مرجعية تقريبية من جداول تيشيرتات قطن عادية بقَصّة عادية ' +
-    '(<a href="https://www.apparelvideos.com/images/specsheet/pdf/productmeasurements/5000_productmeasurement.pdf" target="_blank" rel="noopener">Gildan 5000</a> و' +
-    '<a href="https://harborsideprint.com/size-chart/bella-canvas-3001/" target="_blank" rel="noopener">Bella+Canvas 3001</a>)، ' +
-    'مش مقاسات قطع الزوز، وبتختلف حوالي ±٢ سم. لو قياسك بين مقاسين، خد الأكبر.</p>' +
-    '<p class="sg-note">ابعتلنا القياس اللي طلعلك على واتساب، وإحنا بنطابقه بالمقاس المناسب ونأكد المقاس معاك قبل التنفيذ.</p>' +
+    '<p class="sg-note">المصادر: ' +
+    '<a href="https://www.apparelvideos.com/images/specsheet/pdf/productmeasurements/5000_productmeasurement.pdf" target="_blank" rel="noopener">Gildan 5000</a> و' +
+    '<a href="https://harborsideprint.com/size-chart/bella-canvas-3001/" target="_blank" rel="noopener">Bella+Canvas 3001</a>. ' +
+    'الاتنين بيقيسوا العرض على بعد بوصة تحت الإبط والتيشيرت مفرود، والطول من أعلى نقطة في الكتف للذيل — نفس طريقة الرسمة اللي فوق.</p>' +
+    '<p class="sg-note">ابعتلنا القياس اللي طلعلك على واتساب، وإحنا بنطابقه ونأكد المقاس معاك قبل التنفيذ.</p>' +
     '</div>';
   sheet.innerHTML = (guide
     ? guideHtml

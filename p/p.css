@@ -150,7 +150,8 @@ footer .row a{color:var(--gold)}
 .sizeguide b{color:var(--gold);font-weight:700}
 .sg-note{font-size:11.5px;color:#AEB9CE;line-height:1.85;margin:10px 0 0}
 .sg-note a{color:var(--gold);border-bottom:1px solid rgba(255,216,77,.45)}
-.sg-h{font-size:13px;margin:18px 0 8px;color:#fff}
+.sg-h{font-size:13px;margin:14px 0 8px;color:#fff}
+.sg-note--warn{color:#fff;border-inline-start:2px solid var(--gold);padding-inline-start:10px;margin:16px 0 4px}
 .sg-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:0}
 .sg-table th,.sg-table td{border:1px solid rgba(255,216,77,.25);padding:8px 6px;text-align:center}
 .sg-table th{background:#141414;color:var(--gold);font-weight:700;font-size:12px}
