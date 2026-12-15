@@ -946,8 +946,8 @@ body.nowork{overflow:hidden}
       </div>
       <div class="gal-cta">
         <div class="gal-cta__now"><span>التصميم اللي شايفه:</span> <b id="galOrderName">مج مطبوع برسمة قطة مصرية بأجنحة</b></div>
-        <a class="btn gal-cta__btn" id="galOrder" href="https://wa.me/201559110289" target="_blank" rel="noopener">اطلب التصميم ده</a>
-        <p class="gal-cta__hint">اختار التصميم من الصور، دوس اطلب، وابعت الرسالة على واتساب.</p>
+        <a class="btn gal-cta__btn" id="galOrder" href="p/mug-print.html">اطلب التصميم ده</a>
+        <p class="gal-cta__hint">اختار التصميم من الصور، ودوس تكمّل الطلب على صفحة المنتج.</p>
       </div>
       <h3>مجات</h3>
       <p>مج بتصميمك: اسم، صورة، أو شعار شركة.</p>
@@ -2344,9 +2344,12 @@ var ALZOZ = (() => {
           zone.addEventListener("drop", coDrop);
         });
 
+        var TRYON_PAGE = { digital: "p/mug-print.html", tee: "p/tee-print.html", hoodie: "p/hoodie-print.html",
+          tote: "p/tote.html", box: "p/wood-box.html", wallet: "p/wallet.html" };
         [].slice.call(document.querySelectorAll("[data-tryon]")).forEach(function(b) {
           b.addEventListener("click", function() {
             var k=b.getAttribute("data-tryon");
+            if (TRYON_PAGE[k]) { location.href = TRYON_PAGE[k]; return; }
             coProduct(k);
             customOrder.prefill(ALZOZOrder.selectedColour(b.closest(".cat")));
             var t = document.getElementById("custom");
@@ -2385,14 +2388,26 @@ var ALZOZ = (() => {
         var isOrder = el2.getAttribute("data-order") === "mug";
         var orderBtn = isOrder ? document.getElementById("galOrder") : null;
         var orderName = isOrder ? document.getElementById("galOrderName") : null;
+        function designSlug(img2) {
+          var a = (img2.getAttribute("alt") || "");
+          if (a.indexOf("\u062A\u0631\u0645\u0633") > -1 || a.indexOf("\u062A\u0645\u0628\u0631") > -1) return "mug-steel";
+          if (a.indexOf("\u062D\u0641\u0631") > -1) return "mug-engrave";
+          return "mug-print";
+        }
         function setOrder(idx) {
           if (!isOrder || !orderBtn) return;
           var img2 = imgs[idx];
           if (!img2) return;
           var nm2 = (img2.getAttribute("alt") || "").trim() || "\u062A\u0635\u0645\u064A\u0645 \u0645\u0646 \u0627\u0644\u062C\u0627\u0644\u064A\u0631\u064A";
           if (orderName) orderName.textContent = nm2;
-          var msg = "\u0645\u0631\u062D\u0628\u0627\u060C \u0639\u0627\u064A\u0632 \u0623\u0637\u0644\u0628 \u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u062F\u0647 \u0645\u0646 \u0627\u0644\u0645\u062A\u062C\u0631: " + nm2 + " (\u062A\u0635\u0645\u064A\u0645 \u0631\u0642\u0645 " + (idx + 1) + " \u0645\u0646 \u0627\u0644\u062C\u0627\u0644\u064A\u0631\u064A).";
-          orderBtn.setAttribute("href", "https://wa.me/201559110289?text=" + encodeURIComponent(msg));
+          orderBtn.setAttribute("href", "p/" + designSlug(img2) + ".html?design=" + (idx + 1));
+        }
+        if (isOrder) {
+          el2.style.cursor = "pointer";
+          el2.addEventListener("click", function () {
+            var href = orderBtn && orderBtn.getAttribute("href");
+            if (href && href.indexOf("p/") === 0) location.href = href;
+          });
         }
         function paint(n) {
           if (imgs[i]) imgs[i].classList.remove("on");

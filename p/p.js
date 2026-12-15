@@ -492,10 +492,17 @@
     if (photo.complete) render();
   }
 
+  var designRef = '';
+  try {
+    var dq = new URLSearchParams(location.search).get('design');
+    if (dq && /^[0-9]{1,3}$/.test(dq)) designRef = dq;
+  } catch (e) {}
+
   function draft() {
     var labels = [['size', 'المقاس'], ['colour', 'لون المنتج'], ['place', 'مكان الطباعة أو الحفر'],
       ['qty', 'الكمية'], ['method', 'طريقة الاستلام']];
     var lines = ['أهلاً، عايز أطلب:', 'المنتج: ' + (data.name || '')];
+    if (designRef) lines.push('مرجع التصميم: تصميم رقم ' + designRef + ' من الجاليري');
     labels.forEach(function (pair) {
       var v = value(pair[0]);
       if (v) lines.push(pair[1] + ': ' + v);

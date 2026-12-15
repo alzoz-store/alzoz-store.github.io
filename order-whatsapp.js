@@ -65,7 +65,7 @@ var ALZOZOrder = (function () {
   $('pickWa').target='_blank'; $('pickWa').rel='noopener';
   document.addEventListener('click',e=>{
     const target=e.target.closest('#galOrder');
-    if(!target || !pick.showModal || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if(!target || target.getAttribute('href').indexOf('p/')===0 || !pick.showModal || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const card=target.closest('.cat');
     cardName=str($('galOrderName').textContent);
     cardExtra=[];
