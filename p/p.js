@@ -90,7 +90,10 @@
   var sizeEl = textInput('f-size', garment ? 'مثال: L' : 'لو ينطبق');
   fields.size = sizeEl;
   if (garment) {
-    var sizeChips = chipRow(sizeWrap, ['صغير', 'وسط', 'كبير', 'مقاس معين'], function (v) {
+    var sizeOptions = data.slug === 'tee-print'
+      ? ['M', 'L', 'XL', 'XXL', 'مقاس معين']
+      : ['صغير', 'وسط', 'كبير', 'مقاس معين'];
+    var sizeChips = chipRow(sizeWrap, sizeOptions, function (v) {
       if (v === 'مقاس معين') {
         sizeEl.value = '';
         sizeEl.classList.remove('hide');

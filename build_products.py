@@ -145,10 +145,14 @@ PRODUCTS = [
 ]
 
 
+SIZE_TEE = "من M لـ XXL، والمقاس اللي محتاجه بيتأكد على واتساب."
+
+
 def facts(p):
     garment = p["kind"] == "garment"
+    sizes = SIZE_TEE if p["slug"] == "tee-print" else (SIZE_GARMENT if garment else SIZE_PLAIN)
     return [
-        ("المقاسات", SIZE_GARMENT if garment else SIZE_PLAIN),
+        ("المقاسات", sizes),
         ("الألوان المتاحة", COLOUR_GARMENT if garment else COLOUR_PLAIN),
         ("التكلفة", COST),
         ("مدة التنفيذ", TIME),
