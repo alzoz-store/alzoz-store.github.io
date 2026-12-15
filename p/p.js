@@ -222,12 +222,21 @@
     '<svg viewBox="0 0 240 272" role="img" aria-label="رسم تيشيرت مفرود بثلاث خطوط قياس">' +
     '<path d="M100 30 Q120 52 140 30 L170 30 L215 80 L196 104 L172 86 L172 235 L68 235 L68 86 L44 104 L25 80 L70 30 Z" ' +
     'fill="#141414" stroke="#d7d2c6" stroke-width="1.6" stroke-linejoin="round"/>' +
-    '<line x1="70" y1="24" x2="170" y2="24" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
-    '<line x1="68" y1="120" x2="172" y2="120" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
-    '<line x1="120" y1="36" x2="120" y2="232" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
-    '<circle cx="120" cy="14" r="9" fill="#FFD84D"/><text x="120" y="18" text-anchor="middle" font-size="11" fill="#000">١</text>' +
-    '<circle cx="52" cy="120" r="9" fill="#FFD84D"/><text x="52" y="124" text-anchor="middle" font-size="11" fill="#000">٢</text>' +
-    '<circle cx="120" cy="250" r="9" fill="#FFD84D"/><text x="120" y="254" text-anchor="middle" font-size="11" fill="#000">٣</text>' +
+    /* عرض الكتف: خط فوق مستوى الكتف بين نقطتي الكتف */
+    '<line x1="70" y1="22" x2="170" y2="22" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
+    '<line x1="70" y1="18" x2="70" y2="27" stroke="#FFD84D" stroke-width="1.4"/>' +
+    '<line x1="170" y1="18" x2="170" y2="27" stroke="#FFD84D" stroke-width="1.4"/>' +
+    /* العرض: على مستوى الإبط بالظبط، من تحت الإبط لتحت الإبط */
+    '<line x1="68" y1="86" x2="106" y2="86" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
+    '<line x1="134" y1="86" x2="172" y2="86" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
+    '<line x1="64" y1="86" x2="73" y2="86" stroke="#FFD84D" stroke-width="1.4"/>' +
+    '<line x1="167" y1="86" x2="176" y2="86" stroke="#FFD84D" stroke-width="1.4"/>' +
+    /* الطول: من نقطة الكتف جنب الرقبة لحد آخر التيشيرت */
+    '<line x1="100" y1="30" x2="100" y2="235" stroke="#FFD84D" stroke-width="1.4" stroke-dasharray="5 4"/>' +
+    '<line x1="93" y1="235" x2="107" y2="235" stroke="#FFD84D" stroke-width="1.4"/>' +
+    '<circle cx="120" cy="10" r="9" fill="#FFD84D"/><text x="120" y="14" text-anchor="middle" font-size="11" fill="#000">١</text>' +
+    '<circle cx="120" cy="86" r="9" fill="#FFD84D"/><text x="120" y="90" text-anchor="middle" font-size="11" fill="#000">٢</text>' +
+    '<circle cx="100" cy="251" r="9" fill="#FFD84D"/><text x="100" y="255" text-anchor="middle" font-size="11" fill="#000">٣</text>' +
     '</svg>' +
     '<ol>' +
     '<li><b>عرض الكتف:</b> من كتف لكتف على طول الخط اللي فوق.</li>' +
