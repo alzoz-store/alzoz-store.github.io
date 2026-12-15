@@ -246,8 +246,18 @@
     '<li><b>العرض:</b> من تحت الإبط لتحت الإبط على طول خط أفقي مستقيم.</li>' +
     '<li><b>الطول:</b> من أعلى الكتف عند الرقبة لحد آخر التيشيرت.</li>' +
     '</ol>' +
-    '<p class="sg-note">ابعتلنا الأرقام دي على واتساب مع المقاس اللي بتلبسه عادة، وإحنا بنطابقها بالمقاس المناسب ونأكدها معاك قبل التنفيذ.</p>' +
-    '<p class="sg-note">مفيش جدول مقاسات بالسنتيمتر منشور على الموقع لحد ما مقاسات كل مقاس تتأكد من الورشة، عشان مانبعتلكش رقم مش دقيق.</p>' +
+    '<h4 class="sg-h">مقاسات تقريبية بالسنتيمتر</h4>' +
+    '<table class="sg-table"><thead><tr><th>المقاس</th><th>العرض</th><th>الطول</th></tr></thead><tbody>' +
+    '<tr><td>M</td><td>٥١ سم</td><td>٧٤ سم</td></tr>' +
+    '<tr><td>L</td><td>٥٦ سم</td><td>٧٦ سم</td></tr>' +
+    '<tr><td>XL</td><td>٦١ سم</td><td>٧٩ سم</td></tr>' +
+    '<tr><td>XXL</td><td>٦٦ سم</td><td>٨١ سم</td></tr>' +
+    '</tbody></table>' +
+    '<p class="sg-note">دي أرقام مرجعية تقريبية من جداول تيشيرتات قطن عادية بقَصّة عادية ' +
+    '(<a href="https://www.apparelvideos.com/images/specsheet/pdf/productmeasurements/5000_productmeasurement.pdf" target="_blank" rel="noopener">Gildan 5000</a> و' +
+    '<a href="https://harborsideprint.com/size-chart/bella-canvas-3001/" target="_blank" rel="noopener">Bella+Canvas 3001</a>)، ' +
+    'مش مقاسات قطع الزوز، وبتختلف حوالي ±٢ سم. لو قياسك بين مقاسين، خد الأكبر.</p>' +
+    '<p class="sg-note">ابعتلنا القياس اللي طلعلك على واتساب، وإحنا بنطابقه بالمقاس المناسب ونأكد المقاس معاك قبل التنفيذ.</p>' +
     '</div>';
   sheet.innerHTML = (guide
     ? guideHtml
