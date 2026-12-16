@@ -22,17 +22,6 @@
   "place_hint": "مثال: على الوش"
  },
  {
-  "slug": "mug-steel",
-  "cat": "c-mugs",
-  "cat_name": "مجات",
-  "name": "مج ستانلس ستيل بغطا محكم",
-  "desc": "ستانلس ستيل بغطا محكم، للشرب في الشغل أو السفر",
-  "img": "p-mug_pick_08.webp",
-  "alt": "مج حراري أسود بغطا ضغط عليه حفر",
-  "kind": "engrave",
-  "place_hint": "مثال: على الجسم"
- },
- {
   "slug": "sticker-custom",
   "cat": "c-stickers",
   "cat_name": "الاستيكرات",

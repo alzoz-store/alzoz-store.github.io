@@ -631,13 +631,10 @@ body.nowork{overflow:hidden}
 .cycle__dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 1px 3px rgba(0,0,0,.45)}
 .cycle__dots i.on{background:#FFD84D;box-shadow:0 0 0 2px rgba(255,216,77,.28)}
 .gal-cta{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.gal-cta__now{font-size:11.5px;color:#c9c3b4;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
-.gal-cta__now b{color:#FFD84D;font-size:12.5px;font-weight:700}
 .gal-cta__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;text-align:center}
-.gal-cta__hint{margin:0;font-size:11.5px;line-height:1.7;color:#a9a49a}
 @media (min-width:900px){
-  .gal-cta{max-width:520px}
-  .gal-cta__btn{width:auto;align-self:flex-start;padding-inline:28px}
+  .gal-cta{max-width:660px;flex-direction:row;flex-wrap:wrap;gap:10px}
+  .gal-cta__btn{width:auto;flex:0 1 auto;padding-inline:28px}
 }
 @media (min-width:900px){.cycle{max-width:520px}}
 @media (prefers-reduced-motion:reduce){.cycle img{transition:none}}
@@ -945,9 +942,8 @@ body.nowork{overflow:hidden}
         </div>
       </div>
       <div class="gal-cta">
-        <div class="gal-cta__now"><span>التصميم اللي شايفه:</span> <b id="galOrderName">مج مطبوع برسمة قطة مصرية بأجنحة</b></div>
-        <a class="btn gal-cta__btn" id="galOrder" href="p/mug-print.html">اطلب التصميم ده</a>
-        <p class="gal-cta__hint">اختار التصميم من الصور، ودوس تكمّل الطلب على صفحة المنتج.</p>
+        <a class="btn gal-cta__btn" id="galPrint" href="p/mug-print.html">مج طباعة</a>
+        <a class="btn gal-cta__btn" id="galEngrave" href="p/mug-engrave.html">مج حفر ليزر</a>
       </div>
       <h3>مجات</h3>
       <p>مج بتصميمك: اسم، صورة، أو شعار شركة.</p>
@@ -955,7 +951,6 @@ body.nowork{overflow:hidden}
       <div class="items">
         <a class="item" href="p/mug-engrave.html"><img decoding="async" class="item__img" src="p-mug_thumb_engrave.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج حفر ليزر</span><span class="item__d">اسم أو شعار محفور، مش بيتمسح مع الغسيل</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
         <a class="item" href="p/mug-print.html"><img decoding="async" class="item__img" src="p-mug_thumb_print.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج طباعة</span><span class="item__d">اسم أو صورة أو شعار، طباعة على وش المج</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
-        <a class="item" href="p/mug-steel.html"><img decoding="async" class="item__img" src="p-mug_thumb_steel.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج ترمس</span><span class="item__d">ستانلس ستيل بغطا محكم، للشرب في الشغل أو السفر</span></span><span class="item__side"><span class="item__p">550 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
       </div>
 
     </div>
@@ -1235,7 +1230,6 @@ body.nowork{overflow:hidden}
 
       <div class="chips" id="coChips">
         <button class="chip on" data-p="digital" type="button">مج ديجيتال</button>
-        <button class="chip" data-p="thermos" type="button">ترمس</button>
         <button class="chip" data-p="tee" type="button">تيشيرت</button>
         <button class="chip" data-p="hoodie" type="button">هودي</button>
         <button class="chip" data-p="tote" type="button">شنطة</button>
@@ -2344,7 +2338,7 @@ var ALZOZ = (() => {
           zone.addEventListener("drop", coDrop);
         });
 
-        var TRYON_PAGE = { digital: "p/mug-print.html", tee: "p/tee-print.html", hoodie: "p/hoodie-print.html",
+        var TRYON_PAGE = { tee: "p/tee-print.html", hoodie: "p/hoodie-print.html",
           tote: "p/tote.html", box: "p/wood-box.html", wallet: "p/wallet.html" };
         [].slice.call(document.querySelectorAll("[data-tryon]")).forEach(function(b) {
           b.addEventListener("click", function() {
@@ -2386,28 +2380,13 @@ var ALZOZ = (() => {
         var i = 0, timer = 0, swap = 0, vis = false;
         var HOLD = 2e3;
         var isOrder = el2.getAttribute("data-order") === "mug";
-        var orderBtn = isOrder ? document.getElementById("galOrder") : null;
-        var orderName = isOrder ? document.getElementById("galOrderName") : null;
-        function designSlug(img2) {
-          var a = (img2.getAttribute("alt") || "");
-          if (a.indexOf("\u062A\u0631\u0645\u0633") > -1 || a.indexOf("\u062A\u0645\u0628\u0631") > -1) return "mug-steel";
-          if (a.indexOf("\u062D\u0641\u0631") > -1) return "mug-engrave";
-          return "mug-print";
-        }
+        var printBtn = isOrder ? document.getElementById("galPrint") : null;
+        var engraveBtn = isOrder ? document.getElementById("galEngrave") : null;
         function setOrder(idx) {
-          if (!isOrder || !orderBtn) return;
-          var img2 = imgs[idx];
-          if (!img2) return;
-          var nm2 = (img2.getAttribute("alt") || "").trim() || "\u062A\u0635\u0645\u064A\u0645 \u0645\u0646 \u0627\u0644\u062C\u0627\u0644\u064A\u0631\u064A";
-          if (orderName) orderName.textContent = nm2;
-          orderBtn.setAttribute("href", "p/" + designSlug(img2) + ".html?design=" + (idx + 1));
-        }
-        if (isOrder) {
-          el2.style.cursor = "pointer";
-          el2.addEventListener("click", function () {
-            var href = orderBtn && orderBtn.getAttribute("href");
-            if (href && href.indexOf("p/") === 0) location.href = href;
-          });
+          if (!isOrder) return;
+          var q = "?design=" + (idx + 1);
+          if (printBtn) printBtn.setAttribute("href", "p/mug-print.html" + q);
+          if (engraveBtn) engraveBtn.setAttribute("href", "p/mug-engrave.html" + q);
         }
         function paint(n) {
           if (imgs[i]) imgs[i].classList.remove("on");
@@ -2462,14 +2441,15 @@ var ALZOZ = (() => {
           el2.addEventListener("pointerleave", function() {
             start();
           });
-          if (orderBtn) {
-            orderBtn.addEventListener("pointerenter", function() {
+          [printBtn, engraveBtn].forEach(function(btn) {
+            if (!btn) return;
+            btn.addEventListener("pointerenter", function() {
               stop();
             });
-            orderBtn.addEventListener("focus", function() {
+            btn.addEventListener("focus", function() {
               stop();
             });
-          }
+          });
           setOrder(i);
         }
       });
