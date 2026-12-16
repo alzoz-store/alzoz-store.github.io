@@ -947,7 +947,7 @@ body.nowork{overflow:hidden}
       </div>
       <h3>مجات</h3>
       <p>مج بتصميمك: اسم، صورة، أو شعار شركة.</p>
-      <button class="tryon" type="button" data-tryon="digital">جرّب اسمك أو تصميمك عليه</button>
+      <button class="tryon" type="button" data-tryon="mug">جرّب اسمك أو تصميمك عليه</button>
       <div class="items">
         <a class="item" href="p/mug-engrave.html"><img decoding="async" class="item__img" src="p-mug_thumb_engrave.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج حفر ليزر</span><span class="item__d">اسم أو شعار محفور، مش بيتمسح مع الغسيل</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
         <a class="item" href="p/mug-print.html"><img decoding="async" class="item__img" src="p-mug_thumb_print.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج طباعة</span><span class="item__d">اسم أو صورة أو شعار، طباعة على وش المج</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
@@ -1229,7 +1229,7 @@ body.nowork{overflow:hidden}
       </div>
 
       <div class="chips" id="coChips">
-        <button class="chip on" data-p="digital" type="button">مج ديجيتال</button>
+        <button class="chip on" data-p="mug" type="button">مج</button>
         <button class="chip" data-p="tee" type="button">تيشيرت</button>
         <button class="chip" data-p="hoodie" type="button">هودي</button>
         <button class="chip" data-p="tote" type="button">شنطة</button>
@@ -1238,7 +1238,7 @@ body.nowork{overflow:hidden}
       </div>
 
       <div class="preview" id="coPreview">
-        <img id="coImg" src="p-prev-digital.webp" alt="معاينة المنتج" width="315" height="682" decoding="async">
+        <img id="coImg" src="p-custom-mug-md.webp" alt="معاينة المنتج" width="700" height="875" decoding="async">
         <div class="co-plate" id="coPlate">
           <div class="co-tx" id="coLayer">ALZOZ</div>
           <img class="co-up-img" id="coUpImg" alt="تصميمك على المنتج" hidden>
@@ -1919,10 +1919,8 @@ var ALZOZ = (() => {
       var coPrev = document.getElementById("coPreview");
       if (coPrev) {
         var CO_PRODUCTS = {
-          digital: { wa: "مج حراري أسود (ديجيتال)", src: "p-prev-digital.webp", ratio: 0.4619, ink: "#f2eee2",
-            quad: [[26.67, 23.08], [73.33, 23.08], [73.33, 71], [26.67, 71]] },
-          thermos: { wa: "ترمس ستانلس ستيل", src: "p-prev-thermos.webp", ratio: 0.6095, ink: "#1b1b1b",
-            quad: [[18.75, 27.38], [51.56, 27.38], [51.56, 77], [18.75, 77]] },
+          mug: { wa: "مج سيراميك", src: "p-custom-mug-md.webp", ratio: 0.8, ink: "#1b1b1b",
+            quad: [[32, 46], [57, 46], [57, 71], [32, 71]] },
           tee: { wa: "تيشيرت قطن بالطباعة", src: "p-prev-tee.webp", ratio: 0.6461, ink: "#1b1b1b",
             quad: [[31.58, 20.21], [68.42, 20.21], [68.42, 40.43], [31.58, 40.43]] },
           hoodie: { wa: "هودي قطن بالطباعة", src: "p-prev-hoodie.webp", ratio: 0.6957, ink: "#1b1b1b",
@@ -1965,7 +1963,7 @@ var ALZOZ = (() => {
         var coPalette = document.getElementById("coPalette");
         var coPalGrid = document.getElementById("coPalGrid");
         var coPalX = document.getElementById("coPalX");
-        var co = { p: "digital", mode: "text", st: "kufi", ink: CO_PRODUCTS.digital.ink, inkName: "أوف وايت",
+        var co = { p: "mug", mode: "text", st: "kufi", ink: CO_PRODUCTS.mug.ink, inkName: "أسود",
           ox: 0, oy: 0, rot: 0, upW: 0, upH: 0, upName: "", inkPicked: false };
         var coGeo = null;
 
