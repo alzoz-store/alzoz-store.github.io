@@ -615,7 +615,7 @@
     update();
   });
 
-  /* صور المنتج: صورة كبيرة + شريط مصغرات بيبدل الصورة الكبيرة */
+  /* صور المنتج: صورة كبيرة + شريط مصغرات + أسهم بيبدلوا الصورة */
   (function gallery() {
     var gals = Array.prototype.slice.call(document.querySelectorAll('.gal'));
     gals.forEach(function (gal) {
@@ -625,6 +625,22 @@
       hero.classList.add('gal__a');
       var strip = document.createElement('div');
       strip.className = 'gal__thumbs';
+      var idx = 0;
+      var prevBtn = null, nextBtn = null;
+
+      function show(i) {
+        i = Math.max(0, Math.min(imgs.length - 1, i));
+        idx = i;
+        var img = imgs[i];
+        hero.src = img.getAttribute('src');
+        hero.alt = img.getAttribute('alt') || '';
+        var btns = strip.querySelectorAll('.gal__thumb');
+        Array.prototype.forEach.call(btns, function (b, k) { b.classList.toggle('on', k === i); });
+        if (btns[i] && btns[i].scrollIntoView) btns[i].scrollIntoView({ block: 'nearest', inline: 'center' });
+        if (prevBtn) prevBtn.disabled = i === 0;
+        if (nextBtn) nextBtn.disabled = i === imgs.length - 1;
+      }
+
       imgs.forEach(function (img, i) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -636,14 +652,24 @@
         t.loading = 'lazy';
         t.decoding = 'async';
         btn.appendChild(t);
-        btn.addEventListener('click', function () {
-          hero.src = img.getAttribute('src');
-          hero.alt = img.getAttribute('alt') || '';
-          strip.querySelectorAll('.gal__thumb').forEach(function (x) { x.classList.toggle('on', x === btn); });
-        });
+        btn.addEventListener('click', function () { show(i); });
         strip.appendChild(btn);
       });
       gal.parentNode.insertBefore(strip, gal.nextSibling);
+
+      function arrow(dir, label, path) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gal__nav gal__nav--' + (dir < 0 ? 'prev' : 'next');
+        b.setAttribute('aria-label', label);
+        b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>';
+        b.addEventListener('click', function () { show(idx + dir); });
+        gal.appendChild(b);
+        return b;
+      }
+      prevBtn = arrow(-1, 'الصورة السابقة', 'M15 6l-6 6 6 6');
+      nextBtn = arrow(1, 'الصورة التالية', 'M9 6l6 6-6 6');
+      show(0);
     });
   })();
 
