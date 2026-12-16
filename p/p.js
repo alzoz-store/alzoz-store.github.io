@@ -13,6 +13,50 @@
   var colours = ['أبيض', 'أزرق', 'أسود', 'رمادي', 'أحمر غامق', 'زيتوني'];
   var places = data.garment === 'hoodie' ? ['الصدر', 'الضهر'] : ['قدام', 'الضهر'];
   var fields = {};
+  /* صور الألوان الحقيقية الموجودة في الريبو، لكل منتج على حدة. اللون اللي مالوش صورة بيخلي الصورة زي ما هي. */
+  var COLOUR_IMG = {
+    'hoodie-print': {
+      'أسود': '../p-hoodie-black-mock.webp',
+      'رمادي': '../p-hoodie-grey-mock.webp',
+      'زيتوني': '../p-hoodie_color_olive.webp'
+    },
+    'tee-print': {
+      'أسود': '../p-tee-black-mock.webp',
+      'أبيض': '../p-tee-white-mock.webp'
+    },
+    'tee-group': {
+      'أسود': '../p-tee-black-mock.webp',
+      'أبيض': '../p-tee-white-mock.webp'
+    }
+  };
+  var DEFAULT_HERO = null;
+  function applyColourImage(name) {
+    var map = COLOUR_IMG[data.slug];
+    if (!map) return;
+    var hero = document.querySelector('.gal__a');
+    if (!hero) return;
+    if (DEFAULT_HERO === null) DEFAULT_HERO = hero.getAttribute('src');
+    var strip = document.querySelector('.gal__thumbs');
+    var src = map[name];
+    /* لون مالوش صورة حقيقية: نرجّع صورة المنتج الافتراضية بدل ما نعرض لون تاني */
+    if (!src) {
+      if (hero.getAttribute('src') !== DEFAULT_HERO) hero.src = DEFAULT_HERO;
+      if (strip) strip.querySelectorAll('.gal__thumb').forEach(function (b, i) { b.classList.toggle('on', i === 0); });
+      return;
+    }
+    if (hero.getAttribute('src') === src) return;
+    hero.src = src;
+    if (!strip) return;
+    var on = null;
+    strip.querySelectorAll('.gal__thumb').forEach(function (b) {
+      var t = b.querySelector('img');
+      var same = !!(t && t.getAttribute('src') === src);
+      b.classList.toggle('on', same);
+      if (same) on = b;
+    });
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+
   var COLOUR_HEX = {
     'أبيض': '#f4f1ea', 'أزرق': '#2b5fa8', 'أسود': '#141414',
     'رمادي': '#9aa0a6', 'أحمر غامق': '#8a1f24', 'زيتوني': '#5c6b3a'
@@ -122,6 +166,7 @@
     cVal.id = 'colourVal';
     cLab.appendChild(cVal);
     var cSel = hiddenSelect('f-colour', [''].concat(colours));
+    cSel.addEventListener('change', function () { applyColourImage(cSel.value); });
     fields.colour = cSel;
     cWrap.appendChild(cSel);
     var sw = document.createElement('div');
@@ -137,6 +182,7 @@
         cSel.value = name;
         cVal.textContent = name;
         sw.querySelectorAll('.swatch').forEach(function (x) { x.classList.toggle('on', x === b); });
+        applyColourImage(name);
         fire(cSel);
       });
       sw.appendChild(b);
