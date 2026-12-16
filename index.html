@@ -630,6 +630,12 @@ body.nowork{overflow:hidden}
 .cycle__dots{position:absolute;inset-inline-end:10px;bottom:12px;z-index:3;display:flex;gap:4px}
 .cycle__dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 1px 3px rgba(0,0,0,.45)}
 .cycle__dots i.on{background:#FFD84D;box-shadow:0 0 0 2px rgba(255,216,77,.28)}
+.cycle__nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;display:grid;place-items:center;padding:0;background:#000;color:var(--gold);border:1px solid var(--gold);border-radius:2px;cursor:pointer;z-index:4;box-shadow:0 2px 12px rgba(0,0,0,.65)}
+.cycle__nav:hover{background:#0d0d0d;color:#fff}
+.cycle__nav:active{transform:translateY(-50%) scale(.96)}
+.cycle__nav:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cycle__nav--prev{left:8px}
+.cycle__nav--next{right:8px}
 .gal-cta{display:flex;flex-direction:row;gap:8px;margin-top:12px}
 .gal-cta__btn{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;min-height:48px;padding-inline:10px;text-align:center;white-space:nowrap}
 @media (min-width:900px){
@@ -942,16 +948,12 @@ body.nowork{overflow:hidden}
         </div>
       </div>
       <div class="gal-cta">
-        <a class="btn gal-cta__btn" id="galPrint" href="p/mug-print.html">مج طباعة</a>
-        <a class="btn gal-cta__btn" id="galEngrave" href="p/mug-engrave.html">مج حفر ليزر</a>
+        <a class="btn gal-cta__btn" id="galPrint" href="p/mug-print.html" data-kw="مج سيراميك طباعه">مج طباعة</a>
+        <a class="btn gal-cta__btn" id="galEngrave" href="p/mug-engrave.html" data-kw="مج سيراميك حفر ليزر">مج حفر ليزر</a>
       </div>
       <h3>مجات</h3>
       <p>مج بتصميمك: اسم، صورة، أو شعار شركة.</p>
       <button class="tryon" type="button" data-tryon="mug">جرّب اسمك أو تصميمك عليه</button>
-      <div class="items">
-        <a class="item" href="p/mug-engrave.html"><img decoding="async" class="item__img" src="p-mug_thumb_engrave.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج حفر ليزر</span><span class="item__d">اسم أو شعار محفور، مش بيتمسح مع الغسيل</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
-        <a class="item" href="p/mug-print.html"><img decoding="async" class="item__img" src="p-mug_thumb_print.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">مج طباعة</span><span class="item__d">اسم أو صورة أو شعار، طباعة على وش المج</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
-      </div>
 
     </div>
 
@@ -1005,9 +1007,8 @@ body.nowork{overflow:hidden}
       <h3>تيشيرتات</h3>
       <p>تيشيرت قطن بتصميمك، لقطعة واحدة أو لمجموعة.</p>
       <button class="tryon" type="button" data-tryon="tee">جرّب اسمك أو تصميمك عليه</button>
-      <div class="items">
-        <a class="item" href="p/tee-print.html"><img decoding="async" class="item__img" src="p-tee-white-mock-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">تيشيرت قطن بالطباعة</span><span class="item__d">طباعة قدام أو ورا، بمقاسات من صغير لكبير</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
-        <a class="item" href="p/tee-group.html"><img decoding="async" class="item__img" src="p-tee-white-mock-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">تيشيرتات مجموعات</span><span class="item__d">نفس التصميم لعدد أفراد، مع أرقام وأسماء</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
+      <div class="gal-cta">
+        <a class="btn gal-cta__btn" id="teePick" href="p/tee-print.html" data-kw="تيشيرت تيشيرتات قطن طباعه">اختر تصميمك</a>
       </div>
     </div>
 
@@ -1037,8 +1038,8 @@ body.nowork{overflow:hidden}
       <h3>هوديز</h3>
       <p>هودي قطن بتصميمك، مع أسماء أو أرقام للمجموعات.</p>
       <button class="tryon" type="button" data-tryon="hoodie">جرّب اسمك أو تصميمك عليه</button>
-      <div class="items">
-        <a class="item" href="p/hoodie-print.html"><img decoding="async" class="item__img" src="p-hoodie-black-mock-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">هودي بالطباعة</span><span class="item__d">قطن تقيل، طباعة على الصدر أو الضهر</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
+      <div class="gal-cta">
+        <a class="btn gal-cta__btn" id="hoodiePick" href="p/hoodie-print.html" data-kw="هودي هوديز قطن طباعه">اختر تصميمك</a>
       </div>
     </div>
 
@@ -1481,7 +1482,7 @@ var ALZOZ = (() => {
           if (ok) shown++;
         });
         cats.forEach(function(c) {
-          var any = [].slice.call(c.querySelectorAll(".item")).some(function(i) {
+          var any = [].slice.call(c.querySelectorAll(".item, .gal-cta__btn")).some(function(i) {
             return i.style.display !== "none";
           });
           c.style.display = any ? "" : "none";
@@ -1502,8 +1503,10 @@ var ALZOZ = (() => {
         ["\u062E\u0634\u0628", "wood"],
         ["\u0643\u0631\u0648\u062A", "cards"]
       ];
-      var rows = [].slice.call(document.querySelectorAll("#products .item")).map(function(it) {
-        return { el: it, t: syn(norm(it.querySelector(".item__n").textContent + " " + it.querySelector(".item__d").textContent)) };
+      var rows = [].slice.call(document.querySelectorAll("#products .item, #products .gal-cta__btn")).map(function(it) {
+        var n = it.querySelector(".item__n");
+        var txt = n ? n.textContent + " " + it.querySelector(".item__d").textContent : (it.getAttribute("data-kw") || it.textContent);
+        return { el: it, t: syn(norm(txt)) };
       });
       ["input", "keyup", "change", "search"].forEach(function(ev) {
         q.addEventListener(ev, filter);
@@ -2413,6 +2416,22 @@ var ALZOZ = (() => {
           if (imgs[i]) imgs[i].classList.add("on");
           if (dots[i]) dots[i].classList.add("on");
         }
+        function nav(dir, label, path) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "cycle__nav cycle__nav--" + (dir < 0 ? "prev" : "next");
+          b.setAttribute("aria-label", label);
+          b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>';
+          b.addEventListener("click", function(e) {
+            e.preventDefault();
+            stop();
+            paint(i + dir);
+          });
+          el2.appendChild(b);
+          return b;
+        }
+        nav(-1, "\u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629", "M15 6l-6 6 6 6");
+        nav(1, "\u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629", "M9 6l6 6-6 6");
         if ("IntersectionObserver" in window) {
           var obs = new IntersectionObserver(function(es) {
             es.forEach(function(e) {
