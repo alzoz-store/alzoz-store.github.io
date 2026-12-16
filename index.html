@@ -630,11 +630,11 @@ body.nowork{overflow:hidden}
 .cycle__dots{position:absolute;inset-inline-end:10px;bottom:12px;z-index:3;display:flex;gap:4px}
 .cycle__dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 1px 3px rgba(0,0,0,.45)}
 .cycle__dots i.on{background:#FFD84D;box-shadow:0 0 0 2px rgba(255,216,77,.28)}
-.gal-cta{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.gal-cta__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;text-align:center}
+.gal-cta{display:flex;flex-direction:row;gap:8px;margin-top:12px}
+.gal-cta__btn{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;min-height:48px;padding-inline:10px;text-align:center;white-space:nowrap}
 @media (min-width:900px){
-  .gal-cta{max-width:660px;flex-direction:row;flex-wrap:wrap;gap:10px}
-  .gal-cta__btn{width:auto;flex:0 1 auto;padding-inline:28px}
+  .gal-cta{max-width:660px;gap:10px}
+  .gal-cta__btn{flex:0 1 auto;padding-inline:28px}
 }
 @media (min-width:900px){.cycle{max-width:520px}}
 @media (prefers-reduced-motion:reduce){.cycle img{transition:none}}
@@ -927,18 +927,18 @@ body.nowork{overflow:hidden}
     <div class="cat reveal" id="c-mugs">
       <div class="cycle" data-cycle data-order="mug">
         <div class="cycle__box">
-          <img decoding="async" class="on" src="p-mug_pick_01.webp" alt="مج مطبوع برسمة قطة مصرية بأجنحة" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_02.webp" alt="مج مطبوع برسمة سلم من الكتب وشمس" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_03.webp" alt="مج حراري أسود بمقبض وقشة عليه حفر قطة" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_05.webp" alt="ترمس ستانلس أسود رفيع عليه حفر: MADE FOR YOU" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_12.webp" alt="ترمس ستانلس أسود رفيع عليه حفر: MY HEART IS YOURS" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_13.webp" alt="ترمس ستانلس أسود رفيع عليه حفر: MAGIC AWAITS مع درع" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_06.webp" alt="ترمس أسود عليه حفر: قهوتك على مزاجك" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_07.webp" alt="ترمس أسود مطفي عليه طبعة قطة بتشرب قهوة" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_08.webp" alt="مج حراري أسود بغطا ضغط عليه حفر: STILL YOURS FOREVER" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_09.webp" alt="طقم ترمس ستانلس مع كوبين وعلبة هدية" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_10.webp" alt="ترمس ستانلس أسود بحبل على الغطا" loading="lazy" decoding="async">
-          <img decoding="async" class="" src="p-mug_pick_11.webp" alt="تمبر حراري كحلي مطفي عليه حفر نجمة رباعية" loading="lazy" decoding="async">
+          <img decoding="async" class="on" src="p-mug_pick_01.webp" alt="مج سيراميك أبيض مطبوع عليه قطة مصرية بأجنحة" loading="lazy">
+          <img decoding="async" class="" src="p-mug_pick_02.webp" alt="مج سيراميك مطبوع عليه سلم من الكتب وشمس" loading="lazy">
+          <img decoding="async" class="" src="p-mug_design_01.webp" alt="مج سيراميك أبيض عليه نقشة عربية ذهبية" loading="lazy">
+          <img decoding="async" class="" src="p-mug_design_02.webp" alt="مج سيراميك أبيض عليه شعار درع أخضر" loading="lazy">
+          <img decoding="async" class="" src="p-mug_design_03.webp" alt="مج سيراميك أبيض عليه رسمة قطة" loading="lazy">
+          <img decoding="async" class="" src="p-mug_design_04.webp" alt="مج سيراميك أسود عليه نقشة هندسية بيضاء" loading="lazy">
+          <img decoding="async" class="" src="p-mug_design_05.webp" alt="مج سيراميك أبيض عليه رسمة شخصية كرتونية" loading="lazy">
+          <img decoding="async" class="" src="p-mug_design_06.webp" alt="مج سيراميك أبيض عليه حرف A وإكليل ذهبي" loading="lazy">
+          <img decoding="async" class="" src="p-mug_design_07.webp" alt="مج سيراميك أسود عليه رسمة مدينة" loading="lazy">
+          <img decoding="async" class="" src="p-mug_design_08.webp" alt="مج سيراميك أبيض عليه إكليل ورد" loading="lazy">
+          <img decoding="async" class="" src="p-mug_design_09.webp" alt="مج سيراميك كريمي عليه رسمة بوصلة" loading="lazy">
+          <img decoding="async" class="" src="p-mug_design_10.webp" alt="مج سيراميك أبيض عليه رسمة كواكب وصاروخ" loading="lazy">
         </div>
       </div>
       <div class="gal-cta">
