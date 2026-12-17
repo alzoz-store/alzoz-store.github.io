@@ -104,7 +104,7 @@
       host.appendChild(note);
     }
 
-    var viewer = null, busy = false, nudged = false;
+    var viewer = null, busy = false, nudged = false, closedAt = 0;
     function currentHex() {
       if (cfg.colour) return cfg.colour();
       var sel = document.getElementById("f-colour");
@@ -207,13 +207,17 @@
     }
     function show(on) {
       /* closing throws the viewer away: a model-viewer that was display:none
-         comes back with a stale canvas and paints blank, a fresh one always
-         paints correctly (the model file itself is already cached) */
-      if (on && viewer) {
-        /* coming back from display:none: the canvas needs a size event and a
-           fresh draw, otherwise it stays blank until the customer taps a colour */
-        setTimeout(refresh, 80);
-        setTimeout(refresh, 420);
+         comes back with a stale canvas and paints blank, a fresh one paints
+         correctly (the model file itself is already cached by then) */
+      if (!on && viewer) {
+        try { viewer.remove(); } catch (e) {}
+        viewer = null;
+        nudged = false;
+      }
+      if (!on) {
+        [].slice.call(box.querySelectorAll("model-viewer")).forEach(function (n) {
+          try { n.remove(); } catch (e) {}
+        });
       }
       box.hidden = !on;
       note.hidden = !on;
@@ -223,12 +227,32 @@
         try { box.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { try { box.scrollIntoView(); } catch (e2) {} }
       }
     }
+    /* the column width, read while the photos are still laid out normally */
+    function frameWidth() {
+      try {
+        var host = box.parentElement || gal;
+        var w = host.getBoundingClientRect().width;
+        if (w > 40) return Math.round(w);
+      } catch (e) {}
+      return 0;
+    }
     function open() {
-      if (viewer) { show(true); paint(); return; }
       if (busy) return;
+      if (viewer) { show(true); paint(); return; }
       busy = true;
       btn.disabled = true;
+      /* the frame shape comes from the product photo's own proportions, not
+         from a live measurement: a rect read mid-scroll (or while the gallery
+         is hidden) can come back the wrong size and leave the model cropped */
+      var heroImg = gal.querySelector(".gal__a") || gal.querySelector("img");
+      var ar = (heroImg && heroImg.naturalWidth && heroImg.naturalHeight)
+        ? heroImg.naturalWidth / heroImg.naturalHeight : 0.75;
       loadLib().then(function () {
+        /* never stack two viewers in the box: a leftover one grows the box and
+           the fresh canvas comes up at the wrong size */
+        [].slice.call(box.querySelectorAll("model-viewer")).forEach(function (n) {
+          try { n.remove(); } catch (e) {}
+        });
         viewer = document.createElement("model-viewer");
         viewer.setAttribute("src", cfg.model);
         viewer.setAttribute("alt", "مجسم للمنتج يمكن لفه");
@@ -242,17 +266,26 @@
         viewer.setAttribute("interaction-prompt", "auto");
         var hero = gal.querySelector(".gal__a") || gal.querySelector("img");
         if (hero && hero.getAttribute("src")) viewer.setAttribute("poster", hero.getAttribute("src"));
+        /* a fixed pixel box, measured once from the settled page: letting the
+           viewer size itself off its own canvas makes the box drift wider on
+           every reopen and the model comes back cropped or tiny */
+        var fw = frameWidth();
+        viewer.style.display = "block";
+        viewer.style.maxWidth = "100%";
+        viewer.style.minWidth = "0";
+        viewer.style.aspectRatio = ar.toFixed(4);
+        if (fw) { viewer.style.width = fw + "px"; viewer.style.height = Math.round(fw / ar) + "px"; }
+        else { viewer.style.width = "100%"; }
+        box.style.minWidth = "0";
+        box.style.overflow = "hidden";
+        viewer.addEventListener("load", function () { paint(); frameUntilDone(); });
         /* the box has to be on screen before the model-viewer is created,
            otherwise it starts life with a zero-size canvas and no render */
-        show(true);
-        var ratioEl = gal.querySelector(".spin360") || gal;
-        var gr = ratioEl.getBoundingClientRect();
-        viewer.style.aspectRatio = (gr.width && gr.height ? gr.width / gr.height : 0.75).toFixed(4);
-        if (gr.width) { viewer.style.maxWidth = Math.round(gr.width) + "px"; viewer.style.marginInline = "auto"; }
-        viewer.addEventListener("load", function () { paint(); frameUntilDone(); });
         box.appendChild(viewer);
         show(true);
         frameUntilDone();
+        setTimeout(refresh, 120);
+        setTimeout(refresh, 600);
         busy = false;
         btn.disabled = false;
       }).catch(function () {
@@ -264,6 +297,11 @@
       });
     }
     btn.addEventListener("click", function () {
+      /* a tap while the library or the model is still coming in is ignored,
+         and a reopen right after closing waits half a second: a viewer built
+         that fast comes up at the wrong scale, and nobody taps that fast on
+         purpose */
+      if (busy) return;
       if (box.hidden) open(); else show(false);
     });
 
