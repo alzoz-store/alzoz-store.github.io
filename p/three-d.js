@@ -18,6 +18,35 @@
 
   var HEX = { "أبيض": "#f4f1ea", "أزرق": "#2b5fa8", "أسود": "#141414", "رمادي": "#9aa0a6", "أحمر غامق": "#8a1f24", "زيتوني": "#5c6b3a" };
 
+  /* the print colour that reads well on each fabric colour: dark print on the
+     pale fabrics, gold on black and dark red, white on the deep blue and olive */
+  var PRINT = { "white": "#1c1c1e", "blue": "#f7f7f7", "black": "#d4af37", "grey": "#1c1c1e", "dred": "#d4af37", "olive": "#f7f7f7" };
+  var FABRIC_HEX = { "white": "#f4f4f4", "blue": "#24417c", "black": "#1c1c1e", "grey": "#7a7c80", "dred": "#7a1c22", "olive": "#60683a" };
+  function nearestColourKey(hex) {
+    var lin = hexToLinear(hex);
+    if (!lin) return null;
+    var best = null, bestD = 1e9;
+    for (var k in FABRIC_HEX) {
+      var c = hexToLinear(FABRIC_HEX[k]);
+      if (!c) continue;
+      var d = Math.pow(c[0] - lin[0], 2) + Math.pow(c[1] - lin[1], 2) + Math.pow(c[2] - lin[2], 2);
+      if (d < bestD) { bestD = d; best = k; }
+    }
+    return best;
+  }
+  function printMaterial(model) {
+    var mats = (model && model.materials) || [];
+    for (var i = 0; i < mats.length; i++) {
+      if (/print|logo|graphic|art/i.test(mats[i].name || "")) return mats[i];
+    }
+    return null;
+  }
+  function rgbOf(hex) {
+    hex = (hex || "").trim().replace("#", "");
+    if (hex.length !== 6) return null;
+    return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
+  }
+
   function srgbToLinear(c) {
     c = c / 255;
     return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
@@ -110,6 +139,26 @@
       var sel = document.getElementById("f-colour");
       return sel ? HEX[sel.value] : null;
     }
+    /* the print texture in the model is neutral white now (the gold was baked
+       out of it), so the print colour is just its base colour factor: the same
+       switch the fabric uses, no picture rebuild and no second download */
+    function applyPrint(key, hex) {
+      if (!viewer || !viewer.model) return;
+      var pm = printMaterial(viewer.model);
+      if (!pm) return;
+      var phex = (key && PRINT[key]) || PRINT[nearestColourKey(hex)] || null;
+      if (!phex) return;
+      var lin = hexToLinear(phex);
+      if (!lin) return;
+      try {
+        pm.pbrMetallicRoughness.setBaseColorFactor(lin);
+        if (viewer.requestUpdate) viewer.requestUpdate();
+      } catch (e) {}
+    }
+    function currentKey() {
+      if (cfg.colourKey) return cfg.colourKey();
+      return nearestColourKey(currentHex());
+    }
     function paint(hexArg) {
       var hex = hexArg || currentHex();
       if (!hex || !viewer || !viewer.model) return;
@@ -117,6 +166,7 @@
       var lin = hexToLinear(hex);
       if (!m || !lin) return;
       try { m.pbrMetallicRoughness.setBaseColorFactor(lin); } catch (e) {}
+      applyPrint(currentKey(), hex);
       /* the material change alone does not make model-viewer draw: without
          this the new colour sits on the model until something else moves */
       try { if (viewer.requestUpdate) viewer.requestUpdate(); } catch (e) {}
@@ -185,6 +235,7 @@
           if (!viewer || !viewer.model) return;
           var mm = fabricMaterial(viewer.model);
           if (mm) mm.pbrMetallicRoughness.setBaseColorFactor(lin);
+          applyPrint(currentKey(), hex);
           if (viewer.requestUpdate) viewer.requestUpdate();
         } catch (e) {}
       }, 80);
@@ -345,6 +396,10 @@
         if (!on) return null;
         var v = getComputedStyle(on).getPropertyValue("--sw").trim();
         return v || null;
+      },
+      colourKey: function () {
+        var on = sec.querySelector(".gspin__sw.on");
+        return on ? on.getAttribute("data-col") : null;
       }
     });
   });
