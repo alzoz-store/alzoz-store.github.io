@@ -632,10 +632,10 @@ body.nowork{overflow:hidden}
 .cycle__dots i.on{background:#FFD84D;box-shadow:0 0 0 2px rgba(255,216,77,.28)}
 /* mug types: labelled photo rows under the mug gallery */
 .mtypes{display:grid;gap:12px;margin:16px 0 0}
-.mtype{border:1px solid rgba(255,216,77,.22);border-radius:2px;padding:10px}
+.mtype{border:1px solid rgba(255,216,77,.22);border-radius:2px;padding:10px;max-width:760px}
 .mtype__t{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--gold)}
-.mtype__imgs{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
-.mtype__imgs img{display:block;flex:0 0 auto;width:104px;height:104px;object-fit:contain;border-radius:2px;background:#0d0d0d}
+.mtype__imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;max-width:660px}
+.mtype__imgs img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:2px;background:#0d0d0d}
 .mtype__link{display:inline-block;margin-top:9px;font-size:13px;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(255,216,77,.45);padding-bottom:1px}
 .cycle__nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;padding:0;background:transparent;color:var(--gold);border:0;border-radius:0;cursor:pointer;z-index:4;box-shadow:none}
 .cycle__nav:hover{background:transparent;color:#fff}
@@ -1586,15 +1586,22 @@ var ALZOZ = (() => {
              link or control there and the button steps aside, so it can never
              sit on a heading, a line of copy, a price or another button */
           var cx = f2.left + bw / 2, cy = f2.top + bh / 2;
-          var stack = document.elementsFromPoint ? document.elementsFromPoint(cx, cy) : [];
-          var TEXTY = /^(H1|H2|H3|H4|H5|H6|P|A|BUTTON|LI|SPAN|B|STRONG|BDI|LABEL|SMALL|FIGCAPTION|SUMMARY|INPUT|SELECT|TEXTAREA|IMG)$/;
+          var TEXTY = /^(H1|H2|H3|H4|H5|H6|P|A|BUTTON|LI|SPAN|B|STRONG|BDI|LABEL|SMALL|FIGCAPTION|SUMMARY|INPUT|SELECT|TEXTAREA|IMG|SVG|PICTURE|VIDEO|CANVAS|MODEL-VIEWER)$/;
+          /* five points across the button, and the whole stack under each one:
+             a wrapper (.cat, .wrap, section) is skipped instead of ending the
+             search, which is why the button still sat on headings before */
+          var pts = [[cx, cy],
+                     [f2.left + 6, f2.top + 6], [f2.right - 6, f2.top + 6],
+                     [f2.left + 6, f2.bottom - 6], [f2.right - 6, f2.bottom - 6]];
           var hit = false;
-          for (var i = 0; i < stack.length; i++) {
-            var el = stack[i];
-            if (el === fab || fab.contains(el)) continue;
-            if (el === document.body || el === document.documentElement) break;
-            if (TEXTY.test(el.tagName)) hit = true;
-            break;
+          for (var pi = 0; pi < pts.length && !hit; pi++) {
+            var stack = document.elementsFromPoint ? (document.elementsFromPoint(pts[pi][0], pts[pi][1]) || []) : [];
+            for (var i = 0; i < stack.length; i++) {
+              var el = stack[i];
+              if (!el || el === fab || fab.contains(el)) continue;
+              if (el === document.body || el === document.documentElement) break;
+              if (TEXTY.test(String(el.tagName).toUpperCase())) { hit = true; break; }
+            }
           }
           fab.classList.toggle("is-away", hit);
         };
