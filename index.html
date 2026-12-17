@@ -414,6 +414,8 @@ section{padding:40px 0 6px}
 .occ a:active{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 
 .cat{margin-bottom:46px}
+/* room under the floating WhatsApp button: nothing sits under it at rest */
+.cat{padding-bottom:124px}
 .cat h3{margin:18px 0 6px;font-size:18px;font-weight:700;letter-spacing:-.01em;color:#fff}
 .cat p{margin:0 0 14px;font-size:13px;line-height:1.85;color:#AEB9CE}
 .cat__photo{border:0;box-shadow:0 16px 36px rgba(0,0,0,.35)}
@@ -460,7 +462,7 @@ section{padding:40px 0 6px}
 .spin__hint{color:#FFFFFF;font-size:10.5px}
 .laser__row{border-top:1px solid var(--line)}
 .gal__i img{border-radius:2px}
-footer, .footer{padding:26px 0;color:#FFFFFF;font-size:11px}
+footer, .footer{padding:26px 0 112px;color:#FFFFFF;font-size:11px}
 .footer .row{border-top:1px solid var(--line);padding-top:14px}
 .fab{background:var(--gold);color:var(--navy);box-shadow:0 10px 24px rgba(0,0,0,.4)}
 
@@ -828,6 +830,8 @@ body.nowork{overflow:hidden}
 #contact a{color:var(--gold);text-underline-offset:3px}
 #delivery .fact>b{flex:0 0 auto}
 #delivery .fact>span{min-width:0}
+/* keep the floating WhatsApp button clear at the very bottom of the page */
+footer,.footer{padding-bottom:112px}
 </style>
 </head>
 <body>
@@ -1561,50 +1565,13 @@ var ALZOZ = (() => {
     }
     try {
       var fab = document.getElementById("fabWa");
+      /* the WhatsApp button is the selling line: it stays on screen. The page
+         reserves room under it instead (see .cat / .pdp padding-bottom) */
       if (fab) {
-        var fabBusy = false;
-        var fabCheck = function() {
-          fabBusy = false;
-          var cs = getComputedStyle(fab);
-          var offR = parseFloat(cs.right) || 16, offB = parseFloat(cs.bottom) || 16;
-          var bw = fab.offsetWidth || 56, bh = fab.offsetHeight || 56;
-          var f2 = { right: window.innerWidth - offR, bottom: window.innerHeight - offB };
-          f2.left = f2.right - bw;
-          f2.top = f2.bottom - bh;
-          /* ask the page what is actually under the button's centre: any text,
-             link or control there and the button steps aside, so it can never
-             sit on a heading, a line of copy, a price or another button */
-          /* anything that renders text, a control or a picture counts: walk the
-             real rects instead of guessing from the element under the centre,
-             so a wide card or a swatch at the button's edge also counts */
-          var SEL = "h1,h2,h3,h4,h5,h6,p,a,button,li,span,img,label,small,figcaption,model-viewer,svg,input,select,textarea";
-          var nodes = document.querySelectorAll(SEL);
-          var hit = false;
-          for (var i2 = 0; i2 < nodes.length; i2++) {
-            var el = nodes[i2];
-            if (el === fab || fab.contains(el)) continue;
-            if (el.closest && el.closest(".fab-wa")) continue;
-            var r = el.getBoundingClientRect();
-            if (r.width < 2 || r.height < 2) continue;
-            if (r.bottom <= f2.top || r.top >= f2.bottom || r.right <= f2.left || r.left >= f2.right) continue;
-            /* invisible or collapsed parents must not force the button away */
-            var st = getComputedStyle(el);
-            if (st.visibility === "hidden" || st.display === "none" || parseFloat(st.opacity) === 0) continue;
-            hit = true;
-            break;
-          }
-          fab.classList.toggle("is-away", hit);
-        };
-        var fabQueue = function() {
-          if (!fabBusy) {
-            fabBusy = true;
-            requestAnimationFrame(fabCheck);
-          }
-        };
-        window.addEventListener("scroll", fabQueue, { passive: true });
-        window.addEventListener("resize", fabQueue);
-        setTimeout(fabCheck, 400);
+        fab.classList.remove("is-away");
+        fab.style.pointerEvents = "auto";
       }
+
     } catch (err) {
       console.error("alzoz fab", err);
     }
