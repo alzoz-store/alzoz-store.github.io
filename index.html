@@ -413,9 +413,9 @@ section{padding:40px 0 6px}
 .occ a{border:1px solid rgba(255,216,77,.32);background:transparent;color:#FFFFFF;font-weight:500;font-size:12px;padding:7px 12px;border-radius:2px}
 .occ a:active{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 
-.cat{margin-bottom:46px}
+.cat{margin-bottom:14px}
 /* room under the floating WhatsApp button: nothing sits under it at rest */
-.cat{padding-bottom:124px}
+.cat{padding-bottom:88px}
 .cat h3{margin:18px 0 6px;font-size:18px;font-weight:700;letter-spacing:-.01em;color:#fff}
 .cat p{margin:0 0 14px;font-size:13px;line-height:1.85;color:#AEB9CE}
 .cat__photo{border:0;box-shadow:0 16px 36px rgba(0,0,0,.35)}
@@ -484,7 +484,7 @@ footer, .footer{padding:26px 0 112px;color:#FFFFFF;font-size:11px}
   .ticker{margin-top:38px}
   #products>.wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
   #products>.wrap>.sec-head,#products>.wrap>.occ,#products>.wrap>.search,#products>.wrap>.search__empty,#products>.wrap>.ask{grid-column:1/-1}
-  .cat{margin-bottom:58px}
+  .cat{margin-bottom:20px}
   .cat__photo img{height:250px}
   .cat h3{font-size:19px;margin-top:22px}
   .gal{grid-template-columns:repeat(3,1fr)}
@@ -832,6 +832,9 @@ body.nowork{overflow:hidden}
 #delivery .fact>span{min-width:0}
 /* keep the floating WhatsApp button clear at the very bottom of the page */
 footer,.footer{padding-bottom:112px}
+/* on a phone the floating WhatsApp button sits in the right 72px: keep the
+   model caption and the section heading out of that column */
+@media(max-width:899px){.cat .cap,.cat h3{padding-right:76px}}
 </style>
 </head>
 <body>
@@ -946,28 +949,31 @@ footer,.footer{padding-bottom:112px}
     <div class="note" id="specs"><b>المقاسات والألوان</b>اختار المنتج واسألنا على واتساب عن المقاسات والقياسات أو السعة حسب المنتج، والألوان المتاحة قبل ما تأكد الطلب.</div>
 
     <div class="cat reveal" id="c-mugs">
-      <div class="mgal">
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_01.webp" alt="مج سيراميك أبيض عليه تصميم قطة مصرية بأجنحة" width="300" height="300"><figcaption>مج سيراميك</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_02.webp" alt="مج سيراميك كريمي عليه تصميم شخصية بتقرأ على سلم كتب" width="300" height="300"><figcaption>مج سيراميك</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_03.webp" alt="تابلر أسود بمقبض وغطا شفاف وشفاطة عليه رسمة قطة" width="300" height="300"><figcaption>تابلر</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_04.webp" alt="تابلر أسود بمقبض وغطا شفاف وشفاطة مكتوب عليه ALZOZ" width="300" height="300"><figcaption>تابلر</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_05.webp" alt="ترمس استانلس أسود رفيع مكتوب عليه MADE FOR YOU" width="300" height="300"><figcaption>ترمس</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_06.webp" alt="ترمس أسود مكتوب عليه بالعربي أهوّن عليك من زحامك" width="300" height="300"><figcaption>ترمس</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_07.webp" alt="بوتل أسود عليه رسمة قطة محفورة بالذهبي" width="300" height="300"><figcaption>ترمس</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_08.webp" alt="ترمس أسود مكتوب عليه STILL YOURS FOREVER" width="300" height="300"><figcaption>ترمس</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_09.webp" alt="طقم هدايا ترمس وكوبين في علبة VACUUM FLASK SET" width="300" height="300"><figcaption>طقم هدايا</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_10.webp" alt="بوتل أسود بخطاف عليه شعار Z" width="300" height="300"><figcaption>بوتل</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_11.webp" alt="تابلر أزرق كحلي عليه نجمة" width="300" height="300"><figcaption>بوتل</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_12.webp" alt="ترمس أسود رفيع مكتوب عليه MAY YOU HAVE AMAZING ADVENTURES" width="300" height="300"><figcaption>ترمس</figcaption></figure>
-        <figure><img decoding="async" loading="lazy" src="p-mug_pick_13.webp" alt="ترمس أسود رفيع مكتوب عليه MAGIC MOMENTS" width="300" height="300"><figcaption>ترمس</figcaption></figure>
+      <div class="cycle" data-cycle data-muggal>
+        <div class="cycle__box">
+          <img decoding="async" loading="lazy" class="on" src="p-mug_pick_01.webp" alt="مج سيراميك أبيض عليه تصميم قطة مصرية بأجنحة" data-cap="مج سيراميك">
+          <img decoding="async" loading="lazy" class="" src="p-mug_pick_02.webp" alt="مج سيراميك كريمي عليه تصميم شخصية بتقرأ على سلم كتب" data-cap="مج سيراميك">
+          <img decoding="async" loading="lazy" class="" src="p-mug_pick_03.webp" alt="تابلر أسود بمقبض وغطا شفاف وشفاطة عليه رسمة قطة" data-cap="تابلر">
+          <img decoding="async" loading="lazy" class="" src="p-mug_pick_04.webp" alt="تابلر أسود بمقبض وغطا شفاف وشفاطة مكتوب عليه ALZOZ" data-cap="تابلر">
+          <img decoding="async" loading="lazy" class="" src="p-mug_pick_05.webp" alt="ترمس استانلس أسود رفيع مكتوب عليه MADE FOR YOU" data-cap="ترمس">
+          <img decoding="async" loading="lazy" class="" src="p-mug_pick_06.webp" alt="ترمس أسود مكتوب عليه بالعربي أهوّن عليك من زحامك" data-cap="ترمس">
+          <img decoding="async" loading="lazy" class="" src="p-mug_pick_07.webp" alt="بوتل أسود عليه رسمة قطة محفورة بالذهبي" data-cap="ترمس">
+          <img decoding="async" loading="lazy" class="" src="p-mug_pick_08.webp" alt="ترمس أسود مكتوب عليه STILL YOURS FOREVER" data-cap="ترمس">
+          <img decoding="async" loading="lazy" class="" src="p-mug_pick_09.webp" alt="طقم هدايا ترمس وكوبين في علبة VACUUM FLASK SET" data-cap="طقم هدايا">
+          <img decoding="async" loading="lazy" class="" src="p-mug_pick_10.webp" alt="بوتل أسود بخطاف عليه شعار Z" data-cap="بوتل">
+          <img decoding="async" loading="lazy" class="" src="p-mug_pick_11.webp" alt="تابلر أزرق كحلي عليه نجمة" data-cap="بوتل">
+          <img decoding="async" loading="lazy" class="" src="p-mug_pick_12.webp" alt="ترمس أسود رفيع مكتوب عليه MAY YOU HAVE AMAZING ADVENTURES" data-cap="ترمس">
+          <img decoding="async" loading="lazy" class="" src="p-mug_pick_13.webp" alt="ترمس أسود رفيع مكتوب عليه MAGIC MOMENTS" data-cap="ترمس">
+        </div>
+        <span class="cycle__cap" data-mugcap>مج سيراميك</span>
       </div>
+      <h3>مجات</h3>
+      <p>مج بتصميمك: اسم، صورة، أو شعار شركة.</p>
       <div class="gal-cta">
         <a class="btn gal-cta__btn" id="galPrint" href="p/mug-print.html" data-kw="مج سيراميك طباعه">مج طباعة</a>
         <a class="btn gal-cta__btn" id="galEngrave" href="p/mug-engrave.html" data-kw="مج سيراميك حفر ليزر">مج حفر ليزر</a>
       </div>
       <p class="mtype__link" style="text-align:center;margin:0 0 10px"><a class="mtype__link" href="p/mug-steel.html">شوف صفحة الترمس الاستانلس</a></p>
-      <h3>مجات</h3>
-      <p>مج بتصميمك: اسم، صورة، أو شعار شركة.</p>
       <button class="tryon" type="button" data-tryon="mug">جرّب اسمك أو تصميمك عليه</button>
 
         </div>
@@ -1024,10 +1030,10 @@ footer,.footer{padding-bottom:112px}
       </div>
       <h3>تيشيرتات</h3>
       <p>تيشيرت قطن بتصميمك، لقطعة واحدة أو لمجموعة.</p>
-      <button class="tryon" type="button" data-tryon="tee">جرّب اسمك أو تصميمك عليه</button>
       <div class="gal-cta">
         <a class="btn gal-cta__btn" id="teePick" href="p/tee-print.html" data-kw="تيشيرت تيشيرتات قطن طباعه">اطلب الآن</a>
       </div>
+      <button class="tryon" type="button" data-tryon="tee">جرّب اسمك أو تصميمك عليه</button>
     </div>
 
     <div class="cat reveal" id="c-hoodies" data-model3d="models/hoodie.glb?v=2">
@@ -1055,10 +1061,10 @@ footer,.footer{padding-bottom:112px}
       </div>
       <h3>هوديز</h3>
       <p>هودي قطن بتصميمك، مع أسماء أو أرقام للمجموعات.</p>
-      <button class="tryon" type="button" data-tryon="hoodie">جرّب اسمك أو تصميمك عليه</button>
       <div class="gal-cta">
         <a class="btn gal-cta__btn" id="hoodiePick" href="p/hoodie-print.html" data-kw="هودي هوديز قطن طباعه">اطلب الآن</a>
       </div>
+      <button class="tryon" type="button" data-tryon="hoodie">جرّب اسمك أو تصميمك عليه</button>
     </div>
 
     <div class="cat reveal" id="c-laser">
@@ -2311,7 +2317,6 @@ var ALZOZ = (() => {
         [].slice.call(document.querySelectorAll("[data-tryon]")).forEach(function(b) {
           b.addEventListener("click", function() {
             var k=b.getAttribute("data-tryon");
-            if (TRYON_PAGE[k]) { location.href = TRYON_PAGE[k]; return; }
             coProduct(k);
             customOrder.prefill(ALZOZOrder.selectedColour(b.closest(".cat")));
             var t = document.getElementById("custom");
@@ -2321,6 +2326,10 @@ var ALZOZ = (() => {
             setTimeout(function() {
               try { coTextEl.focus({ preventScroll: true }); } catch (e) {}
             }, 420);
+            /* images above may still be settling: land again once layout is stable */
+            setTimeout(function() {
+              try { t.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+            }, 900);
           });
         });
 
@@ -2362,6 +2371,8 @@ var ALZOZ = (() => {
           i = (n % imgs.length + imgs.length) % imgs.length;
           imgs[i].classList.add("on");
           if (dots[i]) dots[i].classList.add("on");
+          var capEl = el2.querySelector(".cycle__cap");
+          if (capEl && imgs[i].getAttribute("data-cap")) capEl.textContent = imgs[i].getAttribute("data-cap");
           setOrder(i);
         }
         function tick() {

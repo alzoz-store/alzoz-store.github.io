@@ -336,7 +336,9 @@
         viewer.setAttribute("camera-target", "auto auto auto");
         viewer.setAttribute("shadow-intensity", "0.7");
         viewer.setAttribute("environment-image", "neutral");
-        viewer.setAttribute("interaction-prompt", "auto");
+        /* the hand hint model-viewer draws on the model reads as a mark on the
+           fabric: the model is obviously draggable without it */
+        viewer.setAttribute("interaction-prompt", "none");
         var hero = gal.querySelector(".gal__a") || gal.querySelector("img");
         if (hero && hero.getAttribute("src")) viewer.setAttribute("poster", hero.getAttribute("src"));
         /* a fixed pixel box, measured once from the settled page: letting the
