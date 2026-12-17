@@ -110,8 +110,8 @@
       var sel = document.getElementById("f-colour");
       return sel ? HEX[sel.value] : null;
     }
-    function paint() {
-      var hex = currentHex();
+    function paint(hexArg) {
+      var hex = hexArg || currentHex();
       if (!hex || !viewer || !viewer.model) return;
       var m = fabricMaterial(viewer.model);
       var lin = hexToLinear(hex);
@@ -305,13 +305,18 @@
       if (box.hidden) open(); else show(false);
     });
 
-    /* the page's own colour controls drive the model too */
+    /* the page's own colour controls drive the model too. The listener sits in
+       the capture phase so the page cannot swallow the tap, and it paints with
+       the swatch that was actually tapped: reading the page's "selected" swatch
+       on the next tick raced its own handler and painted the old colour */
     if (cfg.colourHost) {
       cfg.colourHost.addEventListener("click", function (e) {
         var sw = e.target.closest ? e.target.closest(cfg.colourSelector) : null;
         if (!sw) return;
-        setTimeout(paint, 0);
-      });
+        var hex = sw.style && sw.style.getPropertyValue ? sw.style.getPropertyValue("--sw").trim() : "";
+        if (hex) paint(hex);
+        setTimeout(function () { paint(); }, 40);
+      }, true);
       var sel = document.getElementById("f-colour");
       if (sel) sel.addEventListener("change", function () { paint(); });
     }
