@@ -117,6 +117,9 @@
       var lin = hexToLinear(hex);
       if (!m || !lin) return;
       try { m.pbrMetallicRoughness.setBaseColorFactor(lin); } catch (e) {}
+      /* the material change alone does not make model-viewer draw: without
+         this the new colour sits on the model until something else moves */
+      try { if (viewer.requestUpdate) viewer.requestUpdate(); } catch (e) {}
     }
     /* sets the camera straight onto the model with no interpolation, so the
        first paint after the tap already shows it centred */
@@ -182,6 +185,7 @@
           if (!viewer || !viewer.model) return;
           var mm = fabricMaterial(viewer.model);
           if (mm) mm.pbrMetallicRoughness.setBaseColorFactor(lin);
+          if (viewer.requestUpdate) viewer.requestUpdate();
         } catch (e) {}
       }, 80);
     }
