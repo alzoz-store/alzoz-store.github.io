@@ -100,10 +100,14 @@
     var gal = cfg.gallery;
     if (!host || !gal) return;
 
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn3d";
-    btn.textContent = "شوفه 3D";
+    /* auto mode (store sections): the model shows on its own, no button */
+    var btn = null;
+    if (!cfg.auto) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn3d";
+      btn.textContent = "شوفه 3D";
+    }
 
     var box = document.createElement("div");
     box.className = "v3d";
@@ -118,17 +122,21 @@
     var boxEl = cfg.gallery.querySelector(".spin360") || cfg.gallery;
     var gb = boxEl.getBoundingClientRect();
     var maxW = gb.width ? Math.round(gb.width) + "px" : "";
-    if (maxW) {
+    if (maxW && btn) {
       btn.style.maxWidth = maxW;
       btn.style.marginInline = "auto";
     }
 
     if (cfg.after) {
-      cfg.after.parentNode.insertBefore(btn, cfg.after.nextSibling);
-      cfg.after.parentNode.insertBefore(box, btn.nextSibling);
+      if (btn) {
+        cfg.after.parentNode.insertBefore(btn, cfg.after.nextSibling);
+        cfg.after.parentNode.insertBefore(box, btn.nextSibling);
+      } else {
+        cfg.after.parentNode.insertBefore(box, cfg.after.nextSibling);
+      }
       cfg.after.parentNode.insertBefore(note, box.nextSibling);
     } else {
-      host.appendChild(btn);
+      if (btn) host.appendChild(btn);
       host.appendChild(box);
       host.appendChild(note);
     }
@@ -280,17 +288,24 @@
       box.hidden = !on;
       note.hidden = !on;
       (cfg.hide || []).forEach(function (el) { el.hidden = !!on; });
-      btn.textContent = on ? "رجّع الصور" : "شوفه 3D";
-      if (on) {
+      if (btn) btn.textContent = on ? "رجّع الصور" : "شوفه 3D";
+      if (on && !cfg.auto) {
         try { box.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { try { box.scrollIntoView(); } catch (e2) {} }
       }
     }
     /* the column width, read while the photos are still laid out normally */
     function frameWidth() {
+      /* the photo box is the right width, not the whole section: at desktop
+         widths a section-wide viewer blows the model up and crops it */
+      try {
+        var g = gal.querySelector(".spin360") || gal;
+        var w = g.getBoundingClientRect().width;
+        if (w > 40) return Math.round(w);
+      } catch (e) {}
       try {
         var host = box.parentElement || gal;
-        var w = host.getBoundingClientRect().width;
-        if (w > 40) return Math.round(w);
+        var w2 = host.getBoundingClientRect().width;
+        if (w2 > 40) return Math.round(w2);
       } catch (e) {}
       return 0;
     }
@@ -298,7 +313,7 @@
       if (busy) return;
       if (viewer) { show(true); paint(); return; }
       busy = true;
-      btn.disabled = true;
+      if (btn) btn.disabled = true;
       /* the frame shape comes from the product photo's own proportions, not
          from a live measurement: a rect read mid-scroll (or while the gallery
          is hidden) can come back the wrong size and leave the model cropped */
@@ -345,16 +360,17 @@
         setTimeout(refresh, 120);
         setTimeout(refresh, 600);
         busy = false;
-        btn.disabled = false;
+        if (btn) btn.disabled = false;
       }).catch(function () {
         /* script blocked or offline: fall back to the photos */
         busy = false;
-        btn.hidden = true;
+        if (btn) btn.hidden = true;
+        /* no button to hide in auto mode: show(false) gives the photos back */
         show(false);
         note.hidden = true;
       });
     }
-    btn.addEventListener("click", function () {
+    if (btn) btn.addEventListener("click", function () {
       /* a tap while the library or the model is still coming in is ignored,
          and a reopen right after closing waits half a second: a viewer built
          that fast comes up at the wrong scale, and nobody taps that fast on
@@ -362,6 +378,23 @@
       if (busy) return;
       if (box.hidden) open(); else show(false);
     });
+
+    /* auto mode: build the viewer as soon as the section nears the viewport,
+       so a phone never pays for two models it has not scrolled to */
+    if (cfg.auto) {
+      var started = false;
+      var startOnce = function () { if (started) return; started = true; open(); };
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          for (var k = 0; k < entries.length; k++) {
+            if (entries[k].isIntersecting) { io.disconnect(); startOnce(); return; }
+          }
+        }, { rootMargin: "1200px 0px" });
+        io.observe(host);
+      } else {
+        setTimeout(startOnce, 900);
+      }
+    }
 
     /* the page's own colour controls drive the model too. The listener sits in
        the capture phase so the page cannot swallow the tap, and it paints with
@@ -403,7 +436,9 @@
       colourKey: function () {
         var on = sec.querySelector(".gspin__sw.on");
         return on ? on.getAttribute("data-col") : null;
-      }
+      },
+      /* the store sections show the model straight away, no tap */
+      auto: true
     });
   });
 

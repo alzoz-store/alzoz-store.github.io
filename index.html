@@ -630,9 +630,17 @@ body.nowork{overflow:hidden}
 .cycle__dots{position:absolute;inset-inline-end:10px;bottom:12px;z-index:3;display:flex;gap:4px}
 .cycle__dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 1px 3px rgba(0,0,0,.45)}
 .cycle__dots i.on{background:#FFD84D;box-shadow:0 0 0 2px rgba(255,216,77,.28)}
-.cycle__nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;display:grid;place-items:center;padding:0;background:#000;color:var(--gold);border:1px solid var(--gold);border-radius:2px;cursor:pointer;z-index:4;box-shadow:0 2px 12px rgba(0,0,0,.65)}
-.cycle__nav:hover{background:#0d0d0d;color:#fff}
-.cycle__nav:active{transform:translateY(-50%) scale(.96)}
+/* mug types: labelled photo rows under the mug gallery */
+.mtypes{display:grid;gap:12px;margin:16px 0 0}
+.mtype{border:1px solid rgba(255,216,77,.22);border-radius:2px;padding:10px}
+.mtype__t{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--gold)}
+.mtype__imgs{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.mtype__imgs img{display:block;flex:0 0 auto;width:104px;height:104px;object-fit:contain;border-radius:2px;background:#0d0d0d}
+.mtype__link{display:inline-block;margin-top:9px;font-size:13px;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(255,216,77,.45);padding-bottom:1px}
+.cycle__nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;padding:0;background:transparent;color:var(--gold);border:0;border-radius:0;cursor:pointer;z-index:4;box-shadow:none}
+.cycle__nav:hover{background:transparent;color:#fff}
+.cycle__nav:active{transform:translateY(-50%) scale(.94)}
+.cycle__nav svg{width:26px;height:26px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
 .cycle__nav:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .cycle__nav--prev{left:8px}
 .cycle__nav--next{right:8px}
@@ -953,6 +961,24 @@ body.nowork{overflow:hidden}
       <h3>مجات</h3>
       <p>مج بتصميمك: اسم، صورة، أو شعار شركة.</p>
       <button class="tryon" type="button" data-tryon="mug">جرّب اسمك أو تصميمك عليه</button>
+      <div class="mtypes">
+        <div class="mtype">
+          <h4 class="mtype__t">ترمس استانلس 500 مل</h4>
+          <div class="mtype__imgs">
+            <img decoding="async" loading="lazy" src="p-custom-thermos-md.webp" alt="ترمس استانلس ستيل بغطا محكم" width="300" height="300">
+            <img decoding="async" loading="lazy" src="p-mug_type_01.webp" alt="ترمس استانلس ستيل" width="300" height="300">
+            <img decoding="async" loading="lazy" src="p-mug_pick_05.webp" alt="ترمس استانلس أسود مكتوب عليه" width="300" height="300">
+          </div>
+          <a class="mtype__link" href="p/mug-steel.html">شوف الترمس الاستانلس</a>
+        </div>
+        <div class="mtype">
+          <h4 class="mtype__t">ترمس ديجيتال بشاشة</h4>
+          <div class="mtype__imgs">
+            <img decoding="async" loading="lazy" src="p-custom-digital-md.webp" alt="ترمس ديجيتال بشاشة على الغطا" width="300" height="300">
+            <img decoding="async" loading="lazy" src="p-prev-digital.webp" alt="ترمس ديجيتال بشاشة على الغطا" width="300" height="300">
+          </div>
+        </div>
+      </div>
 
     </div>
 
@@ -1556,14 +1582,19 @@ var ALZOZ = (() => {
           var f2 = { right: window.innerWidth - offR, bottom: window.innerHeight - offB };
           f2.left = f2.right - bw;
           f2.top = f2.bottom - bh;
-          var els = document.querySelectorAll(".gspin__sw, .item__p, .item__c");
+          /* ask the page what is actually under the button's centre: any text,
+             link or control there and the button steps aside, so it can never
+             sit on a heading, a line of copy, a price or another button */
+          var cx = f2.left + bw / 2, cy = f2.top + bh / 2;
+          var stack = document.elementsFromPoint ? document.elementsFromPoint(cx, cy) : [];
+          var TEXTY = /^(H1|H2|H3|H4|H5|H6|P|A|BUTTON|LI|SPAN|B|STRONG|BDI|LABEL|SMALL|FIGCAPTION|SUMMARY|INPUT|SELECT|TEXTAREA|IMG)$/;
           var hit = false;
-          for (var i = 0; i < els.length; i++) {
-            var r = els[i].getBoundingClientRect();
-            if (r.right > f2.left && r.left < f2.right && r.bottom > f2.top && r.top < f2.bottom) {
-              hit = true;
-              break;
-            }
+          for (var i = 0; i < stack.length; i++) {
+            var el = stack[i];
+            if (el === fab || fab.contains(el)) continue;
+            if (el === document.body || el === document.documentElement) break;
+            if (TEXTY.test(el.tagName)) hit = true;
+            break;
           }
           fab.classList.toggle("is-away", hit);
         };
