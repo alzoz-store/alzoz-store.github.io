@@ -146,7 +146,9 @@
       if (!viewer || !viewer.model) return;
       var pm = printMaterial(viewer.model);
       if (!pm) return;
-      var phex = (key && PRINT[key]) || PRINT[nearestColourKey(hex)] || null;
+      /* product pages start with no colour picked: keep the print gold there,
+         which is how it looked before the texture was neutralised */
+      var phex = (key && PRINT[key]) || PRINT[nearestColourKey(hex)] || "#d4af37";
       if (!phex) return;
       var lin = hexToLinear(phex);
       if (!lin) return;
@@ -161,6 +163,7 @@
     }
     function paint(hexArg) {
       var hex = hexArg || currentHex();
+      if (!hex) { applyPrint(null, null); return; }
       if (!hex || !viewer || !viewer.model) return;
       var m = fabricMaterial(viewer.model);
       var lin = hexToLinear(hex);
