@@ -659,8 +659,8 @@ body.nowork{overflow:hidden}
 .cycle__nav:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .cycle__nav--prev{left:8px}
 .cycle__nav--next{right:8px}
-.gal-cta{display:flex;flex-direction:row;gap:8px;margin-top:12px}
-.gal-cta__btn{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;min-height:48px;padding-inline:10px;text-align:center;white-space:nowrap}
+.gal-cta{display:flex;flex-direction:row;justify-content:center;gap:10px;margin:14px auto 0;padding-inline:26px}
+.gal-cta__btn{display:flex;align-items:center;justify-content:center;flex:0 1 auto;min-width:0;min-height:48px;padding-inline:24px;text-align:center;white-space:nowrap}
 @media (min-width:900px){
   .gal-cta{max-width:660px;gap:10px}
   .gal-cta__btn{flex:0 1 auto;padding-inline:28px}
@@ -813,7 +813,7 @@ body.nowork{overflow:hidden}
 .co-up-img[hidden]{display:none!important}
 .chips{flex-wrap:wrap}
 .chip{flex:0 0 calc((100% - 16px)/3);min-width:0}
-.tryon{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:0 0 12px;background:transparent;border:1px solid rgba(255,216,77,.5);color:var(--gold,#FFD84D);font-family:inherit;font-size:13px;font-weight:700;border-radius:2px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tryon{display:flex;align-items:center;justify-content:center;width:auto;max-width:calc(100% - 52px);min-height:46px;margin:0 auto 12px;padding-inline:24px;background:transparent;border:1px solid rgba(255,216,77,.5);color:var(--gold,#FFD84D);font-family:inherit;font-size:13px;font-weight:700;border-radius:2px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tryon:active{background:rgba(255,216,77,.12)}
 @media (min-width:900px){.tryon{max-width:420px}}
 @media (min-width:900px){.custom{max-width:560px;margin-inline:auto}}
@@ -843,7 +843,7 @@ body.nowork{overflow:hidden}
 footer,.footer{padding-bottom:112px}
 /* on a phone the floating WhatsApp button sits in the right 72px: keep the
    model caption and the section heading out of that column */
-@media(max-width:899px){.cat .cap,.cat h3{padding-right:76px}}
+@media(max-width:899px){.cat .cap{padding-right:76px}}
 </style>
 </head>
 <body>
@@ -958,6 +958,7 @@ footer,.footer{padding-bottom:112px}
     <div class="note" id="specs"><b>المقاسات والألوان</b>اختار المنتج واسألنا على واتساب عن المقاسات والقياسات أو السعة حسب المنتج، والألوان المتاحة قبل ما تأكد الطلب.</div>
 
     <div class="cat reveal" id="c-mugs">
+      <h3>مجات</h3>
       <div class="cycle" data-cycle data-muggal>
         <div class="cycle__box">
           <img decoding="async" loading="lazy" class="on" src="p-mug_pick_01.webp" alt="مج سيراميك أبيض عليه تصميم قطة مصرية بأجنحة" data-cap="مج سيراميك">
@@ -974,9 +975,7 @@ footer,.footer{padding-bottom:112px}
           <img decoding="async" loading="lazy" class="" src="p-mug_pick_12.webp" alt="ترمس أسود رفيع مكتوب عليه MAY YOU HAVE AMAZING ADVENTURES" data-cap="ترمس">
           <img decoding="async" loading="lazy" class="" src="p-mug_pick_13.webp" alt="ترمس أسود رفيع مكتوب عليه MAGIC MOMENTS" data-cap="ترمس">
         </div>
-        <span class="cycle__cap" data-mugcap>مج سيراميك</span>
       </div>
-      <h3>مجات</h3>
       <p>مج بتصميمك: اسم، صورة، أو شعار شركة.</p>
       <div class="gal-cta">
         <a class="btn gal-cta__btn" id="galPrint" href="p/mug-print.html" data-kw="مج سيراميك طباعه">مج طباعة</a>
@@ -1078,73 +1077,33 @@ footer,.footer{padding-bottom:112px}
 
     <div class="cat reveal" id="c-laser">
       <h3>الحفر بالليزر</h3>
+      <div class="cycle" data-cycle>
+        <div class="cycle__box">
+          <img decoding="async" loading="lazy" class="on" src="p-laser_01.webp" alt="صندوق خشب محفور"><img decoding="async" loading="lazy" class="" src="p-laser_02.webp" alt="قطع خشب محفورة"><img decoding="async" loading="lazy" class="" src="p-laser_03.webp" alt="قلم ولوح معدني محفور"><img decoding="async" loading="lazy" class="" src="p-laser_04.webp" alt="بلوك أكريليك محفور"><img decoding="async" loading="lazy" class="" src="p-laser_05.webp" alt="برواز خشب محفور"><img decoding="async" loading="lazy" class="" src="p-laser_07.webp" alt="فواصل كتب خشب محفورة"><img decoding="async" loading="lazy" class="" src="p-laser_08.webp" alt="علبة خشب محفورة"><img decoding="async" loading="lazy" class="" src="p-laser_09.webp" alt="درع أكريليك"><img decoding="async" loading="lazy" class="" src="p-award_01.webp" alt="درع تكريم"><img decoding="async" loading="lazy" class="" src="p-award_04.webp" alt="كأس تكريم"><img decoding="async" loading="lazy" class="" src="p-award_10.webp" alt="درع خشب">
+        </div>
+      </div>
       <p>حفر على الخشب والأكريليك والدروع والمعدن، بالاسم أو الشعار اللي تختاره.</p>
       <button class="tryon" type="button" data-tryon="box">جرّب اسمك أو تصميمك عليه</button>
-      <div class="lz">
-        <div class="lz__b">
-          <h4>حفر على الخشب</h4>
-          <p>صناديق وبراويز وميداليات خشب، بالاسم أو التاريخ أو الشعار.</p>
-          <div class="lz__g"><img decoding="async" loading="lazy" src="p-laser_01.webp" alt="صندوق خشب محفور بزخرفة" width="200" height="200"><img decoding="async" loading="lazy" src="p-laser_02.webp" alt="قطع خشب دائرية محفورة" width="200" height="200"><img decoding="async" loading="lazy" src="p-laser_05.webp" alt="برواز خشب محفور" width="200" height="200"><img decoding="async" loading="lazy" src="p-laser_07.webp" alt="فواصل كتب خشب محفورة" width="200" height="200"><img decoding="async" loading="lazy" src="p-laser_08.webp" alt="علبة خشب بغطا محفور" width="200" height="200"><img decoding="async" loading="lazy" src="p-laser_10.webp" alt="صندوق خشب ولوح محفور" width="200" height="200"></div>
-          <div class="items">
-            <a class="item" href="p/wood-box.html"><img decoding="async" class="item__img" src="p-wood-engrave-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">صندوق خشب محفور</span><span class="item__d">هدايا أزواج وتخرج وأعياد ميلاد</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
-            <a class="item" href="p/keychain.html"><img decoding="async" class="item__img" src="p-laser-box-eng-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">ميدالية أو سلسلة مفاتيح خشب</span><span class="item__d">اسم أو تاريخ أو رمز محفور</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
-          </div>
-        </div>
-        <div class="lz__b">
-          <h4>حفر على الأكريليك</h4>
-          <p>قطع أكريليك شفافة للدروع والهدايا والتكريم.</p>
-          <div class="lz__g"><img decoding="async" loading="lazy" src="p-laser_04.webp" alt="بلوك أكريليك شفاف محفور" width="200" height="200"><img decoding="async" loading="lazy" src="p-laser_09.webp" alt="درع أكريليك دائري على قاعدة" width="200" height="200"></div>
-          <a class="lz__wa" href="https://wa.me/201559110289" target="_blank" rel="noopener">اسأل على واتساب</a>
-        </div>
-        <div class="lz__b">
-          <h4>حفر على الدروع</h4>
-          <p>دروع تكريم وتخرج للمدارس والشركات، بالاسم والسنة والشعار.</p>
-          <div class="lz__g"><img decoding="async" loading="lazy" src="p-award_01.webp" alt="درع تكريم زجاجي" width="200" height="200"><img decoding="async" loading="lazy" src="p-award_03.webp" alt="درع كريستال على قاعدة" width="200" height="200"><img decoding="async" loading="lazy" src="p-award_04.webp" alt="كأس تكريم ذهبي" width="200" height="200"><img decoding="async" loading="lazy" src="p-award_06.webp" alt="درع درع تكريم بشكل تروس" width="200" height="200"><img decoding="async" loading="lazy" src="p-award_08.webp" alt="طقم كؤوس تكريم" width="200" height="200"><img decoding="async" loading="lazy" src="p-award_10.webp" alt="درع خشب بلوح معدني" width="200" height="200"></div>
-          <div class="items">
-            <a class="item" href="p/award-person.html"><img decoding="async" class="item__img" src="p-award-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">درع تكريم باسم الشخص</span><span class="item__d">اسم وعبارة تكريم وشعار الجهة</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
-            <a class="item" href="p/award-bulk.html"><img decoding="async" class="item__img" src="p-award_real-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">دروع بكميات للمدارس والشركات</span><span class="item__d">نفس التصميم لكل الدروع، بالأسماء المختلفة</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
-            <a class="item" href="p/award-grad.html"><img decoding="async" class="item__img" src="p-award-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">درع تخرج</span><span class="item__d">لدفعة أو لقسم، بالاسم والسنة</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
-          </div>
-        </div>
-        <div class="lz__b">
-          <h4>حفر على المعدن</h4>
-          <p>أقلام وألواح وقطع معدنية، حفر دقيق بلا لون.</p>
-          <div class="lz__g"><img decoding="async" loading="lazy" src="p-laser_03.webp" alt="قلم معدني محفور وكارت معدني" width="200" height="200"><img decoding="async" loading="lazy" src="p-laser_06.webp" alt="لوح معدني محفور بخطوط" width="200" height="200"></div>
-          <div class="items">
-            <a class="item" href="p/pen.html"><img decoding="async" class="item__img" src="p-wallet-pen-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">قلم محفور بالاسم</span><span class="item__d">حفر على القلم، هدية للشركات والأفراد</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
-          </div>
-        </div>
+      <div class="items">
+        <a class="item" href="p/wood-box.html"><span class="item__t"><span class="item__n">حفر على الخشب</span><span class="item__d">صناديق وبراويز وميداليات خشب، بالاسم أو الشعار</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
+        <a class="item" href="p/laser-acrylic.html"><span class="item__t"><span class="item__n">حفر على الأكريليك</span><span class="item__d">قطع أكريليك شفافة للدروع والهدايا والتكريم</span></span><span class="item__side"><span class="item__p">بيتحدد على واتساب</span><span class="item__c">شوف التفاصيل</span></span></a>
+        <a class="item" href="p/award-person.html"><span class="item__t"><span class="item__n">حفر على الدروع</span><span class="item__d">دروع تكريم وتخرج للمدارس والشركات</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
+        <a class="item" href="p/laser-metal.html"><span class="item__t"><span class="item__n">حفر على المعدن</span><span class="item__d">أقلام وألواح وقطع معدنية، حفر دقيق بلا لون</span></span><span class="item__side"><span class="item__p">بيتحدد على واتساب</span><span class="item__c">شوف التفاصيل</span></span></a>
+        <a class="item" href="p/corporate.html"><span class="item__t"><span class="item__n">هدايا شركات بشعار الشركة</span><span class="item__d">دروع وأقلام ومجات بشعار الشركة، بكميات</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
       </div>
     </div>
 
     <div class="cat reveal" id="c-cards">
       <h3>الكروت</h3>
+      <div class="cycle" data-cycle>
+        <div class="cycle__box">
+          <img decoding="async" loading="lazy" class="on" src="p-card_01.webp" alt="كارت أعمال أسود بخط ذهبي"><img decoding="async" loading="lazy" class="" src="p-card_06.webp" alt="مجموعة كروت داكنة"><img decoding="async" loading="lazy" class="" src="p-cards_real-md.webp" alt="كروت ALZOZ كحلي"><img decoding="async" loading="lazy" class="" src="p-card_02.webp" alt="طقم دعوة عاجي"><img decoding="async" loading="lazy" class="" src="p-card_03.webp" alt="دعوة بزهرة مطبوعة"><img decoding="async" loading="lazy" class="" src="p-card_07.webp" alt="دعوة مع ظرف وشمع ختم"><img decoding="async" loading="lazy" class="" src="p-card_10.webp" alt="دعوة بزهور مرسومة">
+        </div>
+      </div>
       <p>كروت أعمال وكروت دعوة، بتصميمك وبأي كمية.</p>
-      <div class="lz">
-        <div class="lz__b">
-          <h4>كروت أعمال</h4>
-          <p>اسم وشعار وأرقام التواصل، وش واحد أو وشين.</p>
-          <div class="lz__g">
-            <img decoding="async" loading="lazy" src="p-card_01.webp" alt="كارت أعمال أسود بخط ذهبي" width="200" height="200">
-            <img decoding="async" loading="lazy" src="p-card_06.webp" alt="مجموعة كروت داكنة" width="200" height="200">
-            <img decoding="async" loading="lazy" src="p-cards_real-md.webp" alt="كروت ALZOZ كحلي" width="200" height="200">
-          </div>
-          <div class="items">
-            <a class="item" href="p/cards-business.html"><img decoding="async" class="item__img" src="p-cards-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">كروت أعمال مطبوعة</span><span class="item__d">اسم وشعار وأرقام التواصل، وش واحد أو وشين</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
-            <a class="item" href="p/cards-shops.html"><img decoding="async" class="item__img" src="p-cards_real-tn.webp" width="46" height="46" alt="" loading="lazy" decoding="async"><span class="item__t"><span class="item__n">كروت لمحلات ومشاريع صغيرة</span><span class="item__d">تصميم بألوان البراند، بكميات تناسب البداية</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
-          </div>
-        </div>
-        <div class="lz__b">
-          <h4>كروت دعوة</h4>
-          <p>دعوات الفرح والخطوبة والسبوع والمناسبات، بأسمائكم وتفاصيل اليوم.</p>
-          <div class="lz__g">
-            <img decoding="async" loading="lazy" src="p-card_02.webp" alt="طقم دعوة عاجي بزخرفة ذهبية" width="200" height="200">
-            <img decoding="async" loading="lazy" src="p-card_03.webp" alt="دعوة بزهرة مطبوعة" width="200" height="200">
-            <img decoding="async" loading="lazy" src="p-card_07.webp" alt="دعوة مع ظرف وشمع ختم" width="200" height="200">
-            <img decoding="async" loading="lazy" src="p-card_10.webp" alt="دعوة بزهور مرسومة" width="200" height="200">
-          </div>
-          <a class="lz__wa" href="https://wa.me/201559110289" target="_blank" rel="noopener">اسأل على واتساب</a>
-        </div>
+      <div class="items">
+        <a class="item" href="p/cards-business.html"><span class="item__t"><span class="item__n">كروت أعمال</span><span class="item__d">اسم وشعار وأرقام التواصل، وش واحد أو وشين</span></span><span class="item__side"><span class="item__p">1000 جنيه</span><span class="item__c">شوف التفاصيل</span></span></a>
+        <a class="item" href="p/cards-invite.html"><span class="item__t"><span class="item__n">كروت دعوة</span><span class="item__d">دعوات الفرح والخطوبة والسبوع والمناسبات</span></span><span class="item__side"><span class="item__p">بيتحدد على واتساب</span><span class="item__c">شوف التفاصيل</span></span></a>
       </div>
     </div>
 

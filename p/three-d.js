@@ -286,7 +286,7 @@
         });
       }
       box.hidden = !on;
-      note.hidden = !on;
+      note.hidden = true;
       (cfg.hide || []).forEach(function (el) { el.hidden = !!on; });
       if (btn) btn.textContent = on ? "رجّع الصور" : "شوفه 3D";
       if (on && !cfg.auto) {
