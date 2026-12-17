@@ -104,7 +104,7 @@
       host.appendChild(note);
     }
 
-    var viewer = null, busy = false;
+    var viewer = null, busy = false, nudged = false;
     function currentHex() {
       if (cfg.colour) return cfg.colour();
       var sel = document.getElementById("f-colour");
@@ -118,21 +118,103 @@
       if (!m || !lin) return;
       try { m.pbrMetallicRoughness.setBaseColorFactor(lin); } catch (e) {}
     }
+    /* sets the camera straight onto the model with no interpolation, so the
+       first paint after the tap already shows it centred */
     function frame() {
       try {
+        if (!viewer || !viewer.model) return false;
         var d = viewer.getDimensions();
         var r = viewer.getBoundingClientRect();
-        if (!d || !(d.x > 0) || !(d.y > 0) || !r.height) return;
+        if (!d || !(d.x > 0) || !(d.y > 0) || !r.height || !r.width) return false;
         var fovV = (viewer.getFieldOfView() * Math.PI) / 180;
         var fovH = 2 * Math.atan(Math.tan(fovV / 2) * (r.width / r.height));
         var rad = Math.max((d.y / 2) / Math.tan(fovV / 2), (d.x / 2) / Math.tan(fovH / 2)) * 1.28;
-        if (!(rad > 0) || !isFinite(rad)) return;
-        viewer.cameraOrbit = "0deg 75deg " + rad.toFixed(2) + "m";
-        viewer.cameraTarget = "auto auto auto";
+        if (!(rad > 0) || !isFinite(rad)) return false;
+        var orbit = "0deg 75deg " + rad.toFixed(2) + "m";
+        viewer.setAttribute("camera-orbit", orbit);
+        viewer.setAttribute("camera-target", "auto auto auto");
         if (viewer.jumpCameraToGoal) viewer.jumpCameraToGoal();
+        /* a freshly mounted viewer sometimes sits on a stale canvas until it
+           hears about a size change: nudge it once so it paints straight away */
+        if (!nudged) {
+          nudged = true;
+          setTimeout(function () {
+            try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+            if (viewer && viewer.jumpCameraToGoal) viewer.jumpCameraToGoal();
+          }, 60);
+        }
+        return true;
+      } catch (e) { return false; }
+    }
+    /* model-viewer draws on demand: after a remount it can hold a valid
+       camera but never draw a frame until something actually changes, so
+       nudge the distance by a hair (invisible) to force that first draw */
+    function kick() {
+      if (!viewer || !viewer.model) return;
+      try {
+        var cur = viewer.getCameraOrbit();
+        var rad = (cur && cur.radius) || 0;
+        if (!(rad > 0)) return;
+        viewer.setAttribute("camera-orbit", "0deg 75deg " + (rad * 1.004).toFixed(3) + "m");
+        if (viewer.jumpCameraToGoal) viewer.jumpCameraToGoal();
+        setTimeout(function () {
+          try {
+            if (!viewer) return;
+            viewer.setAttribute("camera-orbit", "0deg 75deg " + rad.toFixed(3) + "m");
+            if (viewer.jumpCameraToGoal) viewer.jumpCameraToGoal();
+          } catch (e) {}
+        }, 60);
       } catch (e) {}
     }
+    /* re-applying the colour in two steps is a real material change, which
+       is what makes model-viewer actually draw the frame */
+    function repaint() {
+      if (!viewer || !viewer.model) return;
+      var hex = currentHex();
+      var lin = hexToLinear(hex);
+      if (!lin) return;
+      try {
+        var m = fabricMaterial(viewer.model);
+        if (m) m.pbrMetallicRoughness.setBaseColorFactor([lin[0] * 0.97, lin[1] * 0.97, lin[2] * 0.97, 1]);
+      } catch (e) {}
+      setTimeout(function () {
+        try {
+          if (!viewer || !viewer.model) return;
+          var mm = fabricMaterial(viewer.model);
+          if (mm) mm.pbrMetallicRoughness.setBaseColorFactor(lin);
+        } catch (e) {}
+      }, 80);
+    }
+    /* the model dimensions are only ready a moment after load: keep trying
+       until the framing actually lands, then once more after things settle */
+    function frameUntilDone() {
+      var tries = 0;
+      (function tick() {
+        if (!viewer) return;
+        if (frame() || ++tries > 40) return;
+        setTimeout(tick, 100);
+      })();
+      setTimeout(function () { frame(); kick(); repaint(); }, 600);
+      setTimeout(function () { frame(); kick(); repaint(); }, 1500);
+      setTimeout(function () { kick(); repaint(); }, 2600);
+    }
+    function refresh() {
+      if (!viewer || !viewer.model) return;
+      try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+      frame();
+      kick();
+      repaint();
+    }
     function show(on) {
+      /* closing throws the viewer away: a model-viewer that was display:none
+         comes back with a stale canvas and paints blank, a fresh one always
+         paints correctly (the model file itself is already cached) */
+      if (on && viewer) {
+        /* coming back from display:none: the canvas needs a size event and a
+           fresh draw, otherwise it stays blank until the customer taps a colour */
+        setTimeout(refresh, 80);
+        setTimeout(refresh, 420);
+      }
       box.hidden = !on;
       note.hidden = !on;
       (cfg.hide || []).forEach(function (el) { el.hidden = !!on; });
@@ -160,13 +242,18 @@
         viewer.setAttribute("interaction-prompt", "auto");
         var hero = gal.querySelector(".gal__a") || gal.querySelector("img");
         if (hero && hero.getAttribute("src")) viewer.setAttribute("poster", hero.getAttribute("src"));
+        /* the box has to be on screen before the model-viewer is created,
+           otherwise it starts life with a zero-size canvas and no render */
+        show(true);
         var ratioEl = gal.querySelector(".spin360") || gal;
         var gr = ratioEl.getBoundingClientRect();
         viewer.style.aspectRatio = (gr.width && gr.height ? gr.width / gr.height : 0.75).toFixed(4);
         if (gr.width) { viewer.style.maxWidth = Math.round(gr.width) + "px"; viewer.style.marginInline = "auto"; }
-        viewer.addEventListener("load", function () { paint(); frame(); setTimeout(frame, 300); });
+        viewer.addEventListener("load", function () { paint(); frameUntilDone(); });
         box.appendChild(viewer);
         show(true);
+        frameUntilDone();
+        busy = false;
         btn.disabled = false;
       }).catch(function () {
         /* script blocked or offline: fall back to the photos */
