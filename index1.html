@@ -310,17 +310,13 @@ details p{margin:0 0 18px;color:var(--muted)}
   background:radial-gradient(520px 260px at 50% -10%,rgba(217,169,59,.2),transparent 70%),var(--panel)}
 .final h2{margin-bottom:10px}
 .final p{color:var(--muted);margin:0 auto 26px;max-width:36em}
-footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg2);padding:36px 0 110px}
+footer{margin-top:64px;border-top:1px solid var(--line);background:var(--bg2);padding:36px 0 44px}
 .foot{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
 .brand-logo--foot{height:58px}
 .foot p{color:var(--faint);margin:10px 0 0;max-width:30em;font-size:.94rem}
 .foot .col h4{margin:0 0 10px;color:var(--gold2);font-size:1rem}
 .foot .col a{display:flex;align-items:center;min-height:40px;color:var(--muted);text-decoration:none;font-weight:600}
 .foot .col a:hover{color:var(--gold2)}
-.wa-float{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline-end:18px;z-index:60;
-  width:60px;height:60px;border-radius:50%;background:linear-gradient(160deg,#2be07a,var(--green-d));display:grid;place-items:center;
-  box-shadow:0 14px 34px rgba(0,0,0,.5);text-decoration:none}
-.wa-float svg{width:31px;height:31px;color:#fff}
 
 /* ---------- product detail pages (full-screen view per product) ---------- */
 html.pd-open{overflow:hidden}
@@ -400,7 +396,6 @@ html.pd-open{overflow:hidden}
   .hero p.lead{font-size:1.04rem}
   .hero-cta .btn{flex:1;padding-inline:10px;font-size:.95rem;white-space:nowrap}
   .hero-visual{aspect-ratio:16/10.5}
-  .cz-actions{padding-inline-end:76px}
   .grid,.rest-grid,.garment-grid{grid-template-columns:1fr}
   .mug-feature .card{grid-template-columns:1fr}
   .mug-feature .ph{aspect-ratio:4/3.4;min-height:0}
@@ -416,7 +411,6 @@ html.pd-open{overflow:hidden}
   .palette-grid{grid-template-columns:repeat(6,1fr)}
   .process{grid-template-columns:1fr}
   .process .pv{max-width:100%}
-  .wa-float{width:56px;height:56px;inset-inline-end:14px}
   .final{padding:40px 20px}
   .price-note{padding:20px}
   header .wrap{width:calc(100% - 24px)}
@@ -438,7 +432,7 @@ html.pd-open{overflow:hidden}
   .media img,.process video{transition:none}
 }
 @media print{
-  header,.wa-float,.marquee,.hero-cta,.hero-visual{display:none!important}
+  header,.marquee,.hero-cta,.hero-visual{display:none!important}
   body{background:#fff;color:#111}
 }
 </style>
@@ -821,9 +815,6 @@ html.pd-open{overflow:hidden}
   </div>
 </dialog>
 
-<a class="wa-float" data-wa="مرحبًا، عايز أستفسر عن طلب من الزوز" href="https://wa.me/201559110289" target="_blank" rel="noopener" aria-label="كلمنا على واتساب">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
-</a>
 
 <!-- three.js + gsap load lazily after first paint (see the garment 3D script),
      so the page opens fast even on weak connections -->
@@ -879,7 +870,7 @@ html.pd-open{overflow:hidden}
     {key:"olive",name:"زيتوني",sw:"#60683a"}
   ];
   var products = [
-    {kind:"mug",slug:"mugs",name:"مجات",desc:"مج بتصميمك: اسم، صورة، أو شعار شركتك — طباعة أو حفر ليزر. الصور اللي قدامك من شغلنا الحقيقي: مجات سيراميك وتابلر وترمس وبوتل، وكلها بتتعمل من أول قطعة واحدة.",tags:["طباعة","حفر ليزر","من قطعة واحدة","وش وضهر"],
+    {kind:"mug",slug:"mugs",name:"مجات",desc:"مج بتصميمك: اسم، صورة، أو شعار شركتك — طباعة أو حفر ليزر. الصور اللي قدامك من شغلنا الحقيقي.",tags:["طباعة","حفر ليزر","من قطعة واحدة"],
      media:{type:"cycle",frames:mugFrames,label:"صور المجات والترمس بتتقلب براحة، اسحب يمين وشمال للتقليب"}},
     {kind:"garment",slug:"hoodie",model:"hoodie",name:"هوديز",desc:"هودي قطن بتصميمك، شكله الطبيعي قدامك بيلف 360°. اختار اللون واسحبه بإيدك تشوفه من كل ناحية، ومع أسماء أو أرقام للمجموعات والفرق.",tags:["قطن","طباعة ثابتة","وش وضهر وكم"],
      media:{type:"spin",colors:hoodColors,sets:spinSet("p-ghood_",hoodColors),label:"هودي قطن طبيعي بيلف 360 درجة، اسحبه يمين وشمال"}},
@@ -908,10 +899,11 @@ html.pd-open{overflow:hidden}
     var nav = p.media.type === "cycle"
       ? '<button type="button" class="m-nav m-nav--prev" aria-label="الصورة اللي قبلها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
         '<button type="button" class="m-nav m-nav--next" aria-label="الصورة اللي بعدها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' : "";
+    var capHTML = p.kind === "mug" ? "" : '<span class="m-cap">' + cap + "</span>";
     return '<div class="media" data-media="' + p.media.type + '" role="img" aria-label="' + p.media.label + '">' +
       '<img class="on" src="assets/' + f + '" alt="' + p.name + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + f + '\'">' +
       '<img src="assets/' + f + '" alt="" loading="lazy" decoding="async" aria-hidden="true">' +
-      '<span class="m-cap">' + cap + "</span>" + dots + nav + "</div>";
+      capHTML + dots + nav + "</div>";
   }
   function spinColsHTML(p){
     if (!p.media || p.media.type !== "spin") return "";
