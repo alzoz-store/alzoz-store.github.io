@@ -848,7 +848,7 @@ footer,.footer{padding-bottom:112px}
 /* ---- hoodie: 36-frame 360 turntable (black) ---- */
 .azh{display:none}
 .gspin.azh-black .azh{display:block}
-.gspin.azh-black>.spin360,.gspin.azh-black>.v3d,.gspin.azh-black .gspin__txt{display:none!important}
+.gspin.azh-black>.spin360,.gspin.azh-black .gspin__txt,#c-hoodies.azh-black .v3d{display:none!important}
 .azh__stage{position:relative;width:100%;max-width:min(88vh,860px);margin-inline:auto;aspect-ratio:1/1;background:#f6ecdb;border-radius:2px;overflow:hidden;touch-action:none;overscroll-behavior:contain;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .azh__stage:active{cursor:grabbing}
 .azh__stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;visibility:hidden;transition:none;pointer-events:none;-webkit-user-drag:none}
@@ -2550,7 +2550,10 @@ try { ALZOZ.init(document.getElementById('alzoz-site')); } catch (e) { console.e
     var sync=function(){
       var on=g.querySelector('.gspin__sw.on')||g.querySelector('.gspin__sw');
       var key=on?on.getAttribute('data-col'):'black';
-      g.classList.toggle('azh-black', key==='black');
+      var isBlack=(key==='black');
+      g.classList.toggle('azh-black', isBlack);
+      var sec=document.getElementById('c-hoodies');
+      if(sec) sec.classList.toggle('azh-black', isBlack);
     };
     sync();
     [].slice.call(g.querySelectorAll('.gspin__sw')).forEach(function(b){b.addEventListener('click',function(){setTimeout(sync,0);});});
