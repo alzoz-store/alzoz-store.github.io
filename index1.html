@@ -262,9 +262,6 @@ dialog.lightbox::backdrop{background:rgba(4,3,2,.82)}
 .cz-text.rule::after{content:"";display:block;height:2px;background:currentColor;width:62%;margin:.28em auto 0;opacity:.85}
 .cz-cap{position:absolute;inset-inline:0;bottom:0;z-index:4;text-align:center;pointer-events:none;background:rgba(5,4,2,.88);
   color:var(--ivory);font-size:.82rem;font-weight:800;padding:6px 10px}
-.slider-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.slider-row label{font-weight:800;font-size:.95rem;display:block;margin-bottom:6px}
-input[type="range"]{width:100%;accent-color:var(--gold);min-height:40px}
 .cz-actions{display:flex;gap:12px;flex-wrap:wrap}
 .cz-actions .btn-wa{flex:1;min-width:220px}
 .fineprint{color:var(--faint);font-size:.88rem;margin:0;text-align:center}
@@ -431,7 +428,6 @@ html{scrollbar-color:#8a6420 #0b0a08}
   .gallery{grid-template-columns:repeat(2,1fr);gap:10px}
   .gitem .cap{font-size:.82rem;padding-inline:10px}
   .cz-top,.cz-bottom{padding:18px}
-  .slider-row{grid-template-columns:1fr}
   .palette-grid{grid-template-columns:repeat(6,1fr)}
   .process{grid-template-columns:1fr}
   .process .pv{max-width:100%}
@@ -741,6 +737,16 @@ footer{background:none;margin-top:80px}
   h1{font-size:clamp(2.6rem,4.4vw,3.9rem)}
 }
 @media (max-width:1020px){.hero-in{grid-template-columns:minmax(0,1fr)}}
+/* mug photos crossfade gently on their own */
+.mug-feature .media img{transition:opacity .9s ease}
+/* touch-only design control: the design itself is the handle */
+.cz-wrap{touch-action:none;min-height:58px;justify-content:center;-webkit-tap-highlight-color:transparent}
+.cz-wrap:active{cursor:grabbing;border-color:rgba(230,200,122,.95)}
+.cz-stage.is-gesturing{touch-action:none}
+.cz-touch-hint{display:flex;gap:10px 22px;flex-wrap:wrap;margin:0;color:var(--muted);font-weight:700;font-size:.94rem}
+.cz-touch-hint span{display:inline-flex;align-items:center;gap:8px}
+.cz-touch-hint svg{width:19px;height:19px;color:var(--gold2);flex:none}
+.cz-touch-hint b{color:var(--ivory)}
 </style>
 </head>
 <body>
@@ -905,7 +911,7 @@ footer{background:none;margin-top:80px}
 
         <div class="cz-stage" id="stage">
           <img class="cz-img" id="czImg" src="data:image/webp;base64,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" alt="مج سيراميك أبيض جاهز للطباعة بتصميمك" width="700" height="875" decoding="async" onerror="this.onerror=null;this.src='p-custom-mug-md.webp'">
-          <div class="cz-plate" id="czPlate" title="اسحب التصميم وحركه على المنتج، وبإصبعين كبّر ولفّ">
+          <div class="cz-plate" id="czPlate" title="بإصبع حرّك التصميم، وبإصبعين كبّر وصغّر ولفّ">
             <div class="cz-wrap" id="czWrap">
               <img class="cz-design" id="czDesign" alt="التصميم المرفوع على المنتج" hidden>
               <div class="cz-pdf" id="czPdf" hidden><b>PDF</b><span id="czPdfName"></span></div>
@@ -913,7 +919,7 @@ footer{background:none;margin-top:80px}
             </div>
             <div class="cz-ghost" id="czGhost" hidden>اكتب اسم أو ارفع تصميمك</div>
           </div>
-          <div class="cz-cap" id="czCap">اسحب التصميم بإيدك وحركه على المنتج، وبإصبعين كبّره ولفّه</div>
+          <div class="cz-cap" id="czCap">بإصبع حرّك التصميم · بإصبعين كبّر وصغّر ولفّ</div>
         </div>
 
         <div class="cz-bottom">
@@ -922,18 +928,12 @@ footer{background:none;margin-top:80px}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg>
               <span id="czFlipTx">اقلب المنتج وشوف الضهر</span>
             </button>
-            <p>حرّك التصميم بإيدك على المنتج، وكبّره وصغّره ولفّه من السلايدرز دي أو بإصبعين.</p>
+            <p>التصميم نفسه هو التحكم — من غير أي شرايط.</p>
           </div>
-          <div class="slider-row">
-            <div>
-              <label for="sizeRange">حجم التصميم (زوم)</label>
-              <input type="range" id="sizeRange" min="10" max="70" value="30">
-            </div>
-            <div>
-              <label for="rotRange">دوران وإمالة التصميم</label>
-              <input type="range" id="rotRange" min="-45" max="45" value="0">
-            </div>
-          </div>
+          <p class="cz-touch-hint">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><path d="m8 7 4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><b>بإصبع واحد</b> دوس على التصميم وحرّك مكانه</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.8 2.8v3.8H17"/></svg><b>بإصبعين</b> قرّب وبعّد للتكبير والتصغير، ولفّهم للدوران</span>
+          </p>
           <div class="cz-actions">
             <a class="btn btn-wa" id="sendPreview" href="https://wa.me/201559110289" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
@@ -1254,26 +1254,36 @@ footer{background:none;margin-top:80px}
       if (frames.length > 1) preload([frames[(idx + 1) % frames.length]]);
     }
     layers[0].setAttribute("data-f", frames[0]);
+    /* Photos advance on their own: a mug holds about 3 seconds, then the
+       next one fades in. Touching or swiping pauses the show only while
+       the finger is there; once it lifts, the current photo gets its
+       full turn and the show carries on. Off screen (or with a
+       product page open) nothing moves. */
+    var autoMs = isSpin ? 520 : 3000;
     function start(){
       if (held || !visible || reduceMotion.matches || timer || frames.length < 2) return;
-      timer = setInterval(function(){
-        if (document.documentElement.classList.contains("pd-open")) return;
-        show(idx + 1);
-      }, isSpin ? 520 : 3200);
+      timer = setTimeout(function(){
+        timer = 0;
+        if (!document.documentElement.classList.contains("pd-open")) show(idx + 1);
+        start();
+      }, autoMs);
     }
-    function stop(){ if (timer) { clearInterval(timer); timer = 0; } }
+    function stop(){ if (timer) { clearTimeout(timer); timer = 0; } clearTimeout(resumeT); }
     function holdThenResume(){
-      held = true; stop(); clearTimeout(resumeT);
-      resumeT = setTimeout(function(){ held = false; start(); }, isSpin ? 3000 : 6000);
+      stop(); held = false;
+      if (isSpin) { held = true; resumeT = setTimeout(function(){ held = false; start(); }, 3000); }
+      else start();
     }
     if (window.IntersectionObserver) {
       new IntersectionObserver(function(e){
         visible = e[0].isIntersecting;
-        if (visible) { preload(frames.slice(0, isSpin ? frames.length : 3)); start(); } else stop();
+        if (visible) { preload(frames); start(); } else stop();
       }, {threshold:.25}).observe(box);
     } else { visible = true; start(); }
-    box.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") { held = true; stop(); } });
-    box.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse") { held = false; start(); } });
+    if (isSpin) {
+      box.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") { held = true; stop(); } });
+      box.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse") { held = false; start(); } });
+    }
     var drag = null;
     box.addEventListener("pointerdown", function(e){
       if (e.target.closest(".m-nav")) return;
@@ -1484,7 +1494,7 @@ footer{background:none;margin-top:80px}
 /* ---------- customizer: free placement on the product ----------
    Four products only (mug / tee / hoodie / sticker). The customer
    writes a name or uploads their own design, drags it anywhere on
-   the product, pinches or uses the sliders to resize/rotate, and
+   the product, pinches with two fingers to resize/rotate, and
    flips the product over to design the back too. No placement
    presets and no font picker: their design is uploaded as-is. */
 (function(){
@@ -1521,12 +1531,12 @@ footer{background:none;margin-top:80px}
   function newLayer(text){
     var P = CZ_PRODUCTS[cz.product];
     return {text:text || "", ink:P.ink, inkName:P.inkName, inkPicked:false,
-            file:null, size:30, rot:0, ox:0, oy:0};
+            file:null, size:16, rot:0, ox:0, oy:0};
   }
   var cz = {product:"mug", slot:"front", qty:1};
   var layers = {front:null, back:null};
   layers.front = {text:"اسمك هنا", ink:"#8a6420", inkName:"ذهبي", inkPicked:false,
-                  file:null, size:30, rot:0, ox:0, oy:0};
+                  file:null, size:16, rot:0, ox:0, oy:0};
   function L(){ return layers[cz.slot]; }
   function ensureLayer(){ if (!layers[cz.slot]) layers[cz.slot] = newLayer(""); return layers[cz.slot]; }
   function layerFilled(l){ return !!(l && (l.file || (l.text && l.text.trim()))); }
@@ -1544,7 +1554,6 @@ footer{background:none;margin-top:80px}
       czFlip = document.getElementById("czFlip"), czFlipTx = document.getElementById("czFlipTx"),
       printText = document.getElementById("printText"),
       nameInput = document.getElementById("nameInput"),
-      sizeRange = document.getElementById("sizeRange"), rotRange = document.getElementById("rotRange"),
       sendBtn = document.getElementById("sendPreview"),
       inkBtn = document.getElementById("inkBtn"), inkSw = document.getElementById("inkSw"),
       inkNameEl = document.getElementById("inkName"), palette = document.getElementById("palette"),
@@ -1625,8 +1634,6 @@ footer{background:none;margin-top:80px}
     [].slice.call(paletteGrid.children).forEach(function(b){
       b.classList.toggle("on", b.getAttribute("data-c") === ink);
     });
-    sizeRange.value = Math.round(l ? l.size : 30);
-    rotRange.value = Math.round(l ? l.rot : 0);
   }
   function waMessage(){
     var P = CZ_PRODUCTS[cz.product];
@@ -1672,13 +1679,13 @@ footer{background:none;margin-top:80px}
       if (hasText){
         var fs = Math.max(8, (hasFile ? l.size * .42 : l.size)/100 * g.w), guard = 0;
         printText.style.fontSize = fs + "px";
-        while (printText.offsetWidth > g.w * 0.97 - 30 && fs > 7 && guard++ < 90){
+        while (printText.offsetWidth > g.w - 30 && fs > 7 && guard++ < 90){
           fs -= 1; printText.style.fontSize = fs + "px";
         }
       }
       place(g);
     }
-    czCap.textContent = "اسحب التصميم بإيدك وحركه على المنتج، وبإصبعين كبّره ولفّه";
+    czCap.textContent = "بإصبع حرّك التصميم · بإصبعين كبّر وصغّر ولفّ";
     flipRender();
     sendBtn.href = waLink(waMessage());
   }
@@ -1734,10 +1741,8 @@ footer{background:none;margin-top:80px}
     ensureLayer().text = nameInput.value;
     render();
   });
-  sizeRange.addEventListener("input", function(){ ensureLayer().size = +sizeRange.value; render(); });
-  rotRange.addEventListener("input", function(){ ensureLayer().rot = +rotRange.value; render(); });
   document.getElementById("czReset").addEventListener("click", function(){
-    var l = ensureLayer(); l.ox = 0; l.oy = 0; l.rot = 0; l.size = l.file ? 44 : 30;
+    var l = ensureLayer(); l.ox = 0; l.oy = 0; l.rot = 0; l.size = l.file ? 44 : 16;
     syncControls(); render();
   });
   var qtyOut = document.getElementById("qtyOut"), qtyNote = document.getElementById("qtyNote");
@@ -1785,10 +1790,18 @@ footer{background:none;margin-top:80px}
   });
   czDesign.addEventListener("load", render);
 
-  /* Touch: stage is touch-action:pan-y, so a vertical finger scrolls the page
-     (the browser cancels our pointer) while horizontal drags move the design
-     and a second finger pinches/twists to resize and rotate. */
+  /* Touch is the only control, and the design itself is the handle:
+     one finger on the design drags it anywhere on the product; a second
+     finger pinches to resize, twists to rotate, and the pair can carry
+     it along. The design is touch-action:none so those gestures never
+     scroll the page, while the rest of the stage stays pan-y — a finger
+     anywhere else scrolls normally. A mouse drags the same way, the
+     wheel over the design resizes it, and the design is keyboard
+     reachable (arrows move, + / - resize, [ / ] rotate). */
   var pointers = new Map(), gesture = null;
+  czWrap.setAttribute("tabindex", "0");
+  czWrap.setAttribute("role", "application");
+  czWrap.setAttribute("aria-label", "التصميم على المنتج: بإصبع حرّكه، وبإصبعين كبّره وصغّره ولفّه. بالكيبورد: الأسهم للحركة، زائد وناقص للحجم، والقوسين للدوران");
   function platePoint(e){
     var g = czGeo || geometry();
     if (!g || !g.inv) return null;
@@ -1798,21 +1811,35 @@ footer{background:none;margin-top:80px}
     if (!den) return null;
     return {x:(inv[0]*px + inv[1]*py + inv[2])/den, y:(inv[3]*px + inv[4]*py + inv[5])/den, g:g};
   }
+  function clampSize(v){ return Math.max(8, Math.min(92, v)); }
   function snapshot(){
     var pts = [].slice.call(pointers.values()), l = L();
-    if (!l){ gesture = null; return; }
+    if (!l || !layerFilled(l)){ gesture = null; return; }
     if (pts.length === 1){
       var p = platePoint(pts[0]);
       gesture = {mode:"drag", grabDX:p ? (l.ox - (p.x - p.g.w/2)) : 0, grabDY:p ? (l.oy - (p.y - p.g.h/2)) : 0};
     } else if (pts.length >= 2){
       var dx = pts[1].clientX - pts[0].clientX, dy = pts[1].clientY - pts[0].clientY;
-      gesture = {mode:"pinch", dist:Math.max(10, Math.hypot(dx,dy)), angle:Math.atan2(dy,dx)*180/Math.PI, size:l.size, rot:l.rot};
+      var mid = platePoint({clientX:(pts[0].clientX + pts[1].clientX)/2,
+                            clientY:(pts[0].clientY + pts[1].clientY)/2});
+      gesture = {mode:"pinch", dist:Math.max(10, Math.hypot(dx,dy)),
+                 angle:Math.atan2(dy,dx)*180/Math.PI, size:l.size, rot:l.rot,
+                 ox:l.ox, oy:l.oy, midX:mid ? mid.x : 0, midY:mid ? mid.y : 0};
     } else gesture = null;
   }
   stage.addEventListener("pointerdown", function(e){
     if (e.button && e.button !== 0) return;
+    var l = L();
+    if (!l || !layerFilled(l)) return;
+    /* a fresh gesture must start on the design itself, so the page keeps
+       scrolling from everywhere else; extra fingers may land anywhere */
+    if (!pointers.size && !czWrap.contains(e.target)) return;
+    if (pointers.size >= 2) return;
     pointers.set(e.pointerId, e);
+    stage.classList.add("is-gesturing");
+    try { stage.setPointerCapture(e.pointerId); } catch(err){}
     snapshot();
+    e.preventDefault();
   });
   stage.addEventListener("pointermove", function(e){
     if (!pointers.has(e.pointerId) || !gesture) return;
@@ -1830,13 +1857,45 @@ footer{background:none;margin-top:80px}
       var dAng = Math.atan2(dy,dx)*180/Math.PI - gesture.angle;
       while (dAng > 180) dAng -= 360;
       while (dAng < -180) dAng += 360;
-      l.size = Math.max(10, Math.min(70, gesture.size * dist / gesture.dist));
-      l.rot = Math.max(-45, Math.min(45, gesture.rot + dAng));
-      syncControls(); render();
+      l.size = clampSize(gesture.size * dist / gesture.dist);
+      l.rot = gesture.rot + dAng;
+      while (l.rot > 180) l.rot -= 360;
+      while (l.rot < -180) l.rot += 360;
+      var mid = platePoint({clientX:(pts[0].clientX + pts[1].clientX)/2,
+                            clientY:(pts[0].clientY + pts[1].clientY)/2});
+      if (mid){ l.ox = gesture.ox + (mid.x - gesture.midX); l.oy = gesture.oy + (mid.y - gesture.midY); }
+      render();
     }
+    e.preventDefault();
   });
   ["pointerup","pointercancel"].forEach(function(ev){
-    stage.addEventListener(ev, function(e){ pointers.delete(e.pointerId); snapshot(); render(); });
+    stage.addEventListener(ev, function(e){
+      if (!pointers.has(e.pointerId)) return;
+      pointers.delete(e.pointerId);
+      if (!pointers.size) stage.classList.remove("is-gesturing");
+      snapshot(); render();
+    });
+  });
+  /* mouse wheel over the design resizes it (desktop has no second finger) */
+  czWrap.addEventListener("wheel", function(e){
+    var l = L(); if (!l || !layerFilled(l)) return;
+    e.preventDefault();
+    l.size = clampSize(l.size * (e.deltaY < 0 ? 1.08 : 0.925));
+    render();
+  }, {passive:false});
+  czWrap.addEventListener("keydown", function(e){
+    var l = L(); if (!l || !layerFilled(l)) return;
+    var step = e.shiftKey ? 14 : 5, used = true;
+    if (e.key === "ArrowLeft") l.ox -= step;
+    else if (e.key === "ArrowRight") l.ox += step;
+    else if (e.key === "ArrowUp") l.oy -= step;
+    else if (e.key === "ArrowDown") l.oy += step;
+    else if (e.key === "+" || e.key === "=") l.size = clampSize(l.size * 1.1);
+    else if (e.key === "-" || e.key === "_") l.size = clampSize(l.size / 1.1);
+    else if (e.key === "[") l.rot -= 5;
+    else if (e.key === "]") l.rot += 5;
+    else used = false;
+    if (used){ e.preventDefault(); render(); }
   });
   var czResizeT = 0;
   window.addEventListener("resize", function(){ clearTimeout(czResizeT); czResizeT = setTimeout(render, 140); });
