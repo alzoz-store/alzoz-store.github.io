@@ -844,6 +844,20 @@ footer,.footer{padding-bottom:112px}
 /* on a phone the floating WhatsApp button sits in the right 72px: keep the
    model caption and the section heading out of that column */
 @media(max-width:899px){.cat .cap{padding-right:76px}.cat h3{padding-inline:18px}}
+
+/* ---- hoodie: 36-frame 360 turntable (black) ---- */
+.azh{display:none}
+.gspin.azh-black .azh{display:block}
+.gspin.azh-black>.spin360,.gspin.azh-black>.v3d,.gspin.azh-black .gspin__txt{display:none!important}
+.azh__stage{position:relative;width:100%;max-width:min(88vh,860px);margin-inline:auto;aspect-ratio:1/1;background:#f6ecdb;border-radius:2px;overflow:hidden;touch-action:none;overscroll-behavior:contain;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.azh__stage:active{cursor:grabbing}
+.azh__stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;visibility:hidden;transition:none;pointer-events:none;-webkit-user-drag:none}
+.azh__stage img.on{opacity:1;visibility:visible}
+.azh__drag{position:absolute;inset:0;z-index:3}
+.azh__tag{position:absolute;z-index:4;top:10px;left:10px;background:rgba(0,0,0,.85);color:#FFD84D;font:600 11px/1 ui-monospace,monospace;padding:5px 9px;border-radius:2px;direction:ltr;pointer-events:none}
+.azh__hint{position:absolute;z-index:4;bottom:12px;right:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:2px;background:rgba(0,0,0,.85);color:#FFD84D;font-size:11px;font-weight:700;pointer-events:none}
+.azh__hint b{font:700 11px/1 ui-monospace,monospace;direction:ltr}
+@media (max-width:899px){.azh__stage{margin-inline:-18px;width:calc(100% + 36px);max-width:none;border-radius:0}.azh__tag{left:28px}.azh__hint{right:28px}}
 </style>
 </head>
 <body>
@@ -1057,6 +1071,49 @@ footer,.footer{padding-bottom:112px}
             <img loading="lazy" decoding="async" class="f" src="p-hoodie-black-mock.webp" alt="هودي قطن أسود">
             <img loading="lazy" decoding="async" class="f" src="p-hoodie-black-mock.webp" alt="هودي قطن أسود">
 </div>
+        </div>
+        <div class="azh" id="azhHood">
+          <div class="azh__stage">
+            <div class="azh__drag" aria-hidden="true"></div>
+            <span class="azh__tag">hoodie-turn-1.webp</span>
+            <img class="azf on" src="azhood/hoodie-01.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="eager" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-02.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-03.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-04.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-05.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-06.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-07.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-08.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-09.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-10.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-11.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-12.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-13.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-14.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-15.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-16.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-17.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-18.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-19.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-20.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-21.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-22.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-23.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-24.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-25.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-26.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-27.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-28.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-29.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-30.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-31.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-32.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-33.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-34.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-35.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <img class="azf" src="azhood/hoodie-36.webp" alt="هودي قطن أسود بيلف 360 درجة" loading="lazy" decoding="async" draggable="false">
+            <span class="azh__hint"><b>360°</b> اسحب للفّة</span>
+          </div>
         </div>
         <div class="gspin__cols">
             <button type="button" class="gspin__sw" data-col="white" style="--sw:#f4f4f4" aria-label="أبيض" title="أبيض"></button>
@@ -2456,5 +2513,49 @@ var ALZOZ = (() => {
 try { ALZOZ.init(document.getElementById('alzoz-site')); } catch (e) { console.error(e); }
 </script>
 <script src="p/three-d.js" data-lib="p/model-viewer.min.js" defer></script>
+<script>
+(function(){
+  try{
+    var g=document.querySelector('#c-hoodies .gspin');
+    if(!g) return;
+    var stage=g.querySelector('.azh__stage');
+    if(!stage) return;
+    var imgs=[].slice.call(stage.querySelectorAll('img.azf'));
+    var dragEl=stage.querySelector('.azh__drag');
+    var tag=stage.querySelector('.azh__tag');
+    var N=imgs.length, frame=0, dragging=false, startX=0, startFrame=0;
+    imgs.forEach(function(im){var p=new Image();p.src=im.getAttribute('src');});
+    var show=function(n){
+      frame=((n%N)+N)%N;
+      for(var i=0;i<N;i++) imgs[i].classList.toggle('on', i===frame);
+      if(tag) tag.textContent='hoodie-turn-'+(frame+1)+'.webp';
+    };
+    var down=function(e){
+      dragging=true; startX=e.clientX; startFrame=frame;
+      try{dragEl.setPointerCapture(e.pointerId);}catch(_){}
+      e.stopPropagation(); e.preventDefault();
+    };
+    var move=function(e){
+      if(!dragging) return;
+      var step=Math.round((e.clientX-startX)/12);
+      if(step) show(startFrame+step);
+      e.stopPropagation(); e.preventDefault();
+    };
+    var up=function(){dragging=false;};
+    dragEl.addEventListener('pointerdown',down);
+    dragEl.addEventListener('pointermove',move);
+    dragEl.addEventListener('pointerup',up);
+    dragEl.addEventListener('pointercancel',up);
+    dragEl.addEventListener('pointerleave',up);
+    var sync=function(){
+      var on=g.querySelector('.gspin__sw.on')||g.querySelector('.gspin__sw');
+      var key=on?on.getAttribute('data-col'):'black';
+      g.classList.toggle('azh-black', key==='black');
+    };
+    sync();
+    [].slice.call(g.querySelectorAll('.gspin__sw')).forEach(function(b){b.addEventListener('click',function(){setTimeout(sync,0);});});
+  }catch(err){console.error('azh hoodie',err);}
+})();
+</script>
 </body>
 </html>
