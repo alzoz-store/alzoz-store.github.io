@@ -891,6 +891,14 @@ footer{background:none;margin-top:80px}
   .corp-cta .btn{flex:1}
 }
 @media (prefers-reduced-motion:reduce){.occ img,.occ h3 .arr{transition:none}}
+/* nav: the section you're in stays lit — yellow word, yellow line under it */
+.nav nav a{position:relative;transition:color .2s ease}
+.nav nav a::after{content:"";position:absolute;bottom:1px;inset-inline:12px;height:3px;border-radius:3px;
+  background:#f2c94c;box-shadow:0 0 12px rgba(242,201,76,.8);transform:scaleX(0);transition:transform .25s ease}
+.nav nav a.active{color:#f2c94c;font-weight:800}
+.nav nav a.active::after{transform:scaleX(1)}
+@media (max-width:600px){.nav nav a::after{inset-inline:7px}}
+@media (prefers-reduced-motion:reduce){.nav nav a,.nav nav a::after{transition:none}}
 </style>
 </head>
 <body>
@@ -988,9 +996,9 @@ footer{background:none;margin-top:80px}
     <div class="wrap">
       <div class="sec-head" data-reveal><span class="sec-num">01</span><h2>المنتجات</h2><span class="sec-rule"></span></div>
       <p class="sec-sub" data-reveal>كل قطعة بتتعمل حسب طلبك، من أول قطعة واحدة وبسعر مناسب بيتأكد على واتساب قبل التنفيذ.</p>
-      <div class="block-title" data-reveal><span class="b-num">أ</span><h3>المجات</h3><span class="b-rule"></span><p>اسحب الصورة وقلّب بين الشغل</p></div>
+      <div class="block-title" data-reveal><span class="b-num">أ</span><h3>المجات</h3><span class="b-rule"></span></div>
       <div class="mug-feature" id="mugFeature"></div>
-      <div class="block-title" data-reveal><span class="b-num">ب</span><h3>الهودي والتيشيرت</h3><span class="b-rule"></span><p>وش وضهر كل شكل — الصور بتتقلب لوحدها، واسحب براحتك</p></div>
+      <div class="block-title" data-reveal><span class="b-num">ب</span><h3>الهودي والتيشيرت</h3><span class="b-rule"></span></div>
       <div class="garment-grid" id="garmentGrid"></div>
       <div class="sticker-wall" data-reveal>
         <div class="sw-head"><h3>الاستيكرات</h3><p>حرّكهم بإيدك — وتصميمك يبقى واحد منهم</p></div>
@@ -1385,9 +1393,9 @@ footer{background:none;margin-top:80px}
   var products = [
     {kind:"mug",slug:"mugs",name:"مجات",desc:"اسم، صورة، أو شعار شركتك — طباعة أو حفر ليزر على مج سيراميك أو تابلر أو ترمس. من أول قطعة واحدة.",tags:["طباعة","حفر ليزر","من قطعة واحدة"],
      media:{type:"cycle",frames:mugFrames,label:"صور المجات والترمس بتتقلب براحة، اسحب يمين وشمال للتقليب"}},
-    {kind:"garment",slug:"hoodie",name:"هودي",desc:"هودي قطن بتصميمك — عشر أشكال تشوف وشها وضهرها، أو ابعت تصميمك إنت ونعملهولك.",tags:["قطن","طباعة أسماء وأشكال","أسماء وأرقام"],
+    {kind:"garment",slug:"hoodie",name:"هودي",desc:"هودي قطن بتصميمك — أو ابعت تصميمك إنت ونعملهولك.",tags:["قطن","طباعة أسماء وأشكال","أسماء وأرقام"],
      media:{type:"cycle",caption:true,frames:hoodieFrames,label:"صور الهودي وش وضهر بتتقلب براحة، اسحب يمين وشمال للتقليب"}},
-    {kind:"garment",slug:"tee",name:"تيشيرتات",desc:"تيشيرت قطن بتصميمك — عشر أشكال تشوف وشها وضهرها، أو ابعت تصميمك إنت ونعملهولك.",tags:["قطن","طباعة أسماء وأشكال","أسماء وأرقام"],
+    {kind:"garment",slug:"tee",name:"تيشيرتات",desc:"تيشيرت قطن بتصميمك — أو ابعت تصميمك إنت ونعملهولك.",tags:["قطن","طباعة أسماء وأشكال","أسماء وأرقام"],
      media:{type:"cycle",caption:true,frames:teeFrames,label:"صور التيشيرت وش وضهر بتتقلب براحة، اسحب يمين وشمال للتقليب"}},
     {kind:"card",slug:"stickers",name:"الستيكرات",desc:"بتصميمك وشعارك، للموبايل واللاب توب ومنتجات محلك.",tags:["بتصميمك وشعارك","للموبايل واللاب توب","لمنتجات محلك"],
      media:{type:"cycle",frames:stickFrames,label:"صور الاستيكرات بتتقلب براحة، اسحب يمين وشمال للتقليب"}},
@@ -1427,9 +1435,9 @@ footer{background:none;margin-top:80px}
     /* garments: the name sits above its own photo — hoodie photos under
        «هودي», tee photos under «تيشيرتات», never the other way round */
     var head = p.kind === "garment"
-      ? '<div class="g-head"><h4>' + p.name + '</h4><span class="g-rule"></span><span>عشر أشكال · وش وضهر</span></div>' : "";
+      ? '<div class="g-head"><h4>' + p.name + '</h4><span class="g-rule"></span></div>' : "";
     return '<article class="card" data-pi="' + pi + '" data-slug="' + p.slug + '" data-reveal>' + head + '<div class="ph">' + mediaHTML(p) + '</div>' +
-      '<div class="body">' + (head ? "" : "<h4>" + p.name + "</h4>") + '<p>' + p.desc + '</p>' +
+      '<div class="body">' + (head || p.kind === "mug" ? "" : "<h4>" + p.name + "</h4>") + '<p>' + p.desc + '</p>' +
       '<div class="tags">' + p.tags.map(function(t){ return "<span>" + t + "</span>"; }).join("") + "</div>" +
       spinColsHTML(p) +
       '<div class="card-actions"><a class="detail-btn" href="#product/' + p.slug + '">صفحة المنتج</a>' +
@@ -1586,8 +1594,7 @@ footer{background:none;margin-top:80px}
   var gGrid = document.getElementById("galleryGrid");
   gGrid.innerHTML = gallery.map(function(g,i){
     return '<button type="button" class="gitem" data-cat="' + g.cat + '" data-i="' + i + '" data-reveal aria-label="كبّر صورة: ' + g.title + '">' +
-       '<img src="assets/' + g.img + '" alt="' + g.alt + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + g.img + '\'">' +
-      '<span class="cap">' + g.title + "</span></button>";
+       '<img src="assets/' + g.img + '" alt="' + g.alt + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + g.img + '\'"></button>';
   }).join("");
   document.querySelectorAll("#galleryFilters button").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -2701,6 +2708,56 @@ footer{background:none;margin-top:80px}
       setTimeout(function(){ document.getElementById("uploadBtn").focus(); }, 650);
     });
   });
+})();
+</script>
+<script>
+/* nav scrollspy: the tab for the section you're standing in stays lit
+   (yellow word + yellow line under it), following the scroll and clicks */
+(function(){
+  var links = [].slice.call(document.querySelectorAll(".nav nav a[href^='#']"));
+  var pairs = links.map(function(a){
+    return {a:a, sec:document.getElementById(a.getAttribute("href").slice(1))};
+  }).filter(function(x){ return x.sec; });
+  if (!pairs.length) return;
+  var current = null, lockUntil = 0, ticking = false;
+  function setActive(pair){
+    if (current === pair) return;
+    current = pair;
+    pairs.forEach(function(x){
+      var on = x === pair;
+      x.a.classList.toggle("active", on);
+      if (on) x.a.setAttribute("aria-current", "true");
+      else x.a.removeAttribute("aria-current");
+    });
+  }
+  function spy(){
+    ticking = false;
+    if (Date.now() < lockUntil) return;
+    var probe = window.scrollY + Math.min(window.innerHeight * 0.38, 340);
+    var found = null;
+    pairs.forEach(function(x){
+      var top = x.sec.getBoundingClientRect().top + window.scrollY;
+      if (top <= probe) found = x;
+    });
+    /* before the first nav section (hero / occasions): nothing lit */
+    setActive(found);
+  }
+  function queue(){ if (!ticking) { ticking = true; requestAnimationFrame(spy); } }
+  window.addEventListener("scroll", queue, {passive:true});
+  window.addEventListener("resize", queue);
+  pairs.forEach(function(x){
+    x.a.addEventListener("click", function(){
+      setActive(x);
+      /* keep it lit through the smooth scroll instead of flickering
+         through every section it passes */
+      lockUntil = Date.now() + 2600;
+      setTimeout(queue, 2650);
+    });
+  });
+  ["wheel","touchmove"].forEach(function(ev){
+    window.addEventListener(ev, function(){ lockUntil = 0; queue(); }, {passive:true});
+  });
+  spy();
 })();
 </script>
 </body>
