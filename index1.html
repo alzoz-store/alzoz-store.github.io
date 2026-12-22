@@ -22,7 +22,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=Cairo:wght@700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b0a08;--bg2:#100e0a;--panel:#161310;--panel2:#1c1812;
@@ -465,11 +465,11 @@ html{scrollbar-color:#8a6420 #0b0a08}
    boxes. Product photos carry the page; nothing decorates them. */
 :root{--bg:#0a0908;--bg2:#0e0c0a;--panel:#12100d;--panel2:#171410;
   --gold:#c9a24b;--gold2:#e6c87a;--gold-soft:rgba(201,162,75,.12);
-  --ivory:#f5efe3;--muted:#b8ae9c;--faint:#8f8674;
+  --ivory:#f5efe3;--muted:#cdc2ab;--faint:#a99d86;
   --line:rgba(245,239,227,.13);--radius:22px;
-  --display:"Alexandria","Cairo",sans-serif}
-body{background:var(--bg);background-image:none;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
-  font-size:1.02rem;line-height:1.85;font-weight:400}
+  --display:"Cairo","Almarai",sans-serif}
+body{background:var(--bg);background-image:none;font-family:"Almarai",system-ui,sans-serif;
+  font-size:1.09rem;line-height:2;font-weight:400}
 h1,h2,h3,h4,.btn,.nav nav a,.marquee-track span{font-family:var(--display)}
 ::selection{background:var(--gold);color:#171205}
 header{background:rgba(10,9,8,.78);border-bottom:1px solid var(--line);box-shadow:none;
@@ -900,6 +900,85 @@ footer{background:none;margin-top:80px}
 @media (max-width:600px){.nav nav a::after{inset-inline:7px}}
 @media (prefers-reduced-motion:reduce){.nav nav a,.nav nav a::after{transition:none}}
 </style>
+<style>
+/* ================= comfortable type =================
+   Almarai for reading (open letterforms, tall x-height), Cairo
+   ExtraBold/Black for headings and controls. Bigger body text,
+   roomier line spacing, brighter secondary text on the black —
+   the black/gold premium look itself is untouched. */
+body{text-rendering:optimizeLegibility}
+b,strong{font-weight:800}
+h1{line-height:1.45;letter-spacing:normal;font-weight:900}
+h2{line-height:1.42;font-weight:900}
+h3,h4{line-height:1.55;font-weight:800}
+.kicker{font-weight:700;font-size:.98rem}
+.hero p.lead{font-size:1.16rem;line-height:2.05}
+.sec-sub{font-size:1.12rem;line-height:2}
+.block-title p,.sw-head p{font-size:.99rem;line-height:1.9}
+.btn{font-size:1.02rem;font-weight:800}
+.nav nav a{font-size:.99rem;font-weight:700}
+.nav nav a.active{font-weight:900}
+.hero-assure{font-size:.95rem;line-height:1.85}
+.stage-switch button{font-size:1.02rem;font-weight:800}
+.stage-switch a{font-size:.97rem;font-weight:800}
+.stage-hint{font-size:.9rem}
+.marquee-track span{font-weight:800}
+.card p{font-size:1.05rem;line-height:1.95}
+.price-note strong{font-size:1.26rem}
+.price-note p{line-height:1.95}
+.occ p{font-size:1rem;line-height:1.9}
+.preview-steps p{font-size:1rem;line-height:1.9}
+.corp-rows dt{font-size:1.05rem;font-weight:800}
+.corp-rows dd{line-height:1.95}
+.corp-cta p{font-size:.97rem;line-height:1.85}
+.gallery-filters button{font-size:1rem;font-weight:800}
+.gitem .cap{font-size:.94rem;font-weight:700;line-height:1.6}
+.field label{font-size:1.04rem;font-weight:800}
+.field input[type="text"],.field select{font-size:1.12rem}
+.field .hint{font-size:.95rem;line-height:1.85}
+.pills button{font-size:1.02rem;font-weight:800}
+.upload-btn{font-size:1.07rem}
+.upload-btn .up-tx small{font-size:.93rem;line-height:1.75}
+.inkbtn{font-size:1.03rem}
+.inkbtn .ink-tx small{font-size:.9rem}
+.qty-note{font-size:.97rem;line-height:1.85}
+.cz-flip-row p{font-size:.98rem;line-height:1.85}
+.cz-touch-hint{font-size:.99rem;line-height:1.85}
+.fineprint{font-size:.94rem;line-height:1.9}
+.step p{font-size:1.01rem;line-height:1.95}
+.process p{line-height:1.95}
+.info p{line-height:1.95}
+details p{line-height:1.95}
+summary{font-size:1.07rem;font-weight:800;line-height:1.7}
+.final p{line-height:1.95}
+.final-occ{font-size:1rem;line-height:1.9}
+.foot p{font-size:.99rem;line-height:1.9}
+.foot .col a{font-size:1rem}
+.design-row span{font-size:.97rem}
+.design-row button{font-size:.95rem;font-weight:800}
+.pd-desc{line-height:1.95}
+.pd-price p{font-size:.99rem;line-height:1.9}
+.pd-features li{font-size:1rem;line-height:1.85}
+.pd-note{font-size:.95rem;line-height:1.85}
+.pd-top .pd-crumb{font-size:.97rem}
+.size-note{line-height:1.9}
+@media (max-width:600px){
+  body{font-size:1.07rem;line-height:1.98}
+  h1{font-size:2.32rem;line-height:1.48}
+  .hero p.lead{font-size:1.08rem;line-height:2}
+  .sec-sub{font-size:1.07rem}
+  .nav nav a{font-size:.91rem;padding-inline:7px}
+  .hero-cta .btn{font-size:.98rem}
+  .hero-assure{font-size:.88rem}
+  .card p{font-size:1.02rem}
+  .rest-grid .card h4{font-size:1.15rem}
+  .rest-grid .card p{font-size:.95rem;line-height:1.85}
+  .rest-grid .detail-btn,.rest-grid .order{font-size:.91rem}
+  .occ h3{font-size:1.12rem}
+  .occ p{font-size:.94rem;line-height:1.85}
+  .gitem .cap{font-size:.88rem}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#products">تخطَّ إلى المنتجات</a>
@@ -928,7 +1007,7 @@ footer{background:none;margin-top:80px}
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="kicker">طباعة · حفر ليزر · هدايا مخصصة</p>
-        <h1>قطعة بتصميمك.<br><span class="gold">تليق بيك، وبسعر يناسبك.</span></h1>
+        <h1>قطعة بتصميمك.<br><span class="gold">تليق بيك.</span></h1>
         <p class="lead">ابعت الاسم أو الصورة أو الشعار اللي في بالك، وشوف المعاينة قبل التنفيذ — من أول قطعة واحدة، وبأسعار مناسبة لجميع الفئات.</p>
         <div class="hero-cta">
           <a class="btn btn-gold" data-wa="مرحبًا، عايز أطلب قطعة بتصميمي من الزوز" href="https://wa.me/201559110289" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>اطلب على واتساب</a>
