@@ -979,6 +979,15 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
   .occ p{font-size:.94rem;line-height:1.85}
   .gitem .cap{font-size:.88rem}
 }
+/* «باقي المنتجات» بند بعد التيشيرتات: الاستيكرات وباقي الأقسام
+   تحته كعناوين فرعية أصغر منه، بمسافات تقرأ الترتيب على طول */
+#products .sticker-wall{margin-top:38px}
+.sw-head h4{margin:0;font-size:clamp(1.35rem,2.8vw,1.7rem);font-weight:800}
+#products .rest-grid{margin-top:58px}
+@media (max-width:600px){
+  #products .sticker-wall{margin-top:30px}
+  #products .rest-grid{margin-top:44px}
+}
 </style>
 </head>
 <body>
@@ -1079,11 +1088,12 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
       <div class="block-title" data-reveal><span class="b-num">أ</span><h3>المجات</h3><span class="b-rule"></span></div>
       <div class="mug-feature" id="mugFeature"></div>
       <div class="garment-grid" id="garmentGrid"></div>
+      <!-- باقي المنتجات: بند بعد التيشيرتات، وأقسامه تحته -->
+      <div class="block-title" data-reveal><span class="b-num">ج</span><h3>باقي المنتجات</h3><span class="b-rule"></span><p></p></div>
       <div class="sticker-wall" data-reveal>
-        <div class="sw-head"><h3>الاستيكرات</h3><p>حرّكهم بإيدك — وتصميمك يبقى واحد منهم</p></div>
+        <div class="sw-head"><h4>الاستيكرات</h4><p>حرّكهم بإيدك — وتصميمك يبقى واحد منهم</p></div>
         <div class="sw-board" id="stickerBoard" aria-label="استيكرات من شغل الزوز، تقدر تحركها بإيدك"></div>
       </div>
-      <div class="block-title" data-reveal><span class="b-num">ج</span><h3>باقي المنتجات</h3><span class="b-rule"></span><p></p></div>
       <div class="rest-grid" id="productGrid"></div>
       <div class="price-note" data-reveal>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>
