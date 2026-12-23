@@ -257,8 +257,6 @@ dialog.lightbox::backdrop{background:rgba(4,3,2,.82)}
 .cz-text{text-align:center;line-height:1.25;white-space:nowrap;max-width:100%;
   direction:ltr;unicode-bidi:plaintext;user-select:none;-webkit-user-select:none;pointer-events:none;font-weight:900;color:#8a6420}
 .cz-text.rule::after{content:"";display:block;height:2px;background:currentColor;width:62%;margin:.28em auto 0;opacity:.85}
-.cz-cap{position:absolute;inset-inline:0;bottom:0;z-index:4;text-align:center;pointer-events:none;background:rgba(5,4,2,.88);
-  color:var(--ivory);font-size:.82rem;font-weight:800;padding:6px 10px}
 .cz-actions{display:flex;gap:12px;flex-wrap:wrap}
 .cz-actions .btn-wa{flex:1;min-width:220px}
 .fineprint{color:var(--faint);font-size:.88rem;margin:0;text-align:center}
@@ -623,7 +621,7 @@ h2{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.25}
 .process h3{font-size:1.7rem;font-weight:800}
 .info-grid{gap:0 56px;grid-template-columns:repeat(3,1fr)}
 .info{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0 30px}
-.info h3{color:var(--ivory);font-size:1.05rem}
+.info h3{color:var(--ivory);font-size:1.05rem;letter-spacing:normal;line-height:1.7}
 .info h3 svg{color:var(--gold)}
 .faq{gap:0 56px}
 details{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:6px 0}
@@ -1189,7 +1187,6 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
             </div>
             <div class="cz-ghost" id="czGhost" hidden>اكتب اسم أو ارفع تصميمك</div>
           </div>
-          <div class="cz-cap" id="czCap">بإصبع حرّك التصميم · بإصبعين كبّر وصغّر ولفّ</div>
         </div>
 
         <div class="cz-bottom">
@@ -1276,7 +1273,7 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
         <div class="info" data-reveal><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M2.5 10h19"/></svg>الدفع</h3><p><b>أونلاين أو كاش عند الاستلام.</b> الطريقة وميعاد الدفع بيتأكدوا على واتساب قبل التنفيذ.</p></div>
         <div class="info" data-reveal><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>مدة التنفيذ</h3><p><b>خلال يومين</b> من تأكيد الطلب، أو <b>يوم واحد</b> لو هتستلم بنفسك من الورشة.</p></div>
         <div class="info" data-reveal><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>مناطق التوصيل</h3><p><b>القاهرة، الجيزة، القليوبية.</b> تكلفة التوصيل بتختلف حسب المنطقة وبنأكدها قبل تأكيد الطلب.</p></div>
-        <div class="info" data-reveal><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.8 7 9.8 4-2 7-5.2 7-9.8V5.8L12 3Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg>ضمان إعادة التنفيذ</h3><p>لو فيه عيب في الطباعة أو الحفر، <b>بنعيد تنفيذ القطعة مجانًا</b> على حسابنا.</p></div>
+        <div class="info" data-reveal><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.8 7 9.8 4-2 7-5.2 7-9.8V5.8L12 3Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg><span>ضمان إعادة التنفيذ</span></h3><p>لو فيه عيب في الطباعة أو الحفر، <b>بنعيد تنفيذ القطعة مجانًا</b> على حسابنا.</p></div>
         <div class="info" data-reveal><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"/></svg>استلام من الورشة</h3><p>طلبك بيبقى جاهز في <b>يوم واحد</b>. هنبعتلك عنوان الورشة ونأكد معاك ميعاد الاستلام على واتساب.</p></div>
         <div class="info" data-reveal><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.4C7.5 3 12 3.6 12 8Zm0 0s4.5.2 4.5-2.4C16.5 3 12 3.6 12 8Z"/></svg>تغليف وكرت إهداء</h3><p>الهدية بتوصل <b>بتغليف يليق بيها ومعاها كرت إهداء باسم الزوز</b> تكتب فيه كلمتك — قولنا على واتساب وإحنا نجهزه.</p></div>
         <div class="info" data-reveal><h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>اطلب على واتساب</h3><p>كلمنا في أي وقت على <a data-wa="مرحبًا، عايز أستفسر عن طلب من الزوز" href="https://wa.me/201559110289" target="_blank" rel="noopener">01559110289</a> وهنرد عليك بالتفاصيل.</p></div>
@@ -1869,7 +1866,6 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
       czPlate = document.getElementById("czPlate"), czWrap = document.getElementById("czWrap"),
       czDesign = document.getElementById("czDesign"), czPdf = document.getElementById("czPdf"),
       czPdfName = document.getElementById("czPdfName"), czGhost = document.getElementById("czGhost"),
-      czCap = document.getElementById("czCap"),
       czFlip = document.getElementById("czFlip"), czFlipTx = document.getElementById("czFlipTx"),
       printText = document.getElementById("printText"),
       nameInput = document.getElementById("nameInput"),
@@ -2004,7 +2000,6 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
       }
       place(g);
     }
-    czCap.textContent = "بإصبع حرّك التصميم · بإصبعين كبّر وصغّر ولفّ";
     flipRender();
     sendBtn.href = waLink(waMessage());
   }
