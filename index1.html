@@ -22,7 +22,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@600;700;800;900&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Rakkas&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b0a08;--bg2:#100e0a;--panel:#161310;--panel2:#1c1812;
@@ -983,6 +983,26 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
 @media (max-width:600px){
   #products .rest-grid{margin-top:6px}
 }
+
+/* customizer: two clear sections side by side — «اسم أو نص» | «تصميم أو صورة» */
+.cz-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cz-tabs button{min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:transparent;
+  color:var(--muted);font-family:var(--display);font-weight:800;font-size:1.06rem;cursor:pointer;padding:10px 8px}
+.cz-tabs button[aria-selected="true"]{background:linear-gradient(160deg,var(--gold2),var(--gold));
+  color:#1d1503;border-color:transparent}
+.cz-panel{display:flex;flex-direction:column;gap:18px}
+.cz-panel[hidden]{display:none}
+.font-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.font-pills button{min-height:56px;border-radius:12px;border:1.5px solid var(--line);background:transparent;
+  color:var(--muted);font-size:1.18rem;font-weight:700;cursor:pointer;padding:8px 4px;line-height:1.5}
+.font-pills button[aria-pressed="true"]{background:linear-gradient(160deg,var(--gold2),var(--gold));
+  color:#1d1503;border-color:transparent}
+#prodPills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#prodPills button{border-radius:12px;padding-inline:6px;min-height:52px}
+@media (max-width:600px){
+  .cz-tabs button{font-size:1rem;min-height:54px}
+  .font-pills button{font-size:1.05rem;min-height:52px}
+}
 </style>
 </head>
 <body>
@@ -1117,7 +1137,7 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
   <section id="custom">
     <div class="wrap">
       <div class="sec-head" data-reveal><span class="sec-num">03</span><h2>اطلب على مزاجك</h2><span class="sec-rule"></span></div>
-      <p class="sec-sub" data-reveal>اكتب اسمك أو ارفع تصميمك، حرّكه وكبّره ولفّه على المنتج، واقلب القطعة عشان تصمّم الضهر كمان. <b>وشوف المعاينة بعينك قبل ما نبدأ التنفيذ.</b></p>
+      <p class="sec-sub" data-reveal>اختار «اسم أو نص» واكتب اسمك بستايل الخط اللي يعجبك، أو «تصميم أو صورة» وارفع تصميمك — وحطّه في أي مكان على المج أو التيشيرت أو الهودي أو الخشب أو المحفظة، وحرّكه بإصبع وكبّره وصغّره ولفّه بإصبعين. <b>وشوف المعاينة بعينك قبل ما نبدأ التنفيذ.</b></p>
       <div class="preview-steps" data-reveal>
         <div><b>1</b><h3>اكتب أو ارفع</h3><p>اسم، صورة، شعار، أو ملف تصميم جاهز زي ما هو.</p></div>
         <div><b>2</b><h3>شوفها على المنتج</h3><p>التصميم بيظهر على القطعة فورًا — حرّكه وكبّره ولفّه بإيدك.</p></div>
@@ -1125,46 +1145,67 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
       </div>
       <div class="custom">
         <div class="cz-top">
+          <div class="cz-tabs" role="tablist" aria-label="نوع التصميم">
+            <button type="button" role="tab" id="tabText" data-mode="text" aria-selected="true" aria-controls="panelText">اسم أو نص</button>
+            <button type="button" role="tab" id="tabDesign" data-mode="design" aria-selected="false" aria-controls="panelDesign">تصميم أو صورة</button>
+          </div>
+
+          <div class="cz-panel" id="panelText" role="tabpanel" aria-labelledby="tabText">
+            <div class="field">
+              <label for="nameInput">النص المطلوب</label>
+              <input type="text" id="nameInput" maxlength="40" placeholder="اكتب الاسم هنا" value="اسمك هنا" autocomplete="off">
+            </div>
+            <div class="field">
+              <label id="fontLabel">ستايل الخط</label>
+              <div class="font-pills" id="fontPills" role="group" aria-labelledby="fontLabel">
+                <button type="button" data-font="kufi" aria-pressed="false" style="font-family:'Reem Kufi',sans-serif">كوفي</button>
+                <button type="button" data-font="naskh" aria-pressed="false" style="font-family:'Amiri',serif">نسخ</button>
+                <button type="button" data-font="ruqaa" aria-pressed="false" style="font-family:'Aref Ruqaa',serif">رقعة</button>
+                <button type="button" data-font="decor" aria-pressed="false" style="font-family:'Rakkas',serif">زخرفي</button>
+                <button type="button" data-font="geo" aria-pressed="true" style="font-family:'Cairo',sans-serif;font-weight:900">هندسي</button>
+              </div>
+            </div>
+            <div class="field">
+              <label id="colorLabel">لون النص</label>
+              <button type="button" class="inkbtn" id="inkBtn" aria-expanded="false" aria-controls="palette" aria-labelledby="colorLabel inkName">
+                <span class="ink-sw" id="inkSw"></span>
+                <span class="ink-tx">اختار اللون<small id="inkName">ذهبي</small></span>
+                <i class="chev" aria-hidden="true">▾</i>
+              </button>
+              <div class="palette" id="palette" hidden>
+                <div class="palette-top"><b>كل الألوان — دوس على اللون اللي يعجبك</b><button type="button" class="palette-x" id="paletteX" aria-label="اقفل لوحة الألوان">×</button></div>
+                <div class="palette-grid" id="paletteGrid" role="group" aria-label="لوحة ألوان النص"></div>
+                <label class="palette-custom" for="customColor">
+                  <input type="color" id="customColor" value="#8a6420">
+                  أو اختار أي لون تاني بنفسك
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="cz-panel" id="panelDesign" role="tabpanel" aria-labelledby="tabDesign" hidden>
+            <div class="field">
+              <label id="uploadLabel">تصميمك أو صورتك</label>
+              <button type="button" class="upload-btn" id="uploadBtn" aria-labelledby="uploadLabel uploadHint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                <span class="up-tx">ارفع تصميم أو صورة<span id="uploadHint"><small>الصيغ المقبولة: PNG · JPG · JPEG · WEBP · SVG · PDF — وتظهر على المنتج فورًا، وحرّكها وكبّرها بإصبعين</small></span></span>
+              </button>
+              <input type="file" id="designFile" accept=".png,.jpg,.jpeg,.webp,.svg,.pdf,image/png,image/jpeg,image/webp,image/svg+xml,application/pdf" hidden>
+              <p class="upload-err" id="uploadErr" role="alert" hidden></p>
+            </div>
+            <div class="layer-bar" id="layerBar" hidden>
+              <button type="button" id="layerDelete">حذف التصميم المرفوع</button>
+            </div>
+          </div>
+
           <div class="field">
             <label id="prodLabel">المنتج</label>
             <div class="pills" id="prodPills" role="group" aria-labelledby="prodLabel">
               <button type="button" data-prod="mug" aria-pressed="true">مج</button>
               <button type="button" data-prod="tee" aria-pressed="false">تيشيرت</button>
               <button type="button" data-prod="hoodie" aria-pressed="false">هودي</button>
-              <button type="button" data-prod="sticker" aria-pressed="false">استيكر</button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="nameInput">النص المطلوب</label>
-            <input type="text" id="nameInput" maxlength="40" placeholder="اكتب اسم أو جملة…" value="اسمك هنا" autocomplete="off">
-            <p class="hint">عندك تصميم أو خط معين في بالك؟ ارفعه جاهز من تحت زي ما هو.</p>
-          </div>
-          <div class="field">
-            <label id="uploadLabel">صورة أو ملف تصميم</label>
-            <button type="button" class="upload-btn" id="uploadBtn" aria-labelledby="uploadLabel uploadHint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-              <span class="up-tx">ارفع تصميمك<span id="uploadHint"><small>الصيغ المقبولة: PNG · JPG · JPEG · WEBP · SVG · PDF — وتظهر على المنتج فورًا</small></span></span>
-            </button>
-            <input type="file" id="designFile" accept=".png,.jpg,.jpeg,.webp,.svg,.pdf,image/png,image/jpeg,image/webp,image/svg+xml,application/pdf" hidden>
-            <p class="upload-err" id="uploadErr" role="alert" hidden></p>
-          </div>
-          <div class="layer-bar" id="layerBar" hidden>
-            <button type="button" id="layerDelete">حذف التصميم المرفوع</button>
-          </div>
-          <div class="field">
-            <label id="colorLabel">لون النص</label>
-            <button type="button" class="inkbtn" id="inkBtn" aria-expanded="false" aria-controls="palette" aria-labelledby="colorLabel inkName">
-              <span class="ink-sw" id="inkSw"></span>
-              <span class="ink-tx">اختار اللون<small id="inkName">ذهبي</small></span>
-              <i class="chev" aria-hidden="true">▾</i>
-            </button>
-            <div class="palette" id="palette" hidden>
-              <div class="palette-top"><b>كل الألوان — دوس على اللون اللي يعجبك</b><button type="button" class="palette-x" id="paletteX" aria-label="اقفل لوحة الألوان">×</button></div>
-              <div class="palette-grid" id="paletteGrid" role="group" aria-label="لوحة ألوان النص"></div>
-              <label class="palette-custom" for="customColor">
-                <input type="color" id="customColor" value="#8a6420">
-                أو اختار أي لون تاني بنفسك
-              </label>
+              <button type="button" data-prod="box" aria-pressed="false">خشب</button>
+              <button type="button" data-prod="wallet" aria-pressed="false">محفظة</button>
             </div>
           </div>
           <div class="qty-row">
@@ -1807,12 +1848,12 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
 })();
 </script>
 <script>
-/* ---------- customizer: free placement on the product ----------
-   Four products only (mug / tee / hoodie / sticker). The customer
-   writes a name or uploads their own design, drags it anywhere on
-   the product, pinches with two fingers to resize/rotate, and
-   flips the product over to design the back too. No placement
-   presets and no font picker: their design is uploaded as-is. */
+/* ---------- customizer: two sections, free placement ----------
+   «اسم أو نص» (name/text in a chosen calligraphy style) or
+   «تصميم أو صورة» (the customer's own uploaded design), placed
+   anywhere on mug / tee / hoodie / wood / wallet: one finger drags
+   it, two fingers pinch to resize and twist to rotate. Garments
+   and the mug flip over to design the back too. */
 (function(){
   "use strict";
   var WA = "https://wa.me/201559110289";
@@ -1830,6 +1871,10 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
              alt:"هودي قطن أبيض جاهز للطباعة بتصميمك", quad:[[26,30],[74,30],[74,84],[26,84]],
              back:{img:"p-ghood_white_5.webp", ratio:1, quad:[[28,22],[72,22],[72,82],[28,82]],
                    alt:"ضهر هودي قطن أبيض جاهز للطباعة بتصميمك"}},
+    box:    {name:"خشب", img:"p-prev-box.webp", ratio:1.4, ink:"#5a3a1a", inkName:"بني محفور", blend:"multiply",
+             alt:"صندوق خشب فاتح جاهز لحفر اسمك أو تصميمك على غطاه", quad:[[32,19],[81,27],[66,57],[14,43]]},
+    wallet: {name:"محفظة", img:"p-prev-wallet.webp", ratio:0.7, ink:"#e6c87a", inkName:"ذهبي فاتح", blend:"normal",
+             alt:"محفظة جلد سوداء جاهزة لحفر اسمك أو تصميمك", quad:[[15,39],[85,39],[84,91],[16,91]]},
     sticker:{name:"استيكر", img:"p-stick_04.webp", ratio:1, ink:"#2a2113", inkName:"بني غامق", blend:"multiply",
              alt:"استيكرات ملونة بتصميمات مختلفة", quad:[[14,16],[86,16],[86,86],[14,86]]}
   };
@@ -1844,18 +1889,27 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     ["#6b3f1d","شوكولاتة"],["#8c1c13","طوبي"],["#b8b0a0","رملي"],["#003049","أزرق غامق"]
   ];
 
+  var CZ_FONTS = {
+    kufi:  {name:"كوفي",  family:"'Reem Kufi',sans-serif",  weight:700, lh:1.45},
+    naskh: {name:"نسخ",   family:"'Amiri',serif",           weight:700, lh:1.6},
+    ruqaa: {name:"رقعة",  family:"'Aref Ruqaa',serif",      weight:700, lh:1.65},
+    decor: {name:"زخرفي", family:"'Rakkas',serif",          weight:400, lh:1.55},
+    geo:   {name:"هندسي", family:"'Cairo',sans-serif",      weight:900, lh:1.3}
+  };
   function newLayer(text){
     var P = CZ_PRODUCTS[cz.product];
-    return {text:text || "", ink:P.ink, inkName:P.inkName, inkPicked:false,
-            file:null, size:16, rot:0, ox:0, oy:0};
+    return {text:text || "", font:"geo", ink:P.ink, inkName:P.inkName, inkPicked:false,
+            file:null, size:16, dsize:44, rot:0, ox:0, oy:0};
   }
-  var cz = {product:"mug", slot:"front", qty:1};
+  var cz = {product:"mug", slot:"front", qty:1, mode:"text"};
   var layers = {front:null, back:null};
-  layers.front = {text:"اسمك هنا", ink:"#8a6420", inkName:"ذهبي", inkPicked:false,
-                  file:null, size:16, rot:0, ox:0, oy:0};
+  layers.front = {text:"اسمك هنا", font:"geo", ink:"#8a6420", inkName:"ذهبي", inkPicked:false,
+                  file:null, size:16, dsize:44, rot:0, ox:0, oy:0};
+  function getSize(l){ return cz.mode === "design" ? (l.dsize || 44) : l.size; }
+  function setSize(l,v){ if (cz.mode === "design") l.dsize = v; else l.size = v; }
   function L(){ return layers[cz.slot]; }
   function ensureLayer(){ if (!layers[cz.slot]) layers[cz.slot] = newLayer(""); return layers[cz.slot]; }
-  function layerFilled(l){ return !!(l && (l.file || (l.text && l.text.trim()))); }
+  function layerFilled(l){ return !!(l && (cz.mode === "design" ? l.file : (l.text && l.text.trim()))); }
   function view(){
     var P = CZ_PRODUCTS[cz.product];
     if (cz.slot === "back" && P.back) return P.back;
@@ -1941,6 +1995,14 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
   }
   function syncControls(){
     var l = L(), P = CZ_PRODUCTS[cz.product];
+    document.querySelectorAll(".cz-tabs button").forEach(function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-mode") === cz.mode ? "true" : "false");
+    });
+    document.getElementById("panelText").hidden = cz.mode !== "text";
+    document.getElementById("panelDesign").hidden = cz.mode !== "design";
+    document.querySelectorAll("#fontPills button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-font") === ((l && l.font) || "geo") ? "true" : "false");
+    });
     nameInput.value = l ? l.text : "";
     var ink = l ? l.ink : P.ink, inkName = l ? l.inkName : P.inkName;
     inkSw.style.background = ink;
@@ -1953,16 +2015,24 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
   function waMessage(){
     var P = CZ_PRODUCTS[cz.product];
     var lines = ["مرحبًا، عايز أطلب " + P.name + " بتصميمي من الزوز."];
-    var texts = [], files = [];
+    var texts = [], files = [], fonts = [], inks = [];
     ["front","back"].forEach(function(side){
       var l = layers[side];
       if (!l) return;
-      if (l.text && l.text.trim() && texts.indexOf(l.text.trim()) < 0) texts.push(l.text.trim());
-      if (l.file && files.indexOf(l.file.name) < 0) files.push(l.file.name);
+      if (cz.mode === "text" && l.text && l.text.trim() && texts.indexOf(l.text.trim()) < 0){
+        texts.push(l.text.trim());
+        var fn = (CZ_FONTS[l.font] || CZ_FONTS.geo).name;
+        if (fonts.indexOf(fn) < 0) fonts.push(fn);
+        if (l.inkName && inks.indexOf(l.inkName) < 0) inks.push(l.inkName);
+      }
+      if (cz.mode === "design" && l.file && files.indexOf(l.file.name) < 0) files.push(l.file.name);
     });
-    if (texts.length) lines.push("النص المطلوب: «" + texts.join("» و«") + "»");
+    if (texts.length){
+      lines.push("النص المطلوب: «" + texts.join("» و«") + "»");
+      lines.push("ستايل الخط: " + fonts.join("، ") + (inks.length ? " — اللون: " + inks.join("، ") : ""));
+    }
     if (files.length) lines.push("عندي تصميم جاهز (" + files.join("، ") + ") وهبعت الملف الأصلي في الشات هنا.");
-    else lines.push("هبعت التصميم أو الفكرة في الشات هنا.");
+    if (!texts.length && !files.length) lines.push("هبعت التصميم أو الفكرة في الشات هنا.");
     lines.push("الكمية: " + cz.qty + (cz.qty >= 6 ? " (مع خصم الكمية)" : ""));
     lines.push("هرافق لقطة شاشة للمعاينة، وعايز أعرف السعر النهائي ومدة التنفيذ.");
     return lines.join("\n");
@@ -1973,26 +2043,30 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     var g = geometry(); if (!g) return;
     czGeo = g;
     var filled = layerFilled(l);
+    czGhost.textContent = cz.mode === "design" ? "ارفع تصميمك أو صورتك" : "اكتب اسم أو نص";
     czGhost.hidden = filled;
     czWrap.style.display = filled ? "flex" : "none";
     if (filled){
-      var hasFile = !!l.file, hasText = !!(l.text && l.text.trim());
+      var hasFile = cz.mode === "design" && !!l.file,
+          hasText = cz.mode === "text" && !!(l.text && l.text.trim());
       czDesign.hidden = !(hasFile && l.file.kind === "image");
       if (!czDesign.hidden && czDesign.getAttribute("src") !== l.file.url) czDesign.src = l.file.url;
       czPdf.hidden = !(hasFile && l.file.kind === "pdf");
       if (!czPdf.hidden) czPdfName.textContent = l.file.name;
       printText.style.display = hasText ? "block" : "none";
       if (hasText){
+        var F = CZ_FONTS[l.font] || CZ_FONTS.geo;
         printText.textContent = l.text.trim();
-        printText.style.fontFamily = "'Cairo',sans-serif";
-        printText.style.fontWeight = 900;
+        printText.style.fontFamily = F.family;
+        printText.style.fontWeight = F.weight;
+        printText.style.lineHeight = F.lh;
         printText.style.color = l.ink;
-        printText.style.mixBlendMode = hasFile ? "normal" : P.blend;
+        printText.style.mixBlendMode = P.blend;
         printText.className = "cz-text";
       }
-      czWrap.style.width = hasFile ? Math.max(24, l.size/100 * g.w) + "px" : "auto";
+      czWrap.style.width = hasFile ? Math.max(24, getSize(l)/100 * g.w) + "px" : "auto";
       if (hasText){
-        var fs = Math.max(8, (hasFile ? l.size * .42 : l.size)/100 * g.w), guard = 0;
+        var fs = Math.max(8, getSize(l)/100 * g.w), guard = 0;
         printText.style.fontSize = fs + "px";
         while (printText.offsetWidth > g.w - 30 && fs > 7 && guard++ < 90){
           fs -= 1; printText.style.fontSize = fs + "px";
@@ -2041,6 +2115,10 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
       b.setAttribute("aria-pressed", b.getAttribute("data-prod") === key ? "true" : "false");
     });
     if (!CZ_PRODUCTS[cz.product].back) cz.slot = "front";
+    ["front","back"].forEach(function(side){
+      var l = layers[side];
+      if (l && !l.inkPicked){ l.ink = CZ_PRODUCTS[key].ink; l.inkName = CZ_PRODUCTS[key].inkName; }
+    });
     uploadErr.hidden = true;
     syncControls();
     render();
@@ -2049,14 +2127,32 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     btn.addEventListener("click", function(){ setCzProduct(btn.getAttribute("data-prod")); });
   });
 
+  /* the two sections: «اسم أو نص» | «تصميم أو صورة» */
+  function setMode(m){
+    if (m !== "text" && m !== "design") return;
+    cz.mode = m;
+    uploadErr.hidden = true;
+    syncControls();
+    render();
+  }
+  document.querySelectorAll(".cz-tabs button").forEach(function(btn){
+    btn.addEventListener("click", function(){ setMode(btn.getAttribute("data-mode")); });
+  });
+  document.querySelectorAll("#fontPills button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      ensureLayer().font = btn.getAttribute("data-font");
+      syncControls(); render();
+    });
+  });
+
   /* product pages drive the customizer through this small API */
-  window.__alzozCustomize = { select: setCzProduct };
+  window.__alzozCustomize = { select: setCzProduct, mode: setMode };
   nameInput.addEventListener("input", function(){
     ensureLayer().text = nameInput.value;
     render();
   });
   document.getElementById("czReset").addEventListener("click", function(){
-    var l = ensureLayer(); l.ox = 0; l.oy = 0; l.rot = 0; l.size = l.file ? 44 : 16;
+    var l = ensureLayer(); l.ox = 0; l.oy = 0; l.rot = 0; setSize(l, cz.mode === "design" ? 44 : 16);
     syncControls(); render();
   });
   var qtyOut = document.getElementById("qtyOut"), qtyNote = document.getElementById("qtyNote");
@@ -2074,7 +2170,7 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
   layerDelete.addEventListener("click", function(){
     var l = L();
     if (l && l.file && l.file.url) URL.revokeObjectURL(l.file.url);
-    layers[cz.slot] = null;
+    if (l) l.file = null;
     syncControls(); render();
   });
   designFile.addEventListener("change", function(){
@@ -2098,8 +2194,8 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     if (l.file && l.file.url) URL.revokeObjectURL(l.file.url);
     l.file = {kind:isPdf ? "pdf" : "image", name:file.name,
               url:isPdf ? "" : URL.createObjectURL(file)};
-    if (l.text.trim() === "اسمك هنا") l.text = "";
-    l.size = 44; l.rot = 0; l.ox = 0; l.oy = 0;
+    cz.mode = "design";
+    l.dsize = 44; l.rot = 0; l.ox = 0; l.oy = 0;
     syncControls(); render();
   });
   czDesign.addEventListener("load", render);
@@ -2137,7 +2233,7 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
       var mid = platePoint({clientX:(pts[0].clientX + pts[1].clientX)/2,
                             clientY:(pts[0].clientY + pts[1].clientY)/2});
       gesture = {mode:"pinch", dist:Math.max(10, Math.hypot(dx,dy)),
-                 angle:Math.atan2(dy,dx)*180/Math.PI, size:l.size, rot:l.rot,
+                 angle:Math.atan2(dy,dx)*180/Math.PI, size:getSize(l), rot:l.rot,
                  ox:l.ox, oy:l.oy, midX:mid ? mid.x : 0, midY:mid ? mid.y : 0};
     } else gesture = null;
   }
@@ -2171,7 +2267,7 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
       var dAng = Math.atan2(dy,dx)*180/Math.PI - gesture.angle;
       while (dAng > 180) dAng -= 360;
       while (dAng < -180) dAng += 360;
-      l.size = clampSize(gesture.size * dist / gesture.dist);
+      setSize(l, clampSize(gesture.size * dist / gesture.dist));
       l.rot = gesture.rot + dAng;
       while (l.rot > 180) l.rot -= 360;
       while (l.rot < -180) l.rot += 360;
@@ -2194,7 +2290,7 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
   czWrap.addEventListener("wheel", function(e){
     var l = L(); if (!l || !layerFilled(l)) return;
     e.preventDefault();
-    l.size = clampSize(l.size * (e.deltaY < 0 ? 1.08 : 0.925));
+    setSize(l, clampSize(getSize(l) * (e.deltaY < 0 ? 1.08 : 0.925)));
     render();
   }, {passive:false});
   czWrap.addEventListener("keydown", function(e){
@@ -2204,8 +2300,8 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     else if (e.key === "ArrowRight") l.ox += step;
     else if (e.key === "ArrowUp") l.oy -= step;
     else if (e.key === "ArrowDown") l.oy += step;
-    else if (e.key === "+" || e.key === "=") l.size = clampSize(l.size * 1.1);
-    else if (e.key === "-" || e.key === "_") l.size = clampSize(l.size / 1.1);
+    else if (e.key === "+" || e.key === "=") setSize(l, clampSize(getSize(l) * 1.1));
+    else if (e.key === "-" || e.key === "_") setSize(l, clampSize(getSize(l) / 1.1));
     else if (e.key === "[") l.rot -= 5;
     else if (e.key === "]") l.rot += 5;
     else used = false;
@@ -2530,7 +2626,7 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     document.getElementById("pdDesc").textContent = d.desc;
     document.getElementById("pdBarName").textContent = d.name;
     document.getElementById("pdFeatures").innerHTML = d.features.map(function(f){ return "<li>" + f + "</li>"; }).join("");
-    var canDesign = ["mug","tee","hoodie","sticker"].indexOf(d.cz) >= 0;
+    var canDesign = ["mug","tee","hoodie","box","wallet"].indexOf(d.cz) >= 0;
     document.getElementById("pdDesignBtn").style.display = canDesign ? "" : "none";
     document.getElementById("pdBarDesign").style.display = canDesign ? "" : "none";
     isOpen = true;
@@ -2738,7 +2834,7 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     actions.before(row);
     row.addEventListener("click", function(e){
       var b = e.target.closest("button"); if (!b) return;
-      if (window.__alzozCustomize) window.__alzozCustomize.select(isHoodie ? "hoodie" : "tee");
+      if (window.__alzozCustomize){ window.__alzozCustomize.select(isHoodie ? "hoodie" : "tee"); window.__alzozCustomize.mode("design"); }
       document.getElementById("custom").scrollIntoView({behavior:"smooth"});
       setTimeout(function(){ document.getElementById("uploadBtn").focus(); }, 650);
     });
