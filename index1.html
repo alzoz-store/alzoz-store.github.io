@@ -806,11 +806,11 @@ footer{background:none;margin-top:80px}
   font-size:.9rem;font-weight:800;line-height:1.5;padding:5px 16px;border-radius:999px}
 @media (prefers-reduced-motion:reduce){.hs-frame>img{transition:opacity .3s ease;transform:none}}
 .garment-grid .ph{aspect-ratio:1/1}
-.garment-grid .media img{object-fit:cover;transition:opacity 1.1s ease-in-out}
+.garment-grid .media img{object-fit:cover;transition:opacity .6s ease-in-out}
 .mug-feature .card{grid-template-columns:1fr 1fr}
 .mug-feature .ph{aspect-ratio:1/1;min-height:0}
-.mug-feature .media img{object-fit:cover;transition:opacity 1.1s ease-in-out}
-.media img{transition:opacity 1.1s ease-in-out}
+.mug-feature .media img{object-fit:cover;transition:opacity .6s ease-in-out}
+.media img{transition:opacity .6s ease-in-out}
 .pd-media{aspect-ratio:1/1}
 .pd-media.garment-view>img{object-fit:cover}
 .pd-media>img{object-fit:cover}
@@ -1652,12 +1652,13 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
       if (frames.length > 1) preload([frames[(idx + 1) % frames.length]]);
     }
     layers[0].setAttribute("data-f", frames[0]);
-    /* Photos advance on their own: a mug holds about 3 seconds, then the
-       next one fades in. Touching or swiping pauses the show only while
-       the finger is there; once it lifts, the current photo gets its
-       full turn and the show carries on. Off screen (or with a
-       product page open) nothing moves. */
-    var autoMs = isSpin ? 520 : 6100; /* ~5s fully on screen + the calm fade */
+    /* Photos advance on their own: each one holds about 3 seconds fully
+       on screen, then the next fades in over .6s — lively, not rushed
+       (store owner's notes, 2026-12-23). Touching or swiping pauses the
+       show only while the finger is there; once it lifts, the current
+       photo gets its full turn and the show carries on. Off screen (or
+       with a product page open) nothing moves. */
+    var autoMs = isSpin ? 520 : 3600; /* ~3s fully on screen + the .6s fade */
     function start(){
       if (held || !visible || reduceMotion.matches || timer || frames.length < 2) return;
       timer = setTimeout(function(){
