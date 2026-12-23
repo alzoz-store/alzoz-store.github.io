@@ -749,6 +749,7 @@ footer{background:none;margin-top:80px}
 .cz-wrap::after{content:"";position:absolute;inset:-18px}
 .cz-wrap:active{cursor:grabbing;border-color:rgba(230,200,122,.95)}
 .cz-stage.is-gesturing{touch-action:none;cursor:grabbing}
+.cz-stage.is-gesturing .cz-wrap{border-style:solid;border-color:rgba(230,200,122,.95);background:rgba(246,240,226,.16)}
 
 /* hero: the approved collection photos themselves — no 3D viewer,
    no drag-to-spin. Whole piece front and back, never cropped, a calm
@@ -1962,11 +1963,12 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     var r=1/det;
     return [A*r,(c*h-b*i)*r,(b*f-c*e)*r,B*r,(a*i-c*g)*r,(c*d-a*f)*r,C*r,(b*g-a*h)*r,(a*e-b*d)*r];
   }
+  var stableVH = window.innerHeight, stableVW = window.innerWidth;
   function layoutStage(){
     var V = view();
     var hostW = stage.parentNode ? stage.parentNode.clientWidth : 0;
     if (!hostW) hostW = Math.min(window.innerWidth - 32, 780);
-    var maxH = Math.max(320, Math.min(window.innerHeight * 0.72, 640));
+    var maxH = Math.max(320, Math.min(stableVH * 0.72, 640));
     var w = Math.min(hostW, 520, maxH * V.ratio);
     stage.style.width = Math.round(w) + "px";
     stage.style.height = Math.round(w / V.ratio) + "px";
@@ -1991,15 +1993,10 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
   }
   function place(g){
     var l = L(); if (!g || !l) return;
-    /* keep the whole piece — turned at whatever angle — inside the
-       product's print area: clamp the centre by the rotated
-       bounding box of the design, not by the centre alone, so no
-       corner can slide off the product while dragging or twisting */
-    var w = czWrap.offsetWidth || 0, h = czWrap.offsetHeight || 0;
-    var rad = Math.abs(l.rot) * Math.PI / 180;
-    var hx = (w * Math.cos(rad) + h * Math.sin(rad)) / 2;
-    var hy = (w * Math.sin(rad) + h * Math.cos(rad)) / 2;
-    var mx = Math.max(0, g.w/2 - hx - 2), my = Math.max(0, g.h/2 - hy - 2);
+    /* the centre can travel right to the edges of the print area,
+       so the piece can sit anywhere on the product and every drag
+       is clearly visible under the finger */
+    var mx = Math.max(0, g.w/2 - 6), my = Math.max(0, g.h/2 - 6);
     l.ox = Math.max(-mx, Math.min(mx, l.ox));
     l.oy = Math.max(-my, Math.min(my, l.oy));
     czWrap.style.transform = "translate(calc(-50% + " + l.ox.toFixed(1) + "px), calc(-50% + " + l.oy.toFixed(1) + "px)) rotate(" + l.rot.toFixed(1) + "deg)";
@@ -2014,16 +2011,16 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     if (cz.mode === "text" && l.text && l.text.trim()){
       var fs = Math.max(8, getSize(l)/100 * g.w);
       printText.style.fontSize = fs + "px";
-      var tw = printText.offsetWidth, maxW = Math.max(40, g.w - 30);
+      var tw = printText.offsetWidth, maxW = Math.max(60, g.w * 1.5);
       if (tw > maxW){
         fs = Math.max(7, fs * maxW / tw);
         printText.style.fontSize = fs + "px";
       }
     }
-    /* a tall design (or any design turned at an angle) is scaled
-       down until its whole rotated box fits the print area, so no
-       corner ever leaves the product; the stored size follows the
-       cap so pinching back down answers at once, no dead zone */
+    /* only a truly oversized piece is scaled back (to 150% of the
+       print area), so pinching out always visibly grows it; the
+       stored size follows the cap so pinching back down answers
+       at once, no dead zone */
     var scale = 1;
     for (var i = 0; i < 2; i++){
       var w = czWrap.offsetWidth, h = czWrap.offsetHeight;
@@ -2031,7 +2028,7 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
       var rad = Math.abs(l.rot) * Math.PI / 180;
       var hx = (w * Math.cos(rad) + h * Math.sin(rad)) / 2;
       var hy = (w * Math.sin(rad) + h * Math.cos(rad)) / 2;
-      var s = Math.min(1, (g.w - 4) / (2 * hx), (g.h - 4) / (2 * hy));
+      var s = Math.min(1, (g.w * 1.5) / (2 * hx), (g.h * 1.3) / (2 * hy));
       if (s >= 0.999) break;
       scale *= s;
       if (hasFile) czWrap.style.width = Math.max(24, w * s) + "px";
@@ -2255,7 +2252,7 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
      touch-action:none while a design is on it, so the gesture can
      never scroll or zoom the page instead; move/up are also heard
      on window so a finger sliding off the product keeps working. */
-  var pointers = new Map(), gesture = null, rafId = 0, lastMoveEvent = null;
+  var pointers = new Map(), gesture = null;
   czWrap.setAttribute("tabindex", "0");
   czWrap.setAttribute("role", "application");
   czWrap.setAttribute("aria-label", "التصميم على المنتج: بإصبع حرّكه، وبإصبعين كبّره وصغّره ولفّه. بالكيبورد: الأسهم للحركة، زائد وناقص للحجم، والقوسين للدوران");
@@ -2270,15 +2267,14 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     if (!den) return null;
     return {x:(inv[0]*px + inv[1]*py + inv[2])/den, y:(inv[3]*px + inv[4]*py + inv[5])/den, g:g};
   }
-  /* sensible limits per kind: a name never needs to be 92% of the
-     print area (it only creates a dead zone when pinching back),
-     a design can grow to nearly the whole area */
+  /* wide limits per kind, so pinch-out keeps answering for a long
+     spread of the fingers instead of hitting a ceiling at once */
   function clampSize(v){
-    return cz.mode === "design" ? Math.max(12, Math.min(92, v))
-                                : Math.max(7, Math.min(34, v));
+    return cz.mode === "design" ? Math.max(10, Math.min(130, v))
+                                : Math.max(6, Math.min(64, v));
   }
   function snapshot(){
-    var pts = [].slice.call(pointers.values()), l = L();
+    var pts = Array.from(pointers.values()), l = L();
     if (!l || !layerFilled(l)){ gesture = null; return; }
     var rect = stage.getBoundingClientRect();
     if (pts.length === 1){
@@ -2298,14 +2294,12 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
                  midX:mid ? mid.x : 0, midY:mid ? mid.y : 0};
     } else gesture = null;
   }
-  /* one lightweight update per animation frame, however many move
-     events the browser fires: size + transform only, no re-layout
-     of the whole customizer while the fingers are moving */
+  /* every move applies immediately (size + transform only), so the
+     design is glued to the fingers with nothing queued between */
   function applyGesture(){
-    rafId = 0;
     if (!gesture) return;
     var l = L(); if (!l) return;
-    var pts = [].slice.call(pointers.values());
+    var pts = Array.from(pointers.values());
     if (gesture.mode === "drag" && pts.length === 1){
       var p = platePoint(pts[0]); if (!p) return;
       l.ox = (p.x - p.g.w/2) + gesture.grabDX;
@@ -2335,52 +2329,89 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
       place(g);
     }
   }
-  function scheduleGesture(){
-    if (!rafId) rafId = requestAnimationFrame(applyGesture);
-  }
-  stage.addEventListener("pointerdown", function(e){
-    if (e.pointerType === "mouse" && e.button !== 0) return;
+  /* Fingers are heard through Touch Events — the path every mobile
+     browser delivers reliably — and mouse/pen through Pointer
+     Events; touch pointer events are ignored so a finger is never
+     counted twice. While a design is on the product the stage is
+     touch-action:none and touchstart/move are cancelled, so the
+     gesture can never scroll or zoom the page instead. */
+  function gestureStart(key, x, y){
     var l = L();
-    if (!l || !layerFilled(l)) return;
-    if (pointers.size >= 2) return;
-    if (rafId){ cancelAnimationFrame(rafId); applyGesture(); }
-    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (!l || !layerFilled(l)) return false;
+    if (pointers.size >= 2 && !pointers.has(key)) return true;
+    pointers.set(key, {x:x, y:y});
     stage.classList.add("is-gesturing");
-    try { stage.setPointerCapture(e.pointerId); } catch(err){}
     snapshot();
-    e.preventDefault();
-  }, {passive:false});
-  function onGestureMove(e){
-    /* the same event bubbles stage -> window; handle it once */
-    if (e === lastMoveEvent) return;
-    lastMoveEvent = e;
-    if (!pointers.has(e.pointerId) || !gesture) return;
-    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
-    scheduleGesture();
-    e.preventDefault();
+    return true;
   }
-  stage.addEventListener("pointermove", onGestureMove, {passive:false});
-  window.addEventListener("pointermove", onGestureMove, {passive:false});
-  function onGestureEnd(e){
-    if (!pointers.has(e.pointerId)) return;
+  function gestureMove(key, x, y){
+    if (!pointers.has(key) || !gesture) return;
+    pointers.set(key, {x:x, y:y});
+    applyGesture();
+  }
+  function gestureEnd(key, x, y){
+    if (!pointers.has(key)) return;
     /* land the final position before re-baselining for the
        remaining finger, so lifting one finger never jumps */
-    if (rafId){ cancelAnimationFrame(rafId); applyGesture(); }
-    pointers.delete(e.pointerId);
+    if (typeof x === "number") pointers.set(key, {x:x, y:y});
+    applyGesture();
+    pointers.delete(key);
     if (!pointers.size) stage.classList.remove("is-gesturing");
     snapshot();
     var g = czGeo || geometry();
     if (g) place(g);
   }
-  ["pointerup","pointercancel"].forEach(function(ev){
-    stage.addEventListener(ev, onGestureEnd);
-    window.addEventListener(ev, onGestureEnd);
-  });
-  /* belt and braces for older mobile browsers: while fingers are on
-     the product, the page itself must not scroll or zoom under them */
-  stage.addEventListener("touchmove", function(e){
-    if (pointers.size) e.preventDefault();
+  stage.addEventListener("touchstart", function(e){
+    var used = false;
+    for (var i = 0; i < e.changedTouches.length; i++){
+      var t = e.changedTouches[i];
+      if (gestureStart("t" + t.identifier, t.clientX, t.clientY)) used = true;
+    }
+    if (used) e.preventDefault();
   }, {passive:false});
+  function onTouchMove(e){
+    if (!pointers.size) return;
+    for (var i = 0; i < e.changedTouches.length; i++){
+      var t = e.changedTouches[i];
+      gestureMove("t" + t.identifier, t.clientX, t.clientY);
+    }
+    e.preventDefault();
+  }
+  stage.addEventListener("touchmove", onTouchMove, {passive:false});
+  window.addEventListener("touchmove", onTouchMove, {passive:false});
+  ["touchend","touchcancel"].forEach(function(ev){
+    function onTouchEnd(e){
+      for (var i = 0; i < e.changedTouches.length; i++){
+        var t = e.changedTouches[i];
+        gestureEnd("t" + t.identifier, t.clientX, t.clientY);
+      }
+    }
+    stage.addEventListener(ev, onTouchEnd, {passive:false});
+    window.addEventListener(ev, onTouchEnd, {passive:true});
+  });
+  stage.addEventListener("pointerdown", function(e){
+    if (e.pointerType === "touch") return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (gestureStart("p" + e.pointerId, e.clientX, e.clientY)){
+      try { stage.setPointerCapture(e.pointerId); } catch(err){}
+      e.preventDefault();
+    }
+  }, {passive:false});
+  function onPointerMove(e){
+    if (e.pointerType === "touch") return;
+    if (!pointers.has("p" + e.pointerId)) return;
+    gestureMove("p" + e.pointerId, e.clientX, e.clientY);
+    e.preventDefault();
+  }
+  stage.addEventListener("pointermove", onPointerMove, {passive:false});
+  window.addEventListener("pointermove", onPointerMove, {passive:false});
+  ["pointerup","pointercancel"].forEach(function(ev){
+    function onPointerEnd(e){
+      if (e.pointerType !== "touch") gestureEnd("p" + e.pointerId, e.clientX, e.clientY);
+    }
+    stage.addEventListener(ev, onPointerEnd);
+    window.addEventListener(ev, onPointerEnd);
+  });
   stage.addEventListener("gesturestart", function(e){ e.preventDefault(); });
   stage.addEventListener("contextmenu", function(e){ e.preventDefault(); });
   /* mouse wheel over the design resizes it (desktop has no second finger) */
@@ -2405,7 +2436,13 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     if (used){ e.preventDefault(); render(); }
   });
   var czResizeT = 0;
-  window.addEventListener("resize", function(){ clearTimeout(czResizeT); czResizeT = setTimeout(render, 140); });
+  window.addEventListener("resize", function(){
+    /* height-only resizes are the mobile URL bar showing/hiding:
+       ignore them so the stage never shifts under a finger */
+    if (Math.abs(window.innerWidth - stableVW) < 40) return;
+    stableVW = window.innerWidth; stableVH = window.innerHeight;
+    clearTimeout(czResizeT); czResizeT = setTimeout(render, 140);
+  });
   czImg.addEventListener("load", render);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
   syncControls();
