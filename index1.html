@@ -187,8 +187,9 @@ dialog.lightbox::backdrop{background:rgba(4,3,2,.82)}
 .lightbox .lb-close{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(11,10,8,.85);color:var(--gold2);font-size:1.25rem;cursor:pointer;z-index:2}
 
 /* customizer: controls above, product in the middle, zoom/rotation below.
-   The stage uses touch-action:pan-y so a vertical finger scrolls the page;
-   horizontal drags move the name and two fingers pinch/twist it. */
+   Only the name/design itself is the handle: pressing it drags it (two
+   fingers pinch/twist it), while the rest of the stage is touch-action:pan-y
+   so a finger anywhere else scrolls the page normally. */
 .custom{max-width:780px;margin-inline:auto}
 .cz-top,.cz-bottom{background:var(--panel);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:18px}
 .cz-top{border-radius:24px 24px 0 0;border-bottom:0}
@@ -236,7 +237,7 @@ dialog.lightbox::backdrop{background:rgba(4,3,2,.82)}
   border-radius:12px;background:rgba(246,240,226,.92);color:#4a3510;text-align:center;pointer-events:none}
 .cz-pdf b{font-size:1.05rem;letter-spacing:.06em}
 .cz-pdf span{font-size:.78rem;font-weight:700;word-break:break-all;line-height:1.4}
-.cz-ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;border:2px dashed rgba(217,169,59,.65);
+.cz-ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;border:2px dashed rgba(217,169,59,.65);
   border-radius:14px;color:#5c4712;background:rgba(246,240,226,.85);font-weight:800;font-size:.9rem;padding:14px 18px;text-align:center;max-width:86%}
 .cz-flip-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .cz-flip{display:inline-flex;align-items:center;gap:9px;border:1.5px solid var(--gold);background:var(--gold-soft);color:var(--gold2);
@@ -251,9 +252,11 @@ dialog.lightbox::backdrop{background:rgba(4,3,2,.82)}
 .qty-note{color:var(--muted);font-size:.92rem;font-weight:700}
 .qty-note b{color:var(--gold2)}
 .cz-stage{position:relative;margin-inline:auto;width:min(520px,100%);background:#14110c;overflow:hidden;
-  border-inline:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;cursor:grab}
+  border-inline:1px solid var(--line);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 .cz-stage img.cz-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.cz-plate{position:absolute;left:0;top:0;z-index:3;overflow:visible;transform-origin:0 0;cursor:grab;touch-action:none}
+/* the plate only positions the design; it must never swallow a touch,
+   or the print area would block page scrolling around the name */
+.cz-plate{position:absolute;left:0;top:0;z-index:3;overflow:visible;transform-origin:0 0;pointer-events:none;touch-action:pan-y}
 .cz-text{text-align:center;line-height:1.25;white-space:nowrap;max-width:100%;
   direction:ltr;unicode-bidi:plaintext;user-select:none;-webkit-user-select:none;pointer-events:none;font-weight:900;color:#8a6420}
 .cz-text.rule::after{content:"";display:block;height:2px;background:currentColor;width:62%;margin:.28em auto 0;opacity:.85}
@@ -744,9 +747,9 @@ footer{background:none;margin-top:80px}
 .pd-media.garment-view>img{object-fit:contain}
 .pd-media.garment-view{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 @media (max-width:600px){.garment-grid .ph{aspect-ratio:1/1.08}}
-/* touch-only design control: the design itself is the handle */
-.cz-wrap{touch-action:none;min-height:58px;justify-content:center;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-.cz-wrap::after{content:"";position:absolute;inset:-18px}
+/* touch-only design control: the design itself is the only handle —
+   no invisible halo around it, so a finger beside the name scrolls */
+.cz-wrap{touch-action:none;pointer-events:auto;min-height:58px;justify-content:center;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 .cz-wrap:active{cursor:grabbing;border-color:rgba(230,200,122,.95)}
 .cz-stage.is-gesturing{touch-action:none;cursor:grabbing}
 .cz-stage.is-gesturing .cz-wrap{border-style:solid;border-color:rgba(230,200,122,.95);background:rgba(246,240,226,.16)}
@@ -1185,11 +1188,6 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     <div class="wrap">
       <div class="sec-head" data-reveal><span class="sec-num">03</span><h2>اطلب على مزاجك</h2><span class="sec-rule"></span></div>
       <p class="sec-sub" data-reveal>اختار «اسم أو نص» واكتب اسمك بستايل الخط اللي يعجبك، أو «تصميم أو صورة» وارفع تصميمك — وحطّه في أي مكان على المج أو التيشيرت أو الهودي أو الخشب أو المحفظة. <b>وشوف المعاينة بعينك قبل ما نبدأ التنفيذ.</b></p>
-      <div class="preview-steps" data-reveal>
-        <div><b>1</b><h3>اكتب أو ارفع</h3><p>اسم، صورة، شعار، أو ملف تصميم جاهز زي ما هو.</p></div>
-        <div><b>2</b><h3>شوفها على المنتج</h3><p>التصميم بيظهر على القطعة فورًا.</p></div>
-        <div><b>3</b><h3>اعتمد قبل التنفيذ</h3><p>ما بنبدأش شغل غير بعد موافقتك على المعاينة والسعر النهائي.</p></div>
-      </div>
       <div class="custom">
         <div class="cz-top">
           <div class="cz-tabs" role="tablist" aria-label="نوع التصميم">
@@ -2140,7 +2138,8 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     czGhost.textContent = cz.mode === "design" ? "ارفع تصميمك أو صورتك" : "اكتب اسم أو نص";
     czGhost.hidden = filled;
     czWrap.style.display = filled ? "flex" : "none";
-    stage.style.touchAction = filled ? "none" : "pan-y";
+    /* no inline touch-action on the stage: it stays pan-y so the page
+       scrolls from anywhere except the name/design itself (none) */
     if (filled){
       var hasFile = cz.mode === "design" && !!l.file,
           hasText = cz.mode === "text" && !!(l.text && l.text.trim());
@@ -2288,22 +2287,22 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
   });
   czDesign.addEventListener("load", render);
 
-  /* Touch is the only control: one finger anywhere on the product
-     drags the name/design (relative to where the finger landed, so
-     it never jumps), a second finger pinches to resize, twists to
-     rotate, and the pair can carry it along. The whole stage is
-     touch-action:none while a design is on it, so the gesture can
-     never scroll or zoom the page instead; move/up are also heard
-     on window so a finger sliding off the product keeps working. */
+  /* Touch is the only control, and the name/design itself is the
+     only handle: one finger pressed on it drags it (relative to
+     where the finger landed, so it never jumps), a second finger
+     pinches to resize, twists to rotate, and the pair can carry it
+     along. A finger landing anywhere else in the box is left alone
+     so the page scrolls normally; move/up are also heard on window
+     so a finger sliding off the product mid-drag keeps working. */
   var pointers = new Map(), gesture = null;
   czWrap.setAttribute("tabindex", "0");
   czWrap.setAttribute("role", "application");
-  czWrap.setAttribute("aria-label", "التصميم على المنتج: بإصبع حرّكه، وبإصبعين كبّره وصغّره ولفّه. بالكيبورد: الأسهم للحركة، زائد وناقص للحجم، والقوسين للدوران");
+  czWrap.setAttribute("aria-label", "التصميم على المنتج: اضغط عليه نفسه بإصبع وحرّكه، وبإصبعين كبّره وصغّره ولفّه. بالكيبورد: الأسهم للحركة، زائد وناقص للحجم، والقوسين للدوران");
   function platePoint(pt){
     var g = czGeo || geometry();
     if (!g || !g.inv) return null;
-    /* the stage cannot move under the fingers (touch-action:none),
-       so its rect is read once per gesture, not on every move */
+    /* the stage cannot move under a finger that grabbed the design
+       (touch-action:none on it), so its rect is read once per gesture */
     var r = (gesture && gesture.rect) || stage.getBoundingClientRect();
     var px = pt.x - r.left, py = pt.y - r.top, inv = g.inv;
     var den = inv[6]*px + inv[7]*py + inv[8];
@@ -2375,9 +2374,11 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
   /* Fingers are heard through Touch Events — the path every mobile
      browser delivers reliably — and mouse/pen through Pointer
      Events; touch pointer events are ignored so a finger is never
-     counted twice. While a design is on the product the stage is
-     touch-action:none and touchstart/move are cancelled, so the
-     gesture can never scroll or zoom the page instead. */
+     counted twice. A gesture may only begin on the name/design
+     itself; once it has, a second finger may land anywhere in the
+     box to pinch/twist. Touches that begin elsewhere are never
+     cancelled, so they scroll the page as usual. */
+  function onDesign(node){ return !!(node && czWrap.contains(node)); }
   function gestureStart(key, x, y){
     var l = L();
     if (!l || !layerFilled(l)) return false;
@@ -2408,7 +2409,10 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     var used = false;
     for (var i = 0; i < e.changedTouches.length; i++){
       var t = e.changedTouches[i];
-      if (gestureStart("t" + t.identifier, t.clientX, t.clientY)) used = true;
+      /* first finger must land on the name/design itself; a second
+         finger joining a live gesture may land anywhere in the box */
+      if ((pointers.size || onDesign(t.target)) &&
+          gestureStart("t" + t.identifier, t.clientX, t.clientY)) used = true;
     }
     if (used) e.preventDefault();
   }, {passive:false});
@@ -2435,6 +2439,7 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
   stage.addEventListener("pointerdown", function(e){
     if (e.pointerType === "touch") return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (!pointers.size && !onDesign(e.target)) return;
     if (gestureStart("p" + e.pointerId, e.clientX, e.clientY)){
       try { stage.setPointerCapture(e.pointerId); } catch(err){}
       e.preventDefault();
@@ -2455,8 +2460,12 @@ summary{font-size:1.07rem;font-weight:800;line-height:1.7}
     stage.addEventListener(ev, onPointerEnd);
     window.addEventListener(ev, onPointerEnd);
   });
-  stage.addEventListener("gesturestart", function(e){ e.preventDefault(); });
-  stage.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  stage.addEventListener("gesturestart", function(e){
+    if (pointers.size || onDesign(e.target)) e.preventDefault();
+  });
+  stage.addEventListener("contextmenu", function(e){
+    if (onDesign(e.target)) e.preventDefault();
+  });
   /* mouse wheel over the design resizes it (desktop has no second finger) */
   czWrap.addEventListener("wheel", function(e){
     var l = L(); if (!l || !layerFilled(l)) return;
